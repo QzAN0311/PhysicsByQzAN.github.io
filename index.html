@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>บทที่ 7 การเคลื่อนที่แนวโค้ง (สสวท.) — เว็บแอปทบทวนฟิสิกส์พร้อมเฉลยละเอียด</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-inner">
+      <!-- แถบเลือกบทเรียน & เปิดแยกหน้าต่าง -->
+      <nav class="chapter-switcher" aria-label="สลับหน้าต่างบทเรียน">
+        <div class="chapter-pill-group" data-chapter-group="ch4">
+          <button class="chapter-tab" data-chapter="ch4" type="button">บทที่ 4: สมดุลกล</button>
+          <a class="popout-link" href="?chapter=ch4" target="_blank" rel="noopener" title="เปิดบทที่ 4 ในหน้าต่างใหม่">เปิดหน้าต่างใหม่ ↗</a>
+        </div>
+        <div class="chapter-pill-group" data-chapter-group="ch5">
+          <button class="chapter-tab" data-chapter="ch5" type="button">บทที่ 5: งานและพลังงาน</button>
+          <a class="popout-link" href="?chapter=ch5" target="_blank" rel="noopener" title="เปิดบทที่ 5 ในหน้าต่างใหม่">เปิดหน้าต่างใหม่ ↗</a>
+        </div>
+        <div class="chapter-pill-group" data-chapter-group="ch6">
+          <button class="chapter-tab" data-chapter="ch6" type="button">บทที่ 6: โมเมนตัมและการชน</button>
+          <a class="popout-link" href="?chapter=ch6" target="_blank" rel="noopener" title="เปิดบทที่ 6 ในหน้าต่างใหม่">เปิดหน้าต่างใหม่ ↗</a>
+        </div>
+        <div class="chapter-pill-group active" data-chapter-group="ch7">
+          <button class="chapter-tab" data-chapter="ch7" type="button">บทที่ 7: การเคลื่อนที่แนวโค้ง</button>
+          <a class="popout-link" href="?chapter=ch7" target="_blank" rel="noopener" title="เปิดบทที่ 7 ในหน้าต่างใหม่">เปิดหน้าต่างใหม่ ↗</a>
+        </div>
+      </nav>
+
+      <span id="header-badge" class="badge">ฟิสิกส์ ม.4 เล่ม 2 (หลักสูตร สสวท.) • สรุปเนื้อหา &amp; เฉลยแบบฝึกหัด 20 ข้อ</span>
+      <h1 id="header-title">บทที่ 7 การเคลื่อนที่แนวโค้ง (Curved Motion)</h1>
+      <p id="header-desc">
+        สรุปเนื้อหาตามหลักสูตรแกนกลาง สสวท. (ฉบับปรับปรุง พ.ศ. 2560) ครบทั้งการเคลื่อนที่แบบโพรเจกไทล์
+        การเคลื่อนที่แบบวงกลมสม่ำเสมอ แรงสู่ศูนย์กลาง ถนนโค้ง วงกลมแนวดิ่ง และดาวเทียม พร้อมสื่อจำลองโต้ตอบได้และแบบฝึกหัด 20 ข้อพร้อมเฉลยละเอียด
+      </p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>สารบัญบทเรียน</h2>
+      <ul id="sidebar-nav" class="nav-list"></ul>
+
+      <div class="sidebar-tools">
+        <button id="btn-show-all" class="btn btn-primary" type="button">แสดงเฉลยทั้งหมด</button>
+        <button id="btn-hide-all" class="btn" type="button">ซ่อนเฉลยทั้งหมด (ฝึกทำเอง)</button>
+        <button id="btn-print" class="btn" type="button">พิมพ์ / บันทึก PDF</button>
+        <div id="sidebar-other-chapters" class="sidebar-chapter-links"></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <!-- ================================================================= -->
+      <!-- CHAPTER 4: สมดุลกล (IPST)                                        -->
+      <!-- ================================================================= -->
+      <div id="chapter-ch4" class="chapter-view hidden" data-chapter-view="ch4">
+        <!-- 4.1 สมดุลกล -->
+        <section id="sec4-intro" class="card">
+          <span class="section-tag">หัวข้อที่ 4.1</span>
+          <h2>4.1 สมดุลกล (Mechanical Equilibrium)</h2>
+          <p>
+            ตามหลักสูตร สสวท. <strong>"สมดุลกล"</strong> หมายถึง สภาพที่วัตถุรักษาสภาพการเคลื่อนที่ให้คงเดิม กล่าวคือ
+            วัตถุอยู่นิ่ง (<strong>สมดุลสถิต:</strong> <span class="math vec">v</span> = 0, <span class="math">&omega;</span> = 0)
+            หรือเคลื่อนที่ด้วยความเร็วคงตัวและอัตราการหมุนคงตัว (<strong>สมดุลจลน์</strong>)
+          </p>
+
+          <p><strong>เงื่อนไขของสมดุลกลสมบูรณ์ (2 เงื่อนไข)</strong></p>
+          <div class="formula-grid">
+            <div>
+              <p><strong>1) สมดุลต่อการเลื่อนที่</strong></p>
+              <div class="formula-box math">
+                &Sigma;<span class="vec">F</span> = 0
+              </div>
+            </div>
+            <div>
+              <p><strong>2) สมดุลต่อการหมุน</strong></p>
+              <div class="formula-box math">
+                &Sigma;<span class="vec">M</span> = 0
+              </div>
+            </div>
+          </div>
+
+          <div class="condition-grid">
+            <div class="cond-box cond-info">
+              <strong>สมดุลสถิต (Static Equilibrium)</strong>
+              วัตถุหยุดนิ่งอยู่กับที่ เช่น หนังสือวางบนโต๊ะ โคมไฟแขวนนิ่ง หรือบันไดพาดผนัง
+            </div>
+            <div class="cond-box cond-pos">
+              <strong>สมดุลจลน์ (Dynamic Equilibrium)</strong>
+              วัตถุเคลื่อนที่เป็นเส้นตรงด้วยความเร็วคงตัว (<span class="math">a = 0</span>) เช่น รถยนต์แล่นด้วยความเร็วคงที่
+            </div>
+            <div class="cond-box cond-zero">
+              <strong>ต้องครบทั้ง 2 เงื่อนไข</strong>
+              หาก <span class="math">&Sigma;F = 0</span> แต่ <span class="math">&Sigma;M &ne; 0</span> วัตถุจะยังหมุนอยู่ได้ (เช่น แรงคู่ควบ)
+            </div>
+          </div>
+        </section>
+
+        <!-- 4.2 ศูนย์กลางมวลและศูนย์ถ่วง -->
+        <section id="sec4-cm-cg" class="card">
+          <span class="section-tag">หัวข้อที่ 4.2</span>
+          <h2>4.2 ศูนย์กลางมวลและศูนย์ถ่วง (C.M. and C.G.)</h2>
+          <p>
+            <strong>ศูนย์กลางมวล (Center of Mass: C.M.)</strong> คือ ตำแหน่งเสมือนจุดที่รวมมวลทั้งหมดของวัตถุหรือระบบอนุภาคเอาไว้
+            ส่วน <strong>ศูนย์ถ่วง (Center of Gravity: C.G.)</strong> คือ ตำแหน่งจุดที่แรงโน้มถ่วงลัพธ์ (น้ำหนักทั้งหมดของวัตถุ) กระทำผ่าน
+            ในบริเวณที่มีสนามโน้มถ่วงสม่ำเสมอ จุด C.M. และ C.G. จะอยู่ที่<strong>ตำแหน่งเดียวกัน</strong>
+          </p>
+
+          <div class="formula-box math">
+            <i>x</i><sub>cm</sub> = <span class="frac"><span class="num">&Sigma;<i>m</i><sub>i</sub><i>x</i><sub>i</sub></span><span class="den">&Sigma;<i>m</i><sub>i</sub></span></span>
+            &nbsp;&nbsp;,&nbsp;&nbsp;
+            <i>y</i><sub>cm</sub> = <span class="frac"><span class="num">&Sigma;<i>m</i><sub>i</sub><i>y</i><sub>i</sub></span><span class="den">&Sigma;<i>m</i><sub>i</sub></span></span>
+          </div>
+          <ul class="var-list">
+            <li><strong>สำหรับวัตถุที่มีความหนาแน่นสม่ำเสมอและสมมาตร:</strong> จุด C.M. / C.G. จะอยู่ที่จุดศูนย์กลางเรขาคณิตของวัตถุ</li>
+            <li><strong>ข้อสังเกตสำคัญ:</strong> จุดศูนย์กลางมวลไม่จำเป็นต้องอยู่ภายในเนื้อวัตถุเสมอไป เช่น ห่วงยาง รูปตัว U หรือบูมเมอแรง มีจุด C.M. อยู่นอกเนื้อวัตถุ</li>
+          </ul>
+        </section>
+
+        <!-- 4.3 สมดุลต่อการเลื่อนที่ -->
+        <section id="sec4-trans" class="card">
+          <span class="section-tag">หัวข้อที่ 4.3</span>
+          <h2>4.3 สมดุลต่อการเลื่อนที่ (Translational Equilibrium)</h2>
+          <p>
+            เกิดขึ้นเมื่อแรงลัพธ์ที่กระทำต่อวัตถุเป็นศูนย์ ทำให้ความเร่งเป็นศูนย์ สามารถแตกแรงเข้าสู่แกนตั้งฉากเพื่อคำนวณได้ดังนี้:
+          </p>
+
+          <div class="formula-grid">
+            <div>
+              <p><strong>วิธีแยกองค์ประกอบตามแกน X และ Y</strong></p>
+              <div class="formula-box math">
+                &Sigma;<i>F</i><sub>x</sub> = 0 &nbsp;และ&nbsp; &Sigma;<i>F</i><sub>y</sub> = 0
+              </div>
+            </div>
+            <div>
+              <p><strong>ทฤษฎีของลามี (เมื่อมีแรง 3 แรงร่วมจุด)</strong></p>
+              <div class="formula-box math">
+                <span class="frac"><span class="num"><i>F</i><sub>1</sub></span><span class="den">sin &alpha;</span></span>
+                = <span class="frac"><span class="num"><i>F</i><sub>2</sub></span><span class="den">sin &beta;</span></span>
+                = <span class="frac"><span class="num"><i>F</i><sub>3</sub></span><span class="den">sin &gamma;</span></span>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:0.93rem;color:var(--text-muted);">
+            หมายเหตุ: เมื่อมีแรง 3 แรงกระทำต่อวัตถุแล้วสมดุล แนวแรงทั้ง 3 จะต้อง<strong>พบกันที่จุดเดียว</strong> (หรือขนานกัน) และสามารถนำมาต่อกันเป็นรูปสามเหลี่ยมปิดได้พอดี
+          </p>
+
+          <!-- ภาพที่ 1 แบบโต้ตอบได้ (สมดุลเชือก 2 เส้นสมมาตร) -->
+          <div class="sim-panel">
+            <div class="sim-header">
+              <span class="sim-title">ภาพที่ 1 (Interactive): สมดุลต่อการเลื่อนที่เมื่อแขวนวัตถุด้วยเชือก 2 เส้นสมมาตร</span>
+              <button id="btn-reset-str" class="btn btn-sm" type="button">รีเซ็ตค่า</button>
+            </div>
+            <div class="svg-wrap">
+              <svg id="str-svg" viewBox="0 0 640 235" width="100%" height="235" aria-label="แผนภาพสมดุลเชือก 2 เส้น">
+                <defs>
+                  <marker id="ch4-str-arrow-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+                  </marker>
+                  <marker id="ch4-str-arrow-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+                  </marker>
+                </defs>
+
+                <!-- เพดาน -->
+                <line x1="60" y1="24" x2="580" y2="24" stroke="#0f172a" stroke-width="5" stroke-linecap="round" />
+
+                <!-- เชือกซ้าย-ขวา -->
+                <line id="str-line-left" x1="170" y1="24" x2="320" y2="125" stroke="#64748b" stroke-width="2.5" />
+                <line id="str-line-right" x1="470" y1="24" x2="320" y2="125" stroke="#64748b" stroke-width="2.5" />
+
+                <!-- เวกเตอร์แรงดึงเชือก T1, T2 -->
+                <line id="str-vec-left" x1="320" y1="125" x2="230" y2="65" stroke="#2563eb" stroke-width="3.5" marker-end="url(#ch4-str-arrow-t)" />
+                <line id="str-vec-right" x1="320" y1="125" x2="410" y2="65" stroke="#2563eb" stroke-width="3.5" marker-end="url(#ch4-str-arrow-t)" />
+
+                <!-- ป้ายมุม theta กับเพดาน -->
+                <text id="str-angle-left" x="205" y="42" font-size="13" font-weight="700" fill="#1e3a8a">θ = 30°</text>
+                <text id="str-angle-right" x="400" y="42" font-size="13" font-weight="700" fill="#1e3a8a">θ = 30°</text>
+
+                <!-- ป้าย T -->
+                <text id="str-t-left-label" x="242" y="94" text-anchor="end" font-size="13" font-weight="700" fill="#1d4ed8">T = 100 N</text>
+                <text id="str-t-right-label" x="398" y="94" text-anchor="start" font-size="13" font-weight="700" fill="#1d4ed8">T = 100 N</text>
+
+                <!-- ปมเชือกและกล่องน้ำหนัก W -->
+                <circle cx="320" cy="125" r="5" fill="#0f172a" />
+                <line x1="320" y1="125" x2="320" y2="148" stroke="#0f172a" stroke-width="2.5" />
+                <rect x="284" y="148" width="72" height="44" rx="6" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2.5" />
+                <text id="str-box-label" x="320" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">W = 100 N</text>
+
+                <!-- เวกเตอร์น้ำหนัก W -->
+                <line id="str-vec-w" x1="320" y1="192" x2="320" y2="225" stroke="#dc2626" stroke-width="3.5" marker-end="url(#ch4-str-arrow-w)" />
+              </svg>
+            </div>
+
+            <div class="sim-controls">
+              <div class="control-group">
+                <label><span>น้ำหนักวัตถุ (W)</span> <span id="val-str-w">100 N</span></label>
+                <input id="range-str-w" type="range" min="10" max="200" step="10" value="100" />
+              </div>
+              <div class="control-group">
+                <label><span>มุมเชือกกับเพดาน (&theta;)</span> <span id="val-str-theta">30°</span></label>
+                <input id="range-str-theta" type="range" min="15" max="85" step="5" value="30" />
+              </div>
+            </div>
+
+            <div class="sim-result">
+              <div>
+                <strong>สมการสมดุล (&Sigma;F<sub>y</sub> = 0):</strong>
+                <span id="str-calc-text">T = 100 / (2 × sin 30°)</span>
+              </div>
+              <div>
+                <strong>แรงดึงเชือกแต่ละเส้น (T):</strong>
+                <span id="str-res-t" style="font-size:1.15rem;font-weight:700;color:#1d4ed8;">100.0 N</span>
+                <span id="str-badge" class="ex-topic" style="margin-left:0.4rem;">T = W</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4.4 สมดุลต่อการหมุน -->
+        <section id="sec4-rot" class="card">
+          <span class="section-tag">หัวข้อที่ 4.4</span>
+          <h2>4.4 สมดุลต่อการหมุน (Rotational Equilibrium)</h2>
+
+          <h3>4.4.1 โมเมนต์ของแรง (Moment of Force: M)</h3>
+          <p>
+            <strong>โมเมนต์ของแรง</strong> คือ ผลของแรงที่ทำให้วัตถุหมุนรอบจุดหมุน มีค่าเท่ากับผลคูณของขนาดแรงกับระยะทางที่วัดจากจุดหมุนไปตั้งฉากกับแนวแรง:
+          </p>
+          <div class="formula-grid">
+            <div>
+              <div class="formula-box math">
+                <i>M</i> = <i>F</i> &middot; &ell; = <i>F</i> &middot; <i>r</i> sin(&theta;)
+              </div>
+            </div>
+            <div>
+              <div class="formula-box math">
+                &Sigma;<i>M</i><sub>ทวนเข็ม</sub> = &Sigma;<i>M</i><sub>ตามเข็ม</sub>
+              </div>
+            </div>
+          </div>
+          <ul class="var-list">
+            <li><strong>M</strong> = โมเมนต์ของแรง (นิวตัน&middot;เมตร, N&middot;m)</li>
+            <li><strong>&ell;</strong> = ระยะตั้งฉากจากจุดหมุนถึงแนวแรง (m) — หากแนวแรงผ่านจุดหมุนพอดี (&ell; = 0) จะไม่เกิดโมเมนต์ (M = 0)</li>
+          </ul>
+
+          <!-- ภาพที่ 2 แบบโต้ตอบได้ (คานกระดกสมดุลโมเมนต์) -->
+          <div class="sim-panel">
+            <div class="sim-header">
+              <span class="sim-title">ภาพที่ 2 (Interactive): คานกระดกและสมดุลของโมเมนต์ (&Sigma;M<sub>ทวน</sub> กับ &Sigma;M<sub>ตาม</sub>)</span>
+              <div class="sim-actions">
+                <button id="btn-beam-balance" class="btn btn-sm btn-primary" type="button">ปรับให้สมดุลอัตโนมัติ</button>
+                <button id="btn-beam-reset" class="btn btn-sm" type="button">รีเซ็ตค่า</button>
+              </div>
+            </div>
+            <div class="svg-wrap">
+              <svg id="beam-svg" viewBox="0 0 640 215" width="100%" height="215" aria-label="แบบจำลองคานกระดกและโมเมนต์">
+                <defs>
+                  <marker id="ch4-beam-arrow-f1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+                  </marker>
+                  <marker id="ch4-beam-arrow-f2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+                  </marker>
+                  <marker id="ch4-beam-arrow-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a" />
+                  </marker>
+                </defs>
+
+                <!-- ฐานและสามเหลี่ยมจุดหมุน -->
+                <line x1="60" y1="185" x2="580" y2="185" stroke="#0f172a" stroke-width="3" stroke-linecap="round" />
+                <polygon points="320,120 296,185 344,185" fill="#64748b" stroke="#334155" stroke-width="2" />
+                <line x1="320" y1="185" x2="320" y2="145" stroke="#16a34a" stroke-width="3" marker-end="url(#ch4-beam-arrow-n)" />
+                <text id="beam-n-label" x="352" y="168" font-size="12" font-weight="700" fill="#15803d">N = 100 N</text>
+
+                <!-- คานที่หมุนรอบ (320, 120) -->
+                <g id="beam-arm-group">
+                  <line x1="90" y1="120" x2="550" y2="120" stroke="#1e3a8a" stroke-width="8" stroke-linecap="round" />
+                  <circle cx="320" cy="120" r="5" fill="#f8fafc" stroke="#0f172a" stroke-width="2" />
+
+                  <!-- น้ำหนักซ้าย F1 -->
+                  <rect id="beam-w1-box" x="190" y="88" width="40" height="28" rx="4" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2" />
+                  <text id="beam-w1-text" x="210" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">60 N</text>
+                  <line id="beam-w1-arrow" x1="210" y1="124" x2="210" y2="162" stroke="#1d4ed8" stroke-width="3" marker-end="url(#ch4-beam-arrow-f1)" />
+                  <text id="beam-l1-text" x="265" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">ℓ₁=2.0m</text>
+
+                  <!-- น้ำหนักขวา F2 -->
+                  <rect id="beam-w2-box" x="465" y="88" width="40" height="28" rx="4" fill="#fca5a5" stroke="#b91c1c" stroke-width="2" />
+                  <text id="beam-w2-text" x="485" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">40 N</text>
+                  <line id="beam-w2-arrow" x1="485" y1="124" x2="485" y2="162" stroke="#dc2626" stroke-width="3" marker-end="url(#ch4-beam-arrow-f2)" />
+                  <text id="beam-l2-text" x="402" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">ℓ₂=3.0m</text>
+                </g>
+
+                <text id="beam-status-text" x="320" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">สมดุลต่อการหมุน! (Mทวน = Mตาม)</text>
+              </svg>
+            </div>
+
+            <div class="sim-controls">
+              <div class="control-group">
+                <label><span>แรงซ้าย F<sub>1</sub> (ทวนเข็ม)</span> <span id="val-beam-f1">60 N</span></label>
+                <input id="range-beam-f1" type="range" min="10" max="100" step="5" value="60" />
+              </div>
+              <div class="control-group">
+                <label><span>แขนโมเมนต์ซ้าย &ell;<sub>1</sub></span> <span id="val-beam-l1">2.0 m</span></label>
+                <input id="range-beam-l1" type="range" min="0.5" max="4.0" step="0.1" value="2.0" />
+              </div>
+              <div class="control-group">
+                <label><span>แรงขวา F<sub>2</sub> (ตามเข็ม)</span> <span id="val-beam-f2">40 N</span></label>
+                <input id="range-beam-f2" type="range" min="10" max="100" step="5" value="40" />
+              </div>
+              <div class="control-group">
+                <label><span>แขนโมเมนต์ขวา &ell;<sub>2</sub></span> <span id="val-beam-l2">3.0 m</span></label>
+                <input id="range-beam-l2" type="range" min="0.5" max="4.0" step="0.1" value="3.0" />
+              </div>
+            </div>
+
+            <div class="energy-bars">
+              <div class="bar-item">
+                <div class="bar-label">
+                  <span style="color:#1d4ed8;">โมเมนต์ทวนเข็ม (M<sub>ทวน</sub> = F<sub>1</sub>&ell;<sub>1</sub>)</span>
+                  <span id="beam-mccw-val">120.0 N·m</span>
+                </div>
+                <div class="bar-track"><div id="beam-mccw-bar" class="bar-fill bar-ek" style="width:30%"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-label">
+                  <span style="color:#dc2626;">โมเมนต์ตามเข็ม (M<sub>ตาม</sub> = F<sub>2</sub>&ell;<sub>2</sub>)</span>
+                  <span id="beam-mcw-val">120.0 N·m</span>
+                </div>
+                <div class="bar-track"><div id="beam-mcw-bar" class="bar-fill bar-ep" style="width:30%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <h3>4.4.2 โมเมนต์ของแรงคู่ควบ (Moment of a Couple: M<sub>c</sub>)</h3>
+          <p>
+            <strong>แรงคู่ควบ</strong> คือ แรง 2 แรงที่มีขนาดเท่ากัน ทิศทางตรงข้ามกัน และอยู่ในแนวขนานกันแต่ไม่เป็นเส้นตรงเดียวกัน (เช่น การหมุนพวงมาลัยรถยนต์ หรือการบิดก๊อกน้ำ)
+            ส่งผลให้ <strong>แรงลัพธ์เป็นศูนย์ (<span class="math">&Sigma;F = 0</span>)</strong> แต่วัตถุยังคงหมุนได้ด้วยโมเมนต์ของแรงคู่ควบ:
+          </p>
+          <div class="formula-box math">
+            <i>M</i><sub>c</sub> = <i>F</i> &middot; <i>d</i>
+          </div>
+          <ul class="var-list">
+            <li><strong>d</strong> = ระยะห่างตั้งฉากระหว่างแนวแรงทั้งสอง (m)</li>
+          </ul>
+        </section>
+
+        <!-- 4.5 เสถียรภาพของวัตถุ -->
+        <section id="sec4-stability" class="card">
+          <span class="section-tag">หัวข้อที่ 4.5</span>
+          <h2>4.5 เสถียรภาพของวัตถุและการประยุกต์ (Stability of Objects)</h2>
+          <p>
+            <strong>เสถียรภาพของวัตถุ</strong> คือ ความสามารถในการทรงตัวของวัตถุให้อยู่ในสมดุลได้เมื่อถูกรบกวนให้เบี่ยงเบนเล็กน้อย
+            ขึ้นอยู่กับ 2 ปัจจัยหลัก ได้แก่ <strong>(1) ความสูงของจุดศูนย์ถ่วง (C.G. ยิ่งต่ำยิ่งมั่นคง)</strong> และ <strong>(2) พื้นที่ฐานรองรับ (ฐานยิ่งกว้างยิ่งไม่ล้มง่าย)</strong>
+          </p>
+
+          <div class="condition-grid">
+            <div class="cond-box cond-pos">
+              <strong>1. สมดุลเสถียร (Stable)</strong>
+              เมื่อเอียงเล็กน้อย จุด C.G. จะ<strong>สูงขึ้น</strong> และแนวแรงน้ำหนักยังคงตกในฐาน ทำให้วัตถุกลับมาตั้งตรงได้ (เช่น กรวยตั้งบนฐานกว้าง)
+            </div>
+            <div class="cond-box cond-neg">
+              <strong>2. สมดุลไม่เสถียร (Unstable)</strong>
+              เมื่อเอียงเล็กน้อย จุด C.G. จะ<strong>ต่ำลง</strong> และหลุดออกนอกฐานอย่างรวดเร็ว ทำให้วัตถุล้มคว่ำ (เช่น กรวยตั้งบนปลายแหลม)
+            </div>
+            <div class="cond-box cond-info">
+              <strong>3. สมดุลสะเทิน (Neutral)</strong>
+              เมื่อขยับหรือกลิ้งไป ระดับความสูงของจุด C.G. <strong>คงเดิม</strong> และทรงตัวอยู่ได้ ณ ตำแหน่งใหม่ (เช่น ลูกบอลบนพื้นราบ)
+            </div>
+          </div>
+
+          <div class="info-callout">
+            <strong>หลักการตัดสินว่า "ล้ม" หรือ "ไม่ล้ม" และ "ไถลก่อนหรือล้มก่อน":</strong>
+            ให้ลากเส้นแนวดิ่งจากจุด C.G. ลงสู่พื้น — ถ้าแนว C.G. <strong>ยังตกอยู่ในฐาน</strong> วัตถุจะไม่ล้ม; ถ้าแนว C.G. <strong>ตกออกนอกขอบฐาน</strong>
+            (<span class="math">tan &alpha; &gt; b / h</span>) วัตถุจะพลิกล้มทันที
+            ส่วนการผลักวัตถุบนพื้นที่มีความเสียดทาน ให้เปรียบเทียบแรงเริ่มไถล (<span class="math">F<sub>ไถล</sub> = &mu;<sub>s</sub>N</span>) กับแรงเริ่มล้ม (<span class="math">F<sub>ล้ม</sub> = W(b/2) / y</span>) ค่าใดน้อยกว่าจะเกิดเหตุการณ์นั้นก่อน
+          </div>
+
+          <!-- ภาพที่ 3 แบบโต้ตอบได้ (เสถียรภาพและการล้มบนพื้นเอียง) -->
+          <div class="sim-panel">
+            <div class="sim-header">
+              <span class="sim-title">ภาพที่ 3 (Interactive): ทดสอบแนวแรง C.G. กับขอบฐานเมื่อวัตถุเอียงตัว (&alpha; เทียบมุมวิกฤต)</span>
+              <button id="btn-reset-stab" class="btn btn-sm" type="button">รีเซ็ตค่า</button>
+            </div>
+            <div class="svg-wrap">
+              <svg id="stab-svg" viewBox="0 0 640 250" width="100%" height="250" aria-label="แผนภาพเสถียรภาพและจุดศูนย์ถ่วง">
+                <defs>
+                  <marker id="ch4-stab-arrow-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+                  </marker>
+                </defs>
+
+                <!-- พื้นระดับอ้างอิง -->
+                <line x1="40" y1="210" x2="600" y2="210" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4" />
+                <!-- พื้นเอียง -->
+                <line id="stab-ramp" x1="170" y1="210" x2="430" y2="210" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
+
+                <!-- กล่องสม่ำเสมอ -->
+                <polygon id="stab-box" points="270,210 370,210 370,110 270,110" fill="rgba(59,130,246,0.22)" stroke="#1e3a8a" stroke-width="2.5" />
+
+                <!-- จุดหมุนขอบฐานล่าง -->
+                <circle id="stab-pivot" cx="370" cy="210" r="4.5" fill="#0f172a" />
+
+                <!-- เส้นแนวดิ่งผ่าน C.G. -->
+                <line id="stab-plumb" x1="320" y1="160" x2="320" y2="210" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5,4" marker-end="url(#ch4-stab-arrow-w)" />
+                <circle id="stab-cg-dot" cx="320" cy="160" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="1.5" />
+                <text id="stab-cg-label" x="332" y="156" font-size="12" font-weight="700" fill="#dc2626">C.G.</text>
+
+                <!-- ป้ายสถานะ -->
+                <text id="stab-svg-status" x="320" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">แนว C.G. ตกอยู่ในฐาน → ยังไม่ล้ม</text>
+              </svg>
+            </div>
+
+            <div class="sim-controls">
+              <div class="control-group">
+                <label><span>ความกว้างฐาน (b)</span> <span id="val-stab-b">4.0 m</span></label>
+                <input id="range-stab-b" type="range" min="2.0" max="6.0" step="0.5" value="4.0" />
+              </div>
+              <div class="control-group">
+                <label><span>ความสูงของวัตถุ (h)</span> <span id="val-stab-h">6.0 m</span></label>
+                <input id="range-stab-h" type="range" min="2.0" max="10.0" step="0.5" value="6.0" />
+              </div>
+              <div class="control-group">
+                <label><span>มุมเอียง (&alpha;)</span> <span id="val-stab-alpha">15°</span></label>
+                <input id="range-stab-alpha" type="range" min="0" max="60" step="1" value="15" />
+              </div>
+            </div>
+
+            <div class="sim-result">
+              <div>
+                <strong>มุมเอียงวิกฤต (tan &alpha;<sub>crit</sub> = b / h):</strong>
+                <span id="stab-crit-val" style="font-weight:700;color:#1e3a8a;">33.7°</span>
+              </div>
+              <div>
+                <strong>ผลการทรงตัว:</strong>
+                <span id="stab-res-badge" class="ex-topic" style="margin-left:0.35rem;">สมดุลไม่ล้ม (15° ≤ 33.7°)</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- แบบฝึกหัดท้ายบทที่ 4 -->
+        <section id="sec4-exercises" class="card">
+          <span class="section-tag">แบบฝึกหัดท้ายบทที่ 4 (20 ข้อ)</span>
+          <h2>แบบฝึกหัดสมดุลกล พร้อมเฉลยอย่างละเอียด</h2>
+          <div class="exercises-toolbar">
+            <div class="filter-tabs" data-chapter-filter="ch4" role="tablist" aria-label="กรองแบบฝึกหัดบทที่ 4">
+              <button class="filter-tab active" data-filter="all" type="button">ทั้งหมด (20)</button>
+              <button class="filter-tab" data-filter="trans" type="button">ศูนย์กลางมวล/สมดุลเลื่อนที่ (ข้อ 1–7)</button>
+              <button class="filter-tab" data-filter="rot" type="button">โมเมนต์/สมดุลหมุน (ข้อ 8–14)</button>
+              <button class="filter-tab" data-filter="stability" type="button">แรงคู่ควบ/เสถียรภาพ/ประยุกต์ (ข้อ 15–20)</button>
+            </div>
+            <div style="font-size:0.88rem;color:var(--text-muted);">
+              หมายเหตุ: ค่าความเร่งโน้มถ่วงที่ใช้ในแบบฝึกหัดคือ <strong>g = 10 m/s<sup>2</sup></strong>
+            </div>
+          </div>
+
+          <div id="exercise-list-ch4" class="exercise-list"></div>
+        </section>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- CHAPTER 6: โมเมนตัมและการชน (IPST)                                  -->
+      <!-- ================================================================= -->
+      <div id="chapter-ch6" class="chapter-view hidden" data-chapter-view="ch6">
+        <!-- 6.1 โมเมนตัม -->
+        <section id="sec6-momentum" class="card">
+          <span class="section-tag">หัวข้อที่ 6.1</span>
+          <h2>6.1 โมเมนตัม (Momentum: <span class="math vec">p</span>)</h2>
+          <p>
+            ตามหลักสูตร สสวท. <strong>"โมเมนตัม"</strong> คือ ปริมาณที่บอกสภาพการเคลื่อนที่ของวัตถุ หรือความพยายามที่จะเคลื่อนที่ต่อไปข้างหน้าของวัตถุ
+            โดยนิยามเป็นผลคูณระหว่าง <strong>มวล</strong> กับ <strong>ความเร็ว</strong> ของวัตถุ วัตถุที่มีมวลมากหรือมีความเร็วมากจะมีโมเมนตัมมาก
+            ทำให้หยุดให้เคลื่อนที่ช้าลงหรือเปลี่ยนทิศทางได้ยาก
+          </p>
+
+          <!-- ภาพที่ 1 แบบโต้ตอบได้ (โมเมนตัม) -->
+          <div class="sim-panel">
+            <div class="sim-header">
+              <span class="sim-title">ภาพที่ 1 (Interactive): ทิศทางและขนาดของโมเมนตัมเมื่อปรับมวลและความเร็ว</span>
+              <button id="btn-reset-mom" class="btn btn-sm" type="button">รีเซ็ตค่า</button>
+            </div>
+            <div class="svg-wrap">
+              <svg id="mom-svg" viewBox="0 0 640 210" width="100%" height="210" aria-label="แผนภาพเวกเตอร์โมเมนตัมและความเร็ว">
+                <defs>
+                  <marker id="ch6-mom-arrow-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a" />
+                  </marker>
+                  <marker id="ch6-mom-arrow-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+                  </marker>
+                </defs>
+
+                <!-- พื้นและเส้นอ้างอิง -->
+                <line x1="30" y1="165" x2="610" y2="165" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
+                <line x1="320" y1="25" x2="320" y2="165" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,5" />
+                <text x="595" y="185" text-anchor="end" font-size="12" fill="#475569" font-weight="600">ทิศขวา (+)</text>
+                <text x="45" y="185" text-anchor="start" font-size="12" fill="#475569" font-weight="600">ทิศซ้าย (−)</text>
+
+                <!-- กล่องมวล m -->
+                <rect id="mom-box" x="275" y="95" width="90" height="68" rx="6" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2.5" />
+                <text id="mom-box-label" x="320" y="135" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">5 kg</text>
+
+                <!-- เวกเตอร์ความเร็ว v -->
+                <line id="mom-v-line" x1="320" y1="74" x2="410" y2="74" stroke="#16a34a" stroke-width="3" marker-end="url(#ch6-mom-arrow-v)" />
+                <text id="mom-v-label" x="365" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">v = +10 m/s</text>
+
+                <!-- เวกเตอร์โมเมนตัม p -->
+                <line id="mom-p-line" x1="320" y1="42" x2="450" y2="42" stroke="#dc2626" stroke-width="3.5" marker-end="url(#ch6-mom-arrow-p)" />
+                <text id="mom-p-label" x="385" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">p = +50 kg·m/s</text>
+              </svg>
+            </div>
+
+            <div class="sim-controls">
+              <div class="control-group">
+                <label><span>มวลของวัตถุ (m)</span> <span id="val-mom-m">5 kg</span></label>
+                <input id="range-mom-m" type="range" min="1" max="20" step="1" value="5" />
+              </div>
+              <div class="control-group">
+                <label><span>ความเร็ว (v) [− ซ้าย / + ขวา]</span> <span id="val-mom-v">+10 m/s</span></label>
+                <input id="range-mom-v" type="range" min="-20" max="20" step="1" value="10" />
+              </div>
+            </div>
+
+            <div class="sim-result">
+              <div>
+                <strong>การคำนวณ:</strong>
+                <span id="mom-calc-text">p = 5 × (+10)</span>
+              </div>
+              <div>
+                <strong>โมเมนตัม (<span class="math vec">p</span>):</strong>
+                <span id="mom-result-val" style="font-size:1.15rem;font-weight:700;color:#15803d;">+50 kg·m/s</span>
+                <span id="mom-dir-badge" class="ex-topic" style="margin-left:0.4rem;">ทิศไปทางขวา (+)</span>
+              </div>
+            </div>
+          </div>
+
+          <p><strong>สมการโมเมนตัม</strong></p>
+          <div class="formula-box math">
+            <span class="vec">p</span> = <i>m</i><span class="vec">v</span>
+          </div>
+          <ul class="var-list">
+            <li><strong class="math vec">p</strong> = โมเมนตัมของวัตถุ (หน่วยเป็น กิโลกรัม&middot;เมตร/วินาที, kg&middot;m/s หรือ นิวตัน&middot;วินาที, N&middot;s)</li>
+            <li><strong>m</strong> = มวลของวัตถุ (กิโลกรัม, kg)</li>
+            <li><strong class="math vec">v</strong> = ความเร็วของวัตถุ (เมตร/วินาที, m/s)</li>
+          </ul>
+
+          <div class="condition-grid">
+            <div class="cond-box cond-info">
+              <strong>ปริมาณเวกเตอร์</strong>
+              โมเมนตัมมีทั้งขนาดและทิศทาง โดยทิศของ <span class="math vec">p</span> จะชี้ไปใน <strong>ทิศเดียวกับความเร็ว <span class="math vec">v</span> เสมอ</strong>
+            </div>
+            <div class="cond-box cond-zero">
+              <strong>วัตถุอยู่นิ่ง (v = 0)</strong>
+              ไม่ว่าวัตถุจะมีมวลมากเพียงใด หากหยุดนิ่ง โมเมนตัมจะเท่ากับศูนย์ (<span class="math">p = 0</span>)
+            </div>
+            <div class="cond-box cond-pos">
+              <strong>กำหนดเครื่องหมาย 1 มิติ</strong>
+              นิยมกำหนดทิศไปทางขวาเป็นบวก (+) และทิศไปทางซ้ายเป็นลบ (&minus;) ก่อนแทนค่าทุกครั้ง
+            </div>
+          </div>
+        </section>
+
+        <!-- 6.2 แรงและการเปลี่ยนโมเมนตัม -->
+        <section id="sec6-force" class="card">
+          <span class="section-tag">หัวข้อที่ 6.2</span>
+          <h2>6.2 แรงและการเปลี่ยนโมเมนตัม (Force and Change in Momentum)</h2>
+          <p>
+            จากกฎการเคลื่อนที่ข้อที่ 2 ของนิวตัน (<span class="math">&Sigma;<span class="vec">F</span> = <i>m</i><span class="vec">a</span></span>)
+            เมื่อแทนความเร่ง <span class="math"><span class="vec">a</span> = (<span class="vec">v</span> &minus; <span class="vec">u</span>) / &Delta;<i>t</i></span>
+            จะพบว่า <strong>แรงลัพธ์ที่กระทำต่อวัตถุ มีค่าเท่ากับ อัตราการเปลี่ยนแปลงโมเมนตัมของวัตถุต่อหนึ่งหน่วยเวลา</strong>
+          </p>
+
+          <div class="formula-box math">
+            &Sigma;<span class="vec">F</span> = <span class="frac"><span class="num">&Delta;<span class="vec">p</span></span><span class="den">&Delta;<i>t</i></span></span>
+            = <span class="frac"><span class="num"><i>m</i><span class="vec">v</span> &minus; <i>m</i><span class="vec">u</span></span><span class="den">&Delta;<i>t</i></span></span>
+          </div>
+          <ul class="var-list">
+            <li><strong class="math">&Sigma;<span class="vec">F</span></strong> = แรงลัพธ์เฉลี่ยที่กระทำต่อวัตถุ (นิวตัน, N)</li>
+            <li><strong class="math">&Delta;<span class="vec">p</span></strong> = โมเมนตัมที่เปลี่ยนไป (<span class="math"><span class="vec">p</span><sub>หลัง</sub> &minus; <span class="vec">p</span><sub>ก่อน</sub></span>)</li>
+            <li><strong class="math vec">u</strong>, <strong class="math vec">v</strong> = ความเร็วเริ่มต้น และ ความเร็วสุดท้าย (m/s) — ต้องใส่เครื่องหมาย + / &minus; ตามทิศทาง</li>
+            <li><strong>&Delta;t</strong> = ช่วงเวลาที่แรงกระทำ (วินาที, s)</li>
+          </ul>
+
+          <h3>ข้อควรระวังในการคำนวณ <span class="math">&Delta;<span class="vec">p</span></span></h3>
+          <div class="condition-grid">
+            <div class="cond-box cond-pos">
+              <strong>ความเร็วเพิ่มขึ้นในทิศเดิม</strong>
+              <span class="math">u = +3, v = +10 &rArr; &Delta;p = m(10 &minus; 3) = +7m</span>
+            </div>
+            <div class="cond-box cond-neg">
+              <strong>ชนแล้วสะท้อนกลับทิศตรงข้าม</strong>
+              <span class="math">u = +10, v = &minus;6 &rArr; &Delta;p = m(&minus;6 &minus; 10) = &minus;16m</span> (ขนาดรวมกัน!)
+            </div>
+            <div class="cond-box cond-zero">
+              <strong>ชนแล้วหยุดนิ่ง (v = 0)</strong>
+              <span class="math">u = +10, v = 0 &rArr; &Delta;p = m(0 &minus; 10) = &minus;10m</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6.3 การดลและแรงดล -->
+        <section id="sec6-impulse" class="card">
+          <span class="section-tag">หัวข้อที่ 6.3</span>
+          <h2>6.3 การดลและแรงดล (Impulse &amp; Impulsive Force)</h2>
+          <p>
+            <strong>การดล (<span class="math vec">I</span>)</strong> คือ ผลคูณระหว่างแรงลัพธ์เฉลี่ยที่กระทำต่อวัตถุในช่วงเวลาสั้นๆ กับช่วงเวลานั้น
+            ซึ่งมีค่าเท่ากับ <strong>โมเมนตัมที่เปลี่ยนไปของวัตถุ</strong> ส่วนแรงขนาดมากที่กระทำในช่วงเวลาสั้นมากๆ เรียกว่า <strong>แรงดล (<span class="math"><span class="vec">F</span><sub>avg</sub></span>)</strong>
+          </p>
+
+          <div class="formula-grid">
+            <div>
+              <p><strong>สมการการดลและแรงดลเฉลี่ย</strong></p>
+              <div class="formula-box math">
+                <span class="vec">I</span> = &Sigma;<span class="vec">F</span><sub>avg</sub> &middot; &Delta;<i>t</i> = &Delta;<span class="vec">p</span> = <i>m</i>(<span class="vec">v</span> &minus; <span class="vec">u</span>)
+              </div>
+            </div>
+            <div>
+              <p><strong>การหาการดลจากกราฟแรงกับเวลา (F–t)</strong></p>
+              <div class="formula-box math">
+                <i>I</i> = พื้นที่ใต้กราฟ <i>F</i>–<i>t</i>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-callout">
+            <strong>การประยุกต์ในชีวิตประจำวัน (แนว สสวท.):</strong> เมื่อการเปลี่ยนโมเมนตัม (<span class="math">&Delta;p</span>) คงที่ เช่น รถหยุดนิ่ง หรือรับลูกบอลที่พุ่งมา
+            การ<strong>ยืดเวลาการปะทะ (&Delta;t) ให้นานขึ้น</strong> จะทำให้<strong>แรงดลเฉลี่ย (F<sub>avg</sub>) ลดลง</strong> อย่างมาก
+            ตัวอย่างเช่น ถุงลมนิรภัยและกันชนยุบตัวของรถยนต์ เบาะรองรับนักกระโดดสูง และการผ่อนมือถอยหลังขณะรับลูกบอล
+          </div>
+
+          <!-- ภาพที่ 2 แบบโต้ตอบได้ (กราฟ F-t และการยืดเวลาปะทะ) -->
+          <div class="sim-panel">
+            <div class="sim-header">
+              <span class="sim-title">ภาพที่ 2 (Interactive): กราฟแรงดล–เวลา (F–t) กับการลดแรงกระแทกเมื่อยืดเวลา &Delta;t</span>
+              <button id="btn-reset-imp" class="btn btn-sm" type="button">รีเซ็ตค่า</button>
+            </div>
+            <div class="svg-wrap">
+              <svg id="imp-svg" viewBox="0 0 640 230" width="100%" height="230" aria-label="กราฟแรงดลกับเวลา F-t">
+                <!-- พื้นที่ใต้กราฟสามเหลี่ยม -->
+                <polygon id="imp-poly" points="70,185 170,45 270,185" fill="rgba(37,99,235,0.18)" stroke="#2563eb" stroke-width="3" />
+                <!-- แกนกราฟ -->
+                <line x1="70" y1="185" x2="590" y2="185" stroke="#0f172a" stroke-width="2.5" />
+                <line x1="70" y1="185" x2="70" y2="20" stroke="#0f172a" stroke-width="2.5" />
+                <!-- เส้นประระดับยอด F_max -->
+                <line id="imp-fmax-guide" x1="70" y1="45" x2="170" y2="45" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,4" />
+                <text id="imp-fmax-tick" x="62" y="49" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626">1200 N</text>
+                <text x="62" y="189" text-anchor="end" font-size="12" fill="#475569">0</text>
+                <!-- ป้ายเวลาสิ้นสุด delta t -->
+                <text id="imp-dt-tick" x="270" y="203" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Δt = 0.25 s</text>
+                <text x="70" y="203" text-anchor="middle" font-size="12" fill="#475569">0</text>
+                <text x="598" y="189" font-size="13" font-weight="700" fill="#0f172a">t (s)</text>
+                <text x="78" y="24" font-size="13" font-weight="700" fill="#0f172a">F (N)</text>
+                <!-- ป้ายพื้นที่ -->
+                <text id="imp-area-label" x="170" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">I = พื้นที่ = 150 N·s</text>
+              </svg>
+            </div>
+
+            <div class="sim-controls">
+              <div class="control-group">
+                <label><span>มวลวัตถุ (m)</span> <span id="val-imp-m">5 kg</span></label>
+                <input id="range-imp-m" type="range" min="1" max="15" step="1" value="5" />
+              </div>
+              <div class="control-group">
+                <label><span>ความเร็วที่ลดลงจนหยุด (u &rarr; 0)</span> <span id="val-imp-u">20 m/s</span></label>
+                <input id="range-imp-u" type="range" min="5" max="30" step="1" value="20" />
+              </div>
+              <div class="control-group">
+                <label><span>ช่วงเวลาปะทะ (&Delta;t)</span> <span id="val-imp-dt">0.25 s</span></label>
+                <input id="range-imp-dt" type="range" min="0.05" max="1.00" step="0.05" value="0.25" />
+              </div>
+            </div>
+
+            <div class="sim-result">
+              <div>
+                <strong>การดล (I = |&Delta;p|):</strong>
+                <span id="imp-res-I" style="font-weight:700;color:#1d4ed8;">100 N·s</span>
+              </div>
+              <div>
+                <strong>แรงดลเฉลี่ย (F<sub>avg</sub> = I/&Delta;t):</strong>
+                <span id="imp-res-favg" style="font-weight:700;color:#0f172a;">400 N</span>
+                &nbsp;|&nbsp;
+                <strong>ยอดแรงสูงสุด (F<sub>max</sub>):</strong>
+                <span id="imp-res-fmax" style="font-weight:700;color:#dc2626;">800 N</span>
+              </div>
+              <div>
+                <span id="imp-safety-badge" class="ex-topic">แรงกระแทกปานกลาง</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6.4 กฎการอนุรักษ์โมเมนตัม -->
+        <section id="sec6-conservation" class="card">
+          <span class="section-tag">หัวข้อที่ 6.4</span>
+          <h2>6.4 กฎการอนุรักษ์โมเมนตัม (Law of Conservation of Momentum)</h2>
+          <p>
+            เมื่อวัตถุสองก้อนชนกันหรือดีดตัวออกจากกัน แรงที่วัตถุทั้งสองกระทำต่อกันเป็น <strong>แรงกิริยา–ปฏิกิริยา</strong> ที่มีขนาดเท่ากันแต่ทิศตรงข้าม
+            (<span class="math"><span class="vec">F</span><sub>12</sub> = &minus;<span class="vec">F</span><sub>21</sub></span>)
+            และใช้เวลาชนเท่ากัน ดังนั้นผลรวมของการเปลี่ยนแปลงโมเมนตัมจึงหักล้างกันเป็นศูนย์
+          </p>
+          <p>
+            <strong>ใจความกฎการอนุรักษ์โมเมนตัม:</strong> "เมื่อไม่มีแรงภายนอกมากระทำต่อระบบ หรือแรงลัพธ์ภายนอกเป็นศูนย์
+            (<span class="math">&Sigma;<span class="vec">F</span><sub>ภายนอก</sub> = 0</span>) ผลรวมโมเมนตัมของระบบก่อนชนย่อมเท่ากับผลรวมโมเมนตัมของระบบหลังชนเสมอ"
+          </p>
+
+          <div class="formula-box math">
+            &Sigma;<span class="vec">p</span><sub>ก่อน</sub> = &Sigma;<span class="vec">p</span><sub>หลัง</sub>
+            &nbsp;&nbsp;&rArr;&nbsp;&nbsp;
+            <i>m</i><sub>1</sub><span class="vec">u</span><sub>1</sub> + <i>m</i><sub>2</sub><span class="vec">u</span><sub>2</sub>
+            = <i>m</i><sub>1</sub><span class="vec">v</span><sub>1</sub> + <i>m</i><sub>2</sub><span class="vec">v</span><sub>2</sub>
+          </div>
+          <ul class="var-list">
+            <li><strong>m<sub>1</sub>, m<sub>2</sub></strong> = มวลของวัตถุที่ 1 และ 2 (kg)</li>
+            <li><strong class="math"><span class="vec">u</span><sub>1</sub>, <span class="vec">u</span><sub>2</sub></strong> = ความเร็วก่อนชนของวัตถุที่ 1 และ 2 (m/s)</li>
+            <li><strong class="math"><span class="vec">v</span><sub>1</sub>, <span class="vec">v</span><sub>2</sub></strong> = ความเร็วหลังชนของวัตถุที่ 1 และ 2 (m/s)</li>
+          </ul>
+        </section>
+
+        <!-- 6.5 การชนและการดีดตัวแยกจากกัน -->
+        <section id="sec6-collisions" class="card">
+          <span class="section-tag">หัวข้อที่ 6.5</span>
+          <h2>6.5 การชนและการดีดตัวแยกจากกัน</h2>
+
+          <h3>6.5.1 การชนของวัตถุในหนึ่งมิติ (Collisions in 1D)</h3>
+          <p>
+            ในหลักสูตร สสวท. การชนในแนวเส้นตรงแบ่งตามการอนุรักษ์พลังงานจลน์ออกเป็น 2 ประเภทหลัก:
+          </p>
+
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>ประเภทการชน</th>
+                  <th>โมเมนตัมรวม (&Sigma;<span class="math vec">p</span>)</th>
+                  <th>พลังงานจลน์รวม (&Sigma;E<sub>k</sub>)</th>
+                  <th>สมการสำคัญเพิ่มเติม</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. การชนแบบยืดหยุ่น</strong><br /><span style="font-size:0.85rem;color:var(--text-muted);">(Elastic Collision)</span></td>
+                  <td><strong style="color:var(--success);">อนุรักษ์ (คงที่)</strong><br /><span class="math">&Sigma;p<sub>ก่อน</sub> = &Sigma;p<sub>หลัง</sub></span></td>
+                  <td><strong style="color:var(--success);">อนุรักษ์ (คงที่)</strong><br /><span class="math">&Sigma;E<sub>k,ก่อน</sub> = &Sigma;E<sub>k,หลัง</sub></span></td>
+                  <td>
+                    <span class="math">u<sub>1</sub> + v<sub>1</sub> = u<sub>2</sub> + v<sub>2</sub></span><br />
+                    <span style="font-size:0.85rem;color:var(--text-muted);">ถ้า m<sub>1</sub> = m<sub>2</sub> จะแลกเปลี่ยนความเร็วกัน</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>2. การชนแบบไม่ยืดหยุ่น</strong><br /><span style="font-size:0.85rem;color:var(--text-muted);">(Inelastic Collision)</span></td>
+                  <td><strong style="color:var(--success);">อนุรักษ์ (คงที่)</strong><br /><span class="math">&Sigma;p<sub>ก่อน</sub> = &Sigma;p<sub>หลัง</sub></span></td>
+                  <td><strong style="color:var(--danger);">ไม่อนุรักษ์ (ลดลง)</strong><br /><span class="math">&Sigma;E<sub>k,ก่อน</sub> &gt; &Sigma;E<sub>k,หลัง</sub></span></td>
+                  <td>สูญเสียพลังงานเป็นความร้อน เสียง หรือการเปลี่ยนรูป</td>
+                </tr>
+                <tr>
+                  <td><strong>กรณีพิเศษ: ชนแล้วติดกันไป</strong><br /><span style="font-size:0.85rem;color:var(--text-muted);">(Perfectly Inelastic)</span></td>
+                  <td><strong style="color:var(--success);">อนุรักษ์ (คงที่)</strong></td>
+                  <td><strong style="color:var(--danger);">สูญเสียพลังงานมากที่สุด</strong></td>
+                  <td><span class="math">m<sub>1</sub>u<sub>1</sub> + m<sub>2</sub>u<sub>2</sub> = (m<sub>1</sub> + m<sub>2</sub>)v</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="info-callout">
+            <strong>เชื่อมโยงกับบทที่ 5 (ลูกตุ้มขีปนาวุธ — Ballistic Pendulum):</strong>
+            เมื่อกระสุนวิ่งเข้าฝังในแท่งไม้แล้วแกว่งขึ้นสูง การแก้โจทย์ต้องแบ่งเป็น 2 ช่วง คือ
+            (1) <em>ขณะชนฝัง</em> ใช้ <strong>กฎการอนุรักษ์โมเมนตัม</strong> (พลังงานจลน์ไม่คงที่!) และ
+            (2) <em>ขณะแกว่งขึ้นสูง</em> ใช้ <strong>กฎการอนุรักษ์พลังงานกล</strong> จากบทที่ 5
+            <div class="callout-actions">
+              <button id="btn-jump-ch5-energy" class="btn btn-sm btn-outline-blue" type="button">ทบทวนกฎการอนุรักษ์พลังงานกล (บทที่ 5) &rarr;</button>
+            </div>
+          </div>
+
+          <!-- ภาพที่ 3 แบบเคลื่อนไหวและโต้ตอบได้ (การชนใน 1 มิติ) -->
+          <div class="sim-panel">
+            <div class="sim-header">
+              <span class="sim-title">ภาพที่ 3 (Animation): แบบจำลองการชนของรถทดลองใน 1 มิติ</span>
+              <div class="sim-actions">
+                <button id="btn-col-play" class="btn btn-sm btn-primary" type="button">เริ่มจำลอง</button>
+                <button id="btn-col-reset" class="btn btn-sm" type="button">รีเซ็ตตำแหน่ง</button>
+              </div>
+            </div>
+
+            <div class="sim-mode-bar">
+              <div class="mode-group" role="group" aria-label="ประเภทการชน">
+                <span style="font-size:0.84rem;font-weight:700;color:var(--text-muted);">ประเภท:</span>
+                <button class="preset-btn col-mode-btn active" data-col-mode="elastic" type="button">ชนแบบยืดหยุ่น</button>
+                <button class="preset-btn col-mode-btn" data-col-mode="inelastic" type="button">ชนแล้วติดกันไป (ไม่ยืดหยุ่น)</button>
+              </div>
+              <div class="preset-group" role="group" aria-label="ตัวอย่างสำเร็จรูป">
+                <span style="font-size:0.84rem;font-weight:700;color:var(--text-muted);">ตัวอย่าง:</span>
+                <button class="preset-btn col-preset-btn" data-preset="equal-rest" type="button">มวลเท่ากันชนนิ่ง</button>
+                <button class="preset-btn col-preset-btn" data-preset="head-on" type="button">ชนสวนทางกัน</button>
+                <button class="preset-btn col-preset-btn" data-preset="stick" type="button">ชนติดกันไป</button>
+              </div>
+            </div>
+
+            <div class="svg-wrap">
+              <svg id="col-svg" viewBox="0 0 640 205" width="100%" height="205" aria-label="แบบจำลองการชนในหนึ่งมิติ">
+                <defs>
+                  <marker id="ch6-col-arrow-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+                  </marker>
+                  <marker id="ch6-col-arrow-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c" />
+                  </marker>
+                </defs>
+
+                <!-- รางทดลองและผนังกั้น -->
+                <rect x="20" y="155" width="600" height="8" rx="4" fill="#334155" />
+                <line x1="20" y1="30" x2="20" y2="165" stroke="#64748b" stroke-width="3" />
+                <line x1="620" y1="30" x2="620" y2="165" stroke="#64748b" stroke-width="3" />
+
+                <!-- สถานะการชน -->
+                <text id="col-phase-badge" x="320" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">สถานะ: พร้อมจำลอง (ก่อนชน)</text>
+
+                <!-- รถทดลอง 1 -->
+                <g id="col-cart1-group">
+                  <rect id="col-cart1-rect" x="110" y="95" width="76" height="50" rx="6" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2.5" />
+                  <circle cx="128" cy="150" r="6" fill="#0f172a" />
+                  <circle cx="168" cy="150" r="6" fill="#0f172a" />
+                  <text id="col-cart1-text" x="148" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">m₁=2kg</text>
+                  <line id="col-v1-line" x1="148" y1="78" x2="208" y2="78" stroke="#1d4ed8" stroke-width="3" marker-end="url(#ch6-col-arrow-1)" />
+                  <text id="col-v1-label" x="148" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">+6.0 m/s</text>
+                </g>
+
+                <!-- รถทดลอง 2 -->
+                <g id="col-cart2-group">
+                  <rect id="col-cart2-rect" x="380" y="95" width="84" height="50" rx="6" fill="#fca5a5" stroke="#991b1b" stroke-width="2.5" />
+                  <circle cx="398" cy="150" r="6" fill="#0f172a" />
+                  <circle cx="446" cy="150" r="6" fill="#0f172a" />
+                  <text id="col-cart2-text" x="422" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">m₂=4kg</text>
+                  <line id="col-v2-line" x1="422" y1="78" x2="422" y2="78" stroke="#b91c1c" stroke-width="3" opacity="0" marker-end="url(#ch6-col-arrow-2)" />
+                  <text id="col-v2-label" x="422" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">0.0 m/s</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="sim-controls">
+              <div class="control-group">
+                <label><span>มวล m<sub>1</sub> (สีน้ำเงิน)</span> <span id="val-col-m1">2 kg</span></label>
+                <input id="range-col-m1" type="range" min="1" max="10" step="1" value="2" />
+              </div>
+              <div class="control-group">
+                <label><span>ความเร็วก่อนชน u<sub>1</sub></span> <span id="val-col-u1">+6 m/s</span></label>
+                <input id="range-col-u1" type="range" min="-10" max="10" step="1" value="6" />
+              </div>
+              <div class="control-group">
+                <label><span>มวล m<sub>2</sub> (สีแดง)</span> <span id="val-col-m2">4 kg</span></label>
+                <input id="range-col-m2" type="range" min="1" max="10" step="1" value="4" />
+              </div>
+              <div class="control-group">
+                <label><span>ความเร็วก่อนชน u<sub>2</sub></span> <span id="val-col-u2">0 m/s</span></label>
+                <input id="range-col-u2" type="range" min="-10" max="10" step="1" value="0" />
+              </div>
+            </div>
+
+            <div class="sim-result">
+              <div>
+                <strong>ความเร็วหลังชน:</strong>
+                <span id="col-res-vel" style="font-weight:700;color:#1e3a8a;">v₁ = -2.00 m/s, v₂ = +4.00 m/s</span>
+              </div>
+              <div id="col-res-status" style="font-size:0.9rem;color:var(--text-muted);">
+                เกิดการชนแบบยืดหยุ่น
+              </div>
+            </div>
+
+            <div class="energy-bars">
+              <div class="bar-item">
+                <div class="bar-label">
+                  <span style="color:#15803d;">โมเมนตัมรวม (&Sigma;p ก่อน &rarr; หลัง)</span>
+                  <span id="col-mom-text">12.0 &rarr; 12.0 kg·m/s</span>
+                </div>
+                <div class="bar-track"><div id="col-mom-bar" class="bar-fill bar-green" style="width:100%"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-label">
+                  <span style="color:#1d4ed8;">พลังงานจลน์รวม (&Sigma;E<sub>k</sub> หลังเทียบก่อน)</span>
+                  <span id="col-ek-text">36.0 &rarr; 36.0 J (คงที่ 100%)</span>
+                </div>
+                <div class="bar-track"><div id="col-ek-bar" class="bar-fill bar-ek" style="width:100%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <h3>6.5.2 การดีดตัวแยกจากกันของวัตถุในหนึ่งมิติ (Recoil / Separation)</h3>
+          <p>
+            เมื่อวัตถุสองก้อนเคยอยู่นิ่งติดกัน (เช่น ปืนใหญ่กับลูกปืน หรือมวลสองก้อนอัดติดสปริง) แล้วเกิดการระเบิดหรือดีดตัวแยกออกจากกัน
+            โมเมนตัมรวมเริ่มต้นเป็นศูนย์ (<span class="math">&Sigma;p<sub>ก่อน</sub> = 0</span>) ดังนั้นหลังแยกจากกันวัตถุทั้งสองจะเคลื่อนที่ไปใน <strong>ทิศตรงข้าม</strong>
+            ด้วยขนาดโมเมนตัมเท่ากัน:
+          </p>
+          <div class="formula-box math">
+            0 = <i>m</i><sub>1</sub><span class="vec">v</span><sub>1</sub> + <i>m</i><sub>2</sub><span class="vec">v</span><sub>2</sub>
+            &nbsp;&nbsp;&rArr;&nbsp;&nbsp;
+            <span class="frac"><span class="num"><i>v</i><sub>1</sub></span><span class="den"><i>v</i><sub>2</sub></span></span>
+            =
+            <span class="frac"><span class="num"><i>E</i><sub>k1</sub></span><span class="den"><i>E</i><sub>k2</sub></span></span>
+            =
+            <span class="frac"><span class="num"><i>m</i><sub>2</sub></span><span class="den"><i>m</i><sub>1</sub></span></span>
+          </div>
+          <p style="font-size:0.94rem;color:var(--text-muted);">
+            ข้อสังเกต: มวลก้อนที่<strong>เบากว่า</strong>จะได้<strong>อัตราเร็วและพลังงานจลน์มากกว่า</strong>ในอัตราส่วนผกผันกับมวล
+          </p>
+
+          <h3>6.5.3 เสริมพื้นฐาน: การชนในสองมิติ (Collisions in 2D)</h3>
+          <p>
+            หากแนวการเคลื่อนที่ก่อนและหลังชนไม่ได้อยู่ในแนวเส้นตรงเดียวกัน (เช่น การชนของลูกบิลเลียดหรือรถที่ทางแยก)
+            ให้<strong>แยกคิดกฎการอนุรักษ์โมเมนตัมตามแกน X และแกน Y อย่างอิสระ</strong>:
+          </p>
+          <div class="formula-grid">
+            <div>
+              <div class="formula-box math">
+                &Sigma;<i>p</i><sub>x,ก่อน</sub> = &Sigma;<i>p</i><sub>x,หลัง</sub>
+              </div>
+            </div>
+            <div>
+              <div class="formula-box math">
+                &Sigma;<i>p</i><sub>y,ก่อน</sub> = &Sigma;<i>p</i><sub>y,หลัง</sub>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:0.94rem;color:var(--text-muted);">
+            กรณีพิเศษ: หากวัตถุมวลเท่ากัน (m<sub>1</sub> = m<sub>2</sub>) ชนวัตถุที่อยู่นิ่งแบบยืดหยุ่นในสองมิติ หลังชนวัตถุทั้งสองจะแยกออกจากกันทำมุมตั้งฉากเสมอ (&theta;<sub>1</sub> + &theta;<sub>2</sub> = 90&deg;)
+          </p>
+        </section>
+
+        <!-- แบบฝึกหัดท้ายบทที่ 6 -->
+        <section id="sec6-exercises" class="card">
+          <span class="section-tag">แบบฝึกหัดท้ายบทที่ 6 (20 ข้อ)</span>
+          <h2>แบบฝึกหัดโมเมนตัมและการชน พร้อมเฉลยอย่างละเอียด</h2>
+          <div class="exercises-toolbar">
+            <div class="filter-tabs" data-chapter-filter="ch6" role="tablist" aria-label="กรองแบบฝึกหัดบทที่ 6">
+              <button class="filter-tab active" data-filter="all" type="button">ทั้งหมด (20)</button>
+              <button class="filter-tab" data-filter="momentum" type="button">โมเมนตัมและการดล (ข้อ 1–7)</button>
+              <button class="filter-tab" data-filter="collision" type="button">อนุรักษ์โมเมนตัมและการชน 1 มิติ (ข้อ 8–14)</button>
+              <button class="filter-tab" data-filter="recoil" type="button">การดีดตัว / 2 มิติ / ประยุกต์ (ข้อ 15–20)</button>
+            </div>
+            <div style="font-size:0.88rem;color:var(--text-muted);">
+              หมายเหตุ: ค่าความเร่งโน้มถ่วงที่ใช้ในแบบฝึกหัดคือ <strong>g = 10 m/s<sup>2</sup></strong>
+            </div>
+          </div>
+
+          <div id="exercise-list-ch6" class="exercise-list"></div>
+        </section>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- CHAPTER 5: งานและพลังงาน (จาก work-and-energy-app)                 -->
+      <!-- ================================================================= -->
+      <div id="chapter-ch5" class="chapter-view hidden" data-chapter-view="ch5">
+        <!-- 1. งาน -->
+        <section id="sec5-work" class="card">
+          <span class="section-tag">หัวข้อที่ 1</span>
+          <h2>1. งาน (Work: W)</h2>
+          <p>
+            ในทางฟิสิกส์ <strong>"งาน"</strong> จะเกิดขึ้นก็ต่อเมื่อมีแรงมากระทำต่อวัตถุ แล้วส่งผลให้วัตถุเกิดการเคลื่อนที่
+            (เกิดการกระจัด) ไปในแนวเดียวกับแรง หรือมีองค์ประกอบของแรงในแนวเดียวกับการกระจัด
+          </p>
+
+          <!-- ภาพที่ 1 แบบโต้ตอบได้ -->
+          <div class="sim-panel">
+            <div class="sim-header">
+              <span class="sim-title">ภาพที่ 1 (Interactive): การเกิดงานเมื่อออกแรงดึงวัตถุทำมุมกับแนวระดับ</span>
+              <button id="btn-reset-work" class="btn btn-sm" type="button">รีเซ็ตค่า</button>
+            </div>
+            <div class="svg-wrap">
+              <svg id="work-svg" viewBox="0 0 640 230" width="100%" height="230" aria-label="แผนภาพแรงและการกระจัด">
+                <defs>
+                  <marker id="ch5-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+                  </marker>
+                  <marker id="ch5-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a" />
+                  </marker>
+                  <marker id="ch5-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+                  </marker>
+                </defs>
+
+                <!-- พื้นระดับ -->
+                <line x1="40" y1="165" x2="600" y2="165" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
+
+                <!-- กล่องมวล m -->
+                <rect x="140" y="95" width="140" height="68" rx="4" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2.5" />
+                <text x="210" y="135" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">Mass (m)</text>
+
+                <!-- เส้นประแนวระดับ -->
+                <line x1="280" y1="95" x2="450" y2="95" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,5" />
+
+                <!-- เส้นมุม theta -->
+                <path id="work-arc" d="M 335 95 A 55 55 0 0 0 328 67" fill="none" stroke="#0f172a" stroke-width="1.5" />
+                <text id="work-theta-label" x="344" y="84" font-size="16" font-style="italic" fill="#0f172a">&theta;</text>
+
+                <!-- เวกเตอร์องค์ประกอบแนวระดับ F cos θ -->
+                <line id="work-fx-line" x1="280" y1="95" x2="395" y2="95" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="4,3" marker-end="url(#ch5-arrow-blue)" />
+                <text id="work-fx-label" x="340" y="114" text-anchor="middle" font-size="13" fill="#2563eb" font-weight="600">F cos &theta;</text>
+
+                <!-- เวกเตอร์แรง F -->
+                <line id="work-f-line" x1="280" y1="95" x2="400" y2="35" stroke="#dc2626" stroke-width="3.5" marker-end="url(#ch5-arrow-red)" />
+                <text id="work-f-label" x="405" y="32" font-size="15" font-weight="700" fill="#dc2626">Force (F)</text>
+
+                <!-- เวกเตอร์การกระจัด s -->
+                <line x1="140" y1="185" x2="480" y2="185" stroke="#16a34a" stroke-width="3.5" marker-end="url(#ch5-arrow-green)" />
+                <text x="310" y="210" text-anchor="middle" font-size="15" font-weight="600" fill="#16a34a">Displacement (s)</text>
+              </svg>
+            </div>
+
+            <div class="sim-controls">
+              <div class="control-group">
+                <label><span>แรง (F)</span> <span id="val-F">50 N</span></label>
+                <input id="range-F" type="range" min="10" max="200" step="5" value="50" />
+              </div>
+              <div class="control-group">
+                <label><span>การกระจัด (s)</span> <span id="val-s">10 m</span></label>
+                <input id="range-s" type="range" min="1" max="50" step="1" value="10" />
+              </div>
+              <div class="control-group">
+                <label><span>มุม (&theta;)</span> <span id="val-theta">30°</span></label>
+                <input id="range-theta" type="range" min="0" max="180" step="5" value="30" />
+              </div>
+            </div>
+
+            <div class="sim-result">
+              <div>
+                <strong>การคำนวณ:</strong>
+                <span id="work-calc-text">W = 50 × 10 × cos(30°)</span>
+              </div>
+              <div>
+                <strong>ผลลัพธ์งาน (W):</strong>
+                <span id="work-result-val" style="font-size:1.15rem;font-weight:700;color:#1d4ed8;">433.01 J</span>
+                <span id="work-sign-badge" class="ex-topic" style="margin-left:0.4rem;">งานเป็นบวก (+)</span>
+              </div>
+            </div>
+          </div>
+
+          <p><strong>สมการการคำนวณงาน</strong></p>
+          <div class="formula-box math">
+            <i>W</i> = <i>F</i> &middot; <i>s</i> &middot; cos(<i>&theta;</i>)
+          </div>
+          <ul class="var-list">
+            <li><strong>W</strong> = งาน (มีหน่วยเป็น จูล, J หรือ นิวตัน&middot;เมตร)</li>
+            <li><strong>F</strong> = ขนาดของแรงที่กระทำ (นิวตัน, N)</li>
+            <li><strong>s</strong> = ขนาดของการกระจัดที่วัตถุเคลื่อนที่ได้ (เมตร, m)</li>
+            <li><strong>&theta;</strong> = มุมระหว่างทิศทางของแรงและการกระจัด</li>
+          </ul>
+
+          <h3>เงื่อนไขของงาน</h3>
+          <div class="condition-grid">
+            <div class="cond-box cond-pos">
+              <strong>งานเป็นบวก (+)</strong>
+              แรงและการกระจัดไปทางเดียวกัน (ช่วยเพิ่มพลังงาน) เช่น 0° &le; &theta; &lt; 90°
+            </div>
+            <div class="cond-box cond-zero">
+              <strong>งานเป็นศูนย์ (0)</strong>
+              แรงตั้งฉากกับการกระจัด (&theta; = 90°) หรือวัตถุไม่เคลื่อนที่ (s = 0)
+            </div>
+            <div class="cond-box cond-neg">
+              <strong>งานเป็นลบ (-)</strong>
+              แรงและการกระจัดมีทิศตรงข้ามกัน เช่น แรงเสียดทาน (ต้านการเคลื่อนที่, &theta; = 180°)
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. กำลัง -->
+        <section id="sec5-power" class="card">
+          <span class="section-tag">หัวข้อที่ 2</span>
+          <h2>2. กำลัง (Power: P)</h2>
+          <p>
+            <strong>กำลัง</strong> คือ อัตราการทำงาน หรือ ปริมาณงานที่ทำได้ในหนึ่งหน่วยเวลา
+            ใช้บอกว่าเครื่องยนต์หรือคนออกแรงทำงานได้เร็วแค่ไหน
+          </p>
+
+          <p><strong>สมการการคำนวณกำลัง</strong></p>
+          <div class="formula-box math">
+            <i>P</i> = <span class="frac"><span class="num"><i>W</i></span><span class="den"><i>t</i></span></span>
+            &nbsp;&nbsp;หรือ&nbsp;&nbsp;
+            <i>P</i> = <i>F</i> &middot; <i>v</i>
+          </div>
+          <ul class="var-list">
+            <li><strong>P</strong> = กำลัง (หน่วยเป็น วัตต์, W หรือ จูล/วินาที)</li>
+            <li><strong>t</strong> = เวลาที่ใช้ในการทำงาน (วินาที, s)</li>
+            <li><strong>v</strong> = ความเร็วของวัตถุ (เมตร/วินาที, m/s)</li>
+          </ul>
+        </section>
+
+        <!-- 3. พลังงานกล -->
+        <section id="sec5-energy" class="card">
+          <span class="section-tag">หัวข้อที่ 3</span>
+          <h2>3. พลังงานกล (Mechanical Energy: E)</h2>
+          <p>
+            <strong>พลังงาน</strong> คือ ความสามารถในการทำงาน พลังงานกลที่สำคัญแบ่งออกเป็น 2 ประเภทหลัก ได้แก่:
+          </p>
+
+          <h3>3.1 พลังงานจลน์ (Kinetic Energy: E<sub>k</sub>)</h3>
+          <p>
+            คือ พลังงานที่สะสมอยู่ในวัตถุอันเนื่องมาจากการ <strong>"เคลื่อนที่"</strong> วัตถุที่มีความเร็วจะมีพลังงานจลน์เสมอ
+          </p>
+          <div class="formula-box math">
+            <i>E</i><sub>k</sub> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> &middot; <i>m</i> &middot; <i>v</i><sup>2</sup>
+          </div>
+          <ul class="var-list">
+            <li>โดย <strong>m</strong> คือ มวล (kg) และ <strong>v</strong> คือ ความเร็ว (m/s)</li>
+          </ul>
+
+          <h3>3.2 พลังงานศักย์ (Potential Energy: E<sub>p</sub>)</h3>
+          <p>
+            คือ พลังงานที่สะสมอยู่ในวัตถุอันเนื่องมาจาก <strong>"ตำแหน่ง"</strong> หรือ <strong>"สภาพ"</strong> ของวัตถุ แบ่งออกเป็น:
+          </p>
+          <div class="formula-grid">
+            <div>
+              <p><strong>ก) พลังงานศักย์โน้มถ่วง:</strong> ขึ้นอยู่กับความสูงจากระดับอ้างอิง</p>
+              <div class="formula-box math">
+                <i>E</i><sub>p</sub> = <i>mgh</i>
+              </div>
+            </div>
+            <div>
+              <p><strong>ข) พลังงานศักย์ยืดหยุ่น:</strong> พลังงานในสปริงเมื่อถูกยืดหรือหด</p>
+              <div class="formula-box math">
+                <i>E</i><sub>p</sub> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> &middot; <i>k</i> &middot; <i>x</i><sup>2</sup>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. กฎการอนุรักษ์พลังงานกล -->
+        <section id="sec5-conservation" class="card">
+          <span class="section-tag">หัวข้อที่ 4</span>
+          <h2>4. กฎการอนุรักษ์พลังงานกล (Law of Conservation of Energy)</h2>
+          <p>
+            กฎนี้กล่าวว่า <strong>"พลังงานไม่สามารถสร้างขึ้นใหม่หรือทำให้สูญหายได้ แต่สามารถเปลี่ยนรูปหรือถ่ายโอนระหว่างกันได้"</strong>
+            หากระบบไม่มีแรงภายนอกหรือแรงเสียดทานมากระทำ พลังงานกลรวมของระบบจะคงที่เสมอ
+          </p>
+
+          <div class="formula-box math">
+            <i>E</i><sub>เริ่มต้น</sub> = <i>E</i><sub>สุดท้าย</sub>
+          </div>
+
+          <!-- ภาพที่ 2 แบบเคลื่อนไหวได้ -->
+          <div class="sim-panel">
+            <div class="sim-header">
+              <span class="sim-title">ภาพที่ 2 (Animation): การเปลี่ยนรูปพลังงานของการแกว่งลูกตุ้ม (ศักย์ &harr; จลน์)</span>
+              <button id="btn-pendulum-toggle" class="btn btn-sm btn-primary" type="button">หยุดชั่วคราว</button>
+            </div>
+            <div class="svg-wrap">
+              <svg id="pendulum-svg" viewBox="0 0 600 250" width="100%" height="250" aria-label="การแกว่งของลูกตุ้ม">
+                <!-- คานด้านบน -->
+                <line x1="120" y1="20" x2="480" y2="20" stroke="#1e293b" stroke-width="5" stroke-linecap="round" />
+                <!-- เส้นประแนวดิ่ง -->
+                <line x1="300" y1="20" x2="300" y2="210" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,5" />
+                <!-- แนวโค้งการแกว่ง -->
+                <path d="M 178 138 A 170 170 0 0 0 422 138" fill="none" stroke="#99f6e4" stroke-width="2.5" stroke-dasharray="6,4" />
+
+                <!-- ตำแหน่งอ้างอิงซ้าย-ขวา-กลาง -->
+                <circle cx="178" cy="138" r="14" fill="rgba(239,68,68,0.18)" stroke="#ef4444" stroke-dasharray="3,3" />
+                <circle cx="422" cy="138" r="14" fill="rgba(239,68,68,0.18)" stroke="#ef4444" stroke-dasharray="3,3" />
+                <circle cx="300" cy="190" r="14" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-dasharray="3,3" />
+
+                <!-- เชือกและลูกตุ้มที่เคลื่อนที่ -->
+                <line id="pendulum-rod" x1="300" y1="20" x2="300" y2="190" stroke="#334155" stroke-width="3" />
+                <circle id="pendulum-bob" cx="300" cy="190" r="18" fill="#2563eb" stroke="#0f172a" stroke-width="2" />
+
+                <!-- ป้ายกำกับ -->
+                <text x="115" y="172" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="600">Max Ep / Min Ek (v = 0)</text>
+                <text x="485" y="172" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="600">Max Ep / Min Ek (v = 0)</text>
+                <text x="300" y="232" text-anchor="middle" font-size="12" fill="#1d4ed8" font-weight="600">Min Ep / Max Ek (v = max)</text>
+              </svg>
+            </div>
+            <div class="energy-bars">
+              <div class="bar-item">
+                <div class="bar-label">
+                  <span style="color:#dc2626;">พลังงานศักย์ (E<sub>p</sub>)</span>
+                  <span id="pendulum-ep-pct">0%</span>
+                </div>
+                <div class="bar-track"><div id="pendulum-ep-bar" class="bar-fill bar-ep" style="width:0%"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-label">
+                  <span style="color:#1d4ed8;">พลังงานจลน์ (E<sub>k</sub>)</span>
+                  <span id="pendulum-ek-pct">100%</span>
+                </div>
+                <div class="bar-track"><div id="pendulum-ek-bar" class="bar-fill bar-ek" style="width:100%"></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. ทฤษฎีบทงานและพลังงานจลน์ -->
+        <section id="sec5-theorem" class="card">
+          <span class="section-tag">หัวข้อที่ 5</span>
+          <h2>5. ทฤษฎีบทงานและพลังงานจลน์ (Work-Kinetic Energy Theorem)</h2>
+          <p>
+            งานลัพธ์ทั้งหมดที่กระทำต่อวัตถุ จะมีค่าเท่ากับ พลังงานจลน์ของวัตถุที่เปลี่ยนแปลงไป
+          </p>
+          <div class="formula-box math">
+            <i>W</i><sub>net</sub> = &Delta;<i>E</i><sub>k</sub> = <i>E</i><sub>k2</sub> &minus; <i>E</i><sub>k1</sub>
+          </div>
+        </section>
+
+        <!-- แบบฝึกหัดและเฉลยละเอียด บทที่ 5 -->
+        <section id="sec5-exercises" class="card">
+          <span class="section-tag">แบบฝึกหัดท้ายบท (20 ข้อ)</span>
+          <h2>แบบฝึกหัดพร้อมเฉลยอย่างละเอียด</h2>
+          <div class="exercises-toolbar">
+            <div class="filter-tabs" data-chapter-filter="ch5" role="tablist" aria-label="กรองแบบฝึกหัดบทที่ 5">
+              <button class="filter-tab active" data-filter="all" type="button">ทั้งหมด (20)</button>
+              <button class="filter-tab" data-filter="work" type="button">งาน (ข้อ 1–10)</button>
+              <button class="filter-tab" data-filter="energy" type="button">พลังงานจลน์/ศักย์ (ข้อ 11–15)</button>
+              <button class="filter-tab" data-filter="conservation" type="button">อนุรักษ์พลังงาน/ทฤษฎีบทฯ (ข้อ 16–20)</button>
+            </div>
+            <div style="font-size:0.88rem;color:var(--text-muted);">
+              หมายเหตุ: ค่าความเร่งโน้มถ่วงที่ใช้ในแบบฝึกหัดคือ <strong>g = 10 m/s<sup>2</sup></strong>
+            </div>
+          </div>
+
+          <div id="exercise-list-ch5" class="exercise-list"></div>
+        </section>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- CHAPTER 7: การเคลื่อนที่แนวโค้ง (IPST)                             -->
+      <!-- ================================================================= -->
+      <div id="chapter-ch7" class="chapter-view" data-chapter-view="ch7">
+        <!-- 7.1 การเคลื่อนที่แบบโพรเจกไทล์ -->
+        <section id="sec7-projectile" class="card">
+          <span class="section-tag">หัวข้อที่ 7.1</span>
+          <h2>7.1 การเคลื่อนที่แบบโพรเจกไทล์ (Projectile Motion)</h2>
+          <p>
+            ตามหลักสูตร สสวท. <strong>การเคลื่อนที่แบบโพรเจกไทล์</strong> คือ การเคลื่อนที่ของวัตถุเป็นแนวโค้งพาราโบลาภายใต้แรงโน้มถ่วงของโลกเพียงอย่างเดียว
+            (ไม่คิดแรงต้านอากาศ) หัวใจสำคัญคือ <strong>การเคลื่อนที่ในแนวระดับ (แกน X) และแนวดิ่ง (แกน Y) เป็นอิสระต่อกัน</strong> แต่ใช้ <strong>เวลา (t) เดียวกัน</strong>
+          </p>
+
+          <div class="formula-grid">
+            <div>
+              <p><strong>แนวระดับ (แกน X): ความเร็วคงที่ (<span class="math">a<sub>x</sub> = 0</span>)</strong></p>
+              <div class="formula-box math">
+                <i>v</i><sub>x</sub> = <i>u</i><sub>x</sub> = <i>u</i> cos &theta;
+                &nbsp;|&nbsp;
+                <i>s</i><sub>x</sub> = <i>u</i><sub>x</sub> <i>t</i>
+              </div>
+            </div>
+            <div>
+              <p><strong>แนวดิ่ง (แกน Y): ความเร่งคงที่ (<span class="math">a<sub>y</sub> = &minus;g</span>)</strong></p>
+              <div class="formula-box math">
+                <i>u</i><sub>y</sub> = <i>u</i> sin &theta;
+                &nbsp;|&nbsp;
+                <i>s</i><sub>y</sub> = <i>u</i><sub>y</sub><i>t</i> &minus; <span class="frac"><span class="num">1</span><span class="den">2</span></span><i>gt</i><sup>2</sup>
+              </div>
+            </div>
+          </div>
+
+          <p><strong>สูตรลัดเฉพาะกรณีจุดเริ่มต้นและจุดตกอยู่บนระดับเดียวกัน</strong></p>
+          <div class="formula-box math">
+            <i>T</i> = <span class="frac"><span class="num">2<i>u</i> sin &theta;</span><span class="den"><i>g</i></span></span>
+            &nbsp;&nbsp;,&nbsp;&nbsp;
+            <i>H</i><sub>max</sub> = <span class="frac"><span class="num"><i>u</i><sup>2</sup> sin<sup>2</sup> &theta;</span><span class="den">2<i>g</i></span></span>
+            &nbsp;&nbsp;,&nbsp;&nbsp;
+            <i>R</i> = <span class="frac"><span class="num"><i>u</i><sup>2</sup> sin(2&theta;)</span><span class="den"><i>g</i></span></span>
+          </div>
+
+          <div class="condition-grid">
+            <div class="cond-box cond-info">
+              <strong>ณ จุดสูงสุด</strong>
+              ความเร็วแนวดิ่งเป็นศูนย์ (<span class="math">v<sub>y</sub> = 0</span>) แต่ความเร็วยังไม่เป็นศูนย์ โดย <span class="math">v<sub>min</sub> = u<sub>x</sub> = u cos &theta;</span>
+            </div>
+            <div class="cond-box cond-pos">
+              <strong>มุมยิง 45&deg; และมุมคู่เติมเต็ม</strong>
+              ยิงมุม <strong>45&deg;</strong> ได้ระยะไกลสุด (<span class="math">R<sub>max</sub> = u<sup>2</sup>/g</span>) และมุมรวมกันได้ 90&deg; (เช่น 30&deg; กับ 60&deg;) ตกไกลเท่ากัน
+            </div>
+            <div class="cond-box cond-zero">
+              <strong>ยิงแนวระดับจากที่สูง (<span class="math">&theta; = 0&deg;</span>)</strong>
+              <span class="math">u<sub>y</sub> = 0</span> เวลาตกขึ้นกับความสูงเท่านั้น (<span class="math">h = &frac12;gt<sup>2</sup></span>)
+            </div>
+          </div>
+
+          <!-- ภาพที่ 1 แบบเคลื่อนไหวและโต้ตอบได้ (โพรเจกไทล์) -->
+          <div class="sim-panel">
+            <div class="sim-header">
+              <span class="sim-title">ภาพที่ 1 (Animation): แบบจำลองการเคลื่อนที่แบบโพรเจกไทล์พร้อมเวกเตอร์ v<sub>x</sub> และ v<sub>y</sub></span>
+              <div class="sim-actions">
+                <button id="btn-proj-play" class="btn btn-sm btn-primary" type="button">ยิง / เล่น</button>
+                <button id="btn-proj-reset" class="btn btn-sm" type="button">รีเซ็ต</button>
+              </div>
+            </div>
+
+            <div class="sim-mode-bar">
+              <div class="preset-group" role="group" aria-label="ตัวอย่างโพรเจกไทล์">
+                <span style="font-size:0.84rem;font-weight:700;color:var(--text-muted);">ตัวอย่าง:</span>
+                <button class="preset-btn proj-preset-btn active" data-proj-preset="max-range" type="button">มุม 45° ไกลสุด</button>
+                <button class="preset-btn proj-preset-btn" data-proj-preset="low-angle" type="button">มุม 30°</button>
+                <button class="preset-btn proj-preset-btn" data-proj-preset="cliff" type="button">ยิงแนวราบจากหน้าผา</button>
+              </div>
+            </div>
+
+            <div class="svg-wrap">
+              <svg id="proj-svg" viewBox="0 0 640 245" width="100%" height="245" aria-label="แบบจำลองโพรเจกไทล์">
+                <defs>
+                  <marker id="ch7-proj-arrow-vx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a" />
+                  </marker>
+                  <marker id="ch7-proj-arrow-vy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+                  </marker>
+                </defs>
+
+                <!-- พื้นดินและหน้าผา -->
+                <line x1="30" y1="210" x2="615" y2="210" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />
+                <rect id="proj-cliff" x="30" y="210" width="35" height="0" fill="#cbd5e1" stroke="#475569" stroke-width="1.5" />
+
+                <!-- เส้นวิถีโค้งพาราโบลา -->
+                <path id="proj-path" d="M 65 210" fill="none" stroke="#93c5fd" stroke-width="2.5" stroke-dasharray="6,4" />
+                <circle id="proj-peak-dot" cx="65" cy="210" r="4" fill="#d97706" opacity="0" />
+                <text id="proj-peak-label" x="65" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309" opacity="0">จุดสูงสุด</text>
+
+                <!-- ลูกบอลและเวกเตอร์ vx, vy -->
+                <line id="proj-vx-line" x1="65" y1="210" x2="105" y2="210" stroke="#16a34a" stroke-width="2.5" marker-end="url(#ch7-proj-arrow-vx)" />
+                <line id="proj-vy-line" x1="65" y1="210" x2="65" y2="170" stroke="#dc2626" stroke-width="2.5" marker-end="url(#ch7-proj-arrow-vy)" />
+                <circle id="proj-ball" cx="65" cy="210" r="8" fill="#2563eb" stroke="#0f172a" stroke-width="2" />
+
+                <text id="proj-svg-info" x="330" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">t = 0.00 s | vₓ = 17.7 m/s, vᵧ = +17.7 m/s</text>
+              </svg>
+            </div>
+
+            <div class="sim-controls">
+              <div class="control-group">
+                <label><span>อัตราเร็วต้น (u)</span> <span id="val-proj-u">25 m/s</span></label>
+                <input id="range-proj-u" type="range" min="10" max="40" step="1" value="25" />
+              </div>
+              <div class="control-group">
+                <label><span>มุมยิง (&theta;)</span> <span id="val-proj-theta">45°</span></label>
+                <input id="range-proj-theta" type="range" min="0" max="80" step="5" value="45" />
+              </div>
+              <div class="control-group">
+                <label><span>ความสูงจุดยิง (h<sub>0</sub>)</span> <span id="val-proj-h">0 m</span></label>
+                <input id="range-proj-h" type="range" min="0" max="40" step="5" value="0" />
+              </div>
+            </div>
+
+            <div class="sim-result">
+              <div>
+                <strong>เวลาตกทั้งหมด (T):</strong>
+                <span id="proj-res-t" style="font-weight:700;color:#1e3a8a;">3.54 s</span>
+              </div>
+              <div>
+                <strong>ความสูงสูงสุด (H<sub>max</sub>):</strong>
+                <span id="proj-res-h" style="font-weight:700;color:#b45309;">15.6 m</span>
+                &nbsp;|&nbsp;
+                <strong>ระยะตกแนวราบ (R):</strong>
+                <span id="proj-res-r" style="font-weight:700;color:#15803d;">62.5 m</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7.2 การเคลื่อนที่แบบวงกลมสม่ำเสมอ -->
+        <section id="sec7-circular-basic" class="card">
+          <span class="section-tag">หัวข้อที่ 7.2</span>
+          <h2>7.2 การเคลื่อนที่แบบวงกลมสม่ำเสมอ (Uniform Circular Motion)</h2>
+          <p>
+            เป็นการเคลื่อนที่ของวัตถุเป็นรูปวงกลมด้วย <strong>อัตราเร็วคงตัว</strong> แต่ <strong>ทิศทางของความเร็วเปลี่ยนตลอดเวลา</strong>
+            จึงเกิดความเร่งและแรงลัพธ์ที่พุ่งเข้าสู่ศูนย์กลางวงกลมตลอดเวลา (ตั้งฉากกับทิศการเคลื่อนที่เสมอ)
+          </p>
+
+          <div class="formula-grid">
+            <div>
+              <p><strong>อัตราเร็วเชิงเส้น (<span class="math">v</span>) และเชิงมุม (<span class="math">&omega;</span>)</strong></p>
+              <div class="formula-box math">
+                &omega; = <span class="frac"><span class="num">2&pi;</span><span class="den"><i>T</i></span></span> = 2&pi;<i>f</i>
+                &nbsp;|&nbsp;
+                <i>v</i> = &omega;<i>r</i> = <span class="frac"><span class="num">2&pi;<i>r</i></span><span class="den"><i>T</i></span></span>
+              </div>
+            </div>
+            <div>
+              <p><strong>ความเร่งและแรงสู่ศูนย์กลาง</strong></p>
+              <div class="formula-box math">
+                <i>a</i><sub>c</sub> = <span class="frac"><span class="num"><i>v</i><sup>2</sup></span><span class="den"><i>r</i></span></span> = &omega;<sup>2</sup><i>r</i>
+                &nbsp;|&nbsp;
+                <i>F</i><sub>c</sub> = <span class="frac"><span class="num"><i>mv</i><sup>2</sup></span><span class="den"><i>r</i></span></span> = <i>m</i>&omega;<sup>2</sup><i>r</i>
+              </div>
+            </div>
+          </div>
+          <ul class="var-list">
+            <li><strong>T</strong> = คาบ (เวลาที่ใช้เคลื่อนที่ครบ 1 รอบ, วินาที) และ <strong>f</strong> = ความถี่ (จำนวนรอบใน 1 วินาที, Hz) โดย <span class="math">T = 1/f</span></li>
+            <li><strong>งานเนื่องจากแรงสู่ศูนย์กลางเป็นศูนย์ (<span class="math">W = 0</span>):</strong> เพราะทิศของ <span class="math vec">F</span><sub>c</sub> ตั้งฉากกับความเร็ว <span class="math vec">v</span> ตลอดเวลา แรงนี้จึงเปลี่ยนเฉพาะทิศทางไม่ทำให้อัตราเร็วเปลี่ยน</li>
+          </ul>
+
+          <!-- ภาพที่ 2 แบบเคลื่อนไหวได้ (วงกลมสม่ำเสมอ) -->
+          <div class="sim-panel">
+            <div class="sim-header">
+              <span class="sim-title">ภาพที่ 2 (Animation): ทิศของความเร็วเชิงเส้น (<span class="math vec">v</span>) และแรงสู่ศูนย์กลาง (<span class="math vec">F</span><sub>c</sub>)</span>
+              <div class="sim-actions">
+                <button id="btn-circ-toggle" class="btn btn-sm btn-primary" type="button">หยุดชั่วคราว</button>
+                <button id="btn-circ-reset" class="btn btn-sm" type="button">รีเซ็ตค่า</button>
+              </div>
+            </div>
+
+            <div class="svg-wrap">
+              <svg id="circ-svg" viewBox="0 0 640 245" width="100%" height="245" aria-label="การเคลื่อนที่แบบวงกลมสม่ำเสมอ">
+                <defs>
+                  <marker id="ch7-circ-arrow-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a" />
+                  </marker>
+                  <marker id="ch7-circ-arrow-fc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+                  </marker>
+                </defs>
+
+                <!-- วงโคจรและจุดศูนย์กลาง -->
+                <circle id="circ-orbit" cx="320" cy="122" r="76" fill="none" stroke="#93c5fd" stroke-width="2.5" stroke-dasharray="6,4" />
+                <circle cx="320" cy="122" r="4" fill="#0f172a" />
+                <text x="320" y="139" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">จุดศูนย์กลาง O</text>
+
+                <!-- เส้นรัศมีและลูกบอล -->
+                <line id="circ-rad-line" x1="320" y1="122" x2="396" y2="122" stroke="#cbd5e1" stroke-width="2" />
+                <line id="circ-fc-line" x1="396" y1="122" x2="352" y2="122" stroke="#dc2626" stroke-width="3" marker-end="url(#ch7-circ-arrow-fc)" />
+                <line id="circ-v-line" x1="396" y1="122" x2="396" y2="62" stroke="#16a34a" stroke-width="3" marker-end="url(#ch7-circ-arrow-v)" />
+                <circle id="circ-ball" cx="396" cy="122" r="10" fill="#2563eb" stroke="#0f172a" stroke-width="2" />
+
+                <text id="circ-v-label" x="410" y="65" font-size="12" font-weight="700" fill="#15803d">v (สัมผัสวงกลม)</text>
+                <text id="circ-fc-label" x="355" y="110" font-size="12" font-weight="700" fill="#dc2626">F_c</text>
+              </svg>
+            </div>
+
+            <div class="sim-controls">
+              <div class="control-group">
+                <label><span>มวล (m)</span> <span id="val-circ-m">2 kg</span></label>
+                <input id="range-circ-m" type="range" min="1" max="10" step="1" value="2" />
+              </div>
+              <div class="control-group">
+                <label><span>อัตราเร็วเชิงเส้น (v)</span> <span id="val-circ-v">8 m/s</span></label>
+                <input id="range-circ-v" type="range" min="2" max="20" step="1" value="8" />
+              </div>
+              <div class="control-group">
+                <label><span>รัศมีวงกลม (r)</span> <span id="val-circ-r">4 m</span></label>
+                <input id="range-circ-r" type="range" min="1" max="10" step="1" value="4" />
+              </div>
+            </div>
+
+            <div class="sim-result">
+              <div>
+                <strong>&omega; = v/r:</strong> <span id="circ-res-omega" style="font-weight:700;color:#1e3a8a;">2.00 rad/s</span>
+                &nbsp;|&nbsp;
+                <strong>คาบ (T):</strong> <span id="circ-res-T" style="font-weight:700;color:#0f172a;">3.14 s</span>
+              </div>
+              <div>
+                <strong>a<sub>c</sub>:</strong> <span id="circ-res-ac" style="font-weight:700;color:#b45309;">16.0 m/s²</span>
+                &nbsp;|&nbsp;
+                <strong>F<sub>c</sub>:</strong> <span id="circ-res-fc" style="font-weight:700;color:#dc2626;">32.0 N</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7.3 การประยุกต์วงกลมในแนวระดับ -->
+        <section id="sec7-circular-app" class="card">
+          <span class="section-tag">หัวข้อที่ 7.3</span>
+          <h2>7.3 การประยุกต์วงกลมในแนวระดับ (ถนนโค้งและลูกตุ้มกรวย)</h2>
+          <p>
+            ในการเลี้ยวโค้งของรถหรือการแกว่งวัตถุเป็นกรวย แรงลัพธ์ในแนวระดับต้องทำหน้าที่เป็น<strong>แรงสู่ศูนย์กลาง</strong> ส่วนแรงในแนวดิ่งสมดุลกัน (<span class="math">&Sigma;F<sub>y</sub> = 0</span>):
+          </p>
+
+          <div class="formula-grid">
+            <div>
+              <p><strong>1) ถนนโค้งราบ (แรงเสียดทานสถิต = <span class="math">F<sub>c</sub></span>)</strong></p>
+              <div class="formula-box math">
+                <i>v</i><sub>max</sub> = &radic;(&mu;<sub>s</sub><i>gr</i>)
+              </div>
+            </div>
+            <div>
+              <p><strong>2) ถนนโค้งยกเอียง &amp; ลูกตุ้มกรวย (มุม <span class="math">&theta;</span>)</strong></p>
+              <div class="formula-box math">
+                tan(&theta;) = <span class="frac"><span class="num"><i>v</i><sup>2</sup></span><span class="den"><i>rg</i></span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ภาพที่ 3 แบบโต้ตอบได้ (ความปลอดภัยการเข้าโค้งถนนราบ) -->
+          <div class="sim-panel">
+            <div class="sim-header">
+              <span class="sim-title">ภาพที่ 3 (Interactive): ทดสอบความปลอดภัยการเลี้ยวโค้งบนถนนราบ (v เทียบ v<sub>max</sub>)</span>
+              <button id="btn-curve-reset" class="btn btn-sm" type="button">รีเซ็ตค่า</button>
+            </div>
+
+            <div class="sim-mode-bar">
+              <div class="preset-group" role="group" aria-label="สภาพพื้นถนน">
+                <span style="font-size:0.84rem;font-weight:700;color:var(--text-muted);">สภาพถนน:</span>
+                <button class="preset-btn curve-preset-btn active" data-curve-mu="0.8" type="button">ถนนแห้ง (&mu; = 0.8)</button>
+                <button class="preset-btn curve-preset-btn" data-curve-mu="0.3" type="button">ถนนเปียกลื่น (&mu; = 0.3)</button>
+              </div>
+            </div>
+
+            <div class="svg-wrap">
+              <svg id="curve-svg" viewBox="0 0 640 190" width="100%" height="190" aria-label="ภาพมุมสูงรถเข้าโค้งบนถนนราบ">
+                <defs>
+                  <marker id="ch7-curve-arrow-f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a" />
+                  </marker>
+                </defs>
+
+                <!-- ถนนโค้งมุมสูง -->
+                <path d="M 110 175 A 210 210 0 0 1 530 175" fill="none" stroke="#cbd5e1" stroke-width="58" />
+                <path d="M 110 175 A 210 210 0 0 1 530 175" fill="none" stroke="#f8fafc" stroke-width="2.5" stroke-dasharray="10,8" />
+
+                <!-- จุดศูนย์กลางโค้ง -->
+                <circle cx="320" cy="175" r="4" fill="#475569" />
+                <text x="320" y="164" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">ศูนย์กลางโค้ง (r)</text>
+
+                <!-- รถและแรงเสียดทานสู่ศูนย์กลาง -->
+                <line id="curve-fc-line" x1="320" y1="65" x2="320" y2="120" stroke="#16a34a" stroke-width="3" marker-end="url(#ch7-curve-arrow-f)" />
+                <rect id="curve-car" x="296" y="49" width="48" height="28" rx="6" fill="#2563eb" stroke="#0f172a" stroke-width="2" />
+                <text id="curve-car-label" x="320" y="67" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">20 m/s</text>
+
+                <text id="curve-svg-status" x="320" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#15803d">เข้าโค้งได้อย่างปลอดภัย (แรงเสียดทานเพียงพอ)</text>
+              </svg>
+            </div>
+
+            <div class="sim-controls">
+              <div class="control-group">
+                <label><span>อัตราเร็วรถ (v)</span> <span id="val-curve-v">20 m/s</span></label>
+                <input id="range-curve-v" type="range" min="5" max="40" step="1" value="20" />
+              </div>
+              <div class="control-group">
+                <label><span>รัศมีโค้ง (r)</span> <span id="val-curve-r">80 m</span></label>
+                <input id="range-curve-r" type="range" min="20" max="200" step="10" value="80" />
+              </div>
+              <div class="control-group">
+                <label><span>แรงเสียดทานถนน (&mu;<sub>s</sub>)</span> <span id="val-curve-mu">0.8</span></label>
+                <input id="range-curve-mu" type="range" min="0.2" max="1.0" step="0.1" value="0.8" />
+              </div>
+            </div>
+
+            <div class="sim-result">
+              <div>
+                <strong>อัตราเร็วปลอดภัยสูงสุด (v<sub>max</sub> = &radic;&mu;<sub>s</sub>gr):</strong>
+                <span id="curve-res-vmax" style="font-weight:700;color:#1e3a8a;">25.3 m/s</span>
+              </div>
+              <div>
+                <span id="curve-res-badge" class="ex-topic">ปลอดภัย (ใช้แรงยึดเกาะ 63%)</span>
+              </div>
+            </div>
+
+            <div class="energy-bars">
+              <div class="bar-item" style="grid-column: 1 / -1;">
+                <div class="bar-label">
+                  <span>สัดส่วนความเร่งสู่ศูนย์กลางที่ใช้เทียบขีดจำกัดถนน (a<sub>c</sub> / &mu;<sub>s</sub>g)</span>
+                  <span id="curve-grip-pct">63%</span>
+                </div>
+                <div class="bar-track"><div id="curve-grip-bar" class="bar-fill bar-green" style="width:63%"></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7.4 วงกลมแนวดิ่งและดาวเทียม -->
+        <section id="sec7-vertical-orbit" class="card">
+          <span class="section-tag">หัวข้อที่ 7.4</span>
+          <h2>7.4 วงกลมในแนวดิ่งและการโคจรของดาวเทียม</h2>
+
+          <h3>ก) การเคลื่อนที่วงกลมในแนวดิ่ง (Vertical Circular Motion)</h3>
+          <p>
+            เมื่อวัตถุเคลื่อนที่เป็นวงกลมในแนวดิ่ง อัตราเร็วของวัตถุจะ<strong>ไม่คงที่</strong> (เร็วสุดที่จุดต่ำสุด และช้าสุดที่จุดสูงสุด)
+            โดยสามารถใช้ <strong>กฎการอนุรักษ์พลังงานกล</strong> ร่วมกับ <strong>สมการแรงสู่ศูนย์กลาง</strong>:
+          </p>
+          <div class="formula-grid">
+            <div>
+              <p><strong>ณ จุดต่ำสุด (แรงตึงมากที่สุด)</strong></p>
+              <div class="formula-box math">
+                <i>T</i><sub>ล่าง</sub> &minus; <i>mg</i> = <span class="frac"><span class="num"><i>mv</i><sup>2</sup></span><span class="den"><i>r</i></span></span>
+              </div>
+            </div>
+            <div>
+              <p><strong>ณ จุดสูงสุด (อัตราเร็วต่ำสุดครบรอบ)</strong></p>
+              <div class="formula-box math">
+                <i>T</i><sub>บน</sub> + <i>mg</i> = <span class="frac"><span class="num"><i>mv</i><sup>2</sup></span><span class="den"><i>r</i></span></span>
+                &nbsp;&rArr;&nbsp;
+                <i>v</i><sub>min</sub> = &radic;(<i>gr</i>)
+              </div>
+            </div>
+          </div>
+
+          <div class="info-callout">
+            <strong>เชื่อมโยงกับบทที่ 5:</strong> การหาความสัมพันธ์ระหว่างอัตราเร็วที่จุดต่ำสุดกับจุดสูงสุดของวงกลมแนวดิ่ง (เช่น รถไฟเหาะ)
+            คำนวณได้โดยตรงจาก <strong>กฎการอนุรักษ์พลังงานกล</strong> (<span class="math">&frac12;mv<sub>ล่าง</sub><sup>2</sup> = &frac12;mv<sub>บน</sub><sup>2</sup> + mg(2r)</span>)
+            <div class="callout-actions">
+              <button id="btn-jump-ch5-from-ch7" class="btn btn-sm btn-outline-blue" type="button">ทบทวนกฎการอนุรักษ์พลังงานกล (บทที่ 5) &rarr;</button>
+            </div>
+          </div>
+
+          <h3>ข) การโคจรของดาวเทียมรอบโลก</h3>
+          <p>
+            แรงดึงดูดระหว่างมวลตามกฎของนิวตัน (<span class="math">F<sub>G</sub> = GMm / r<sup>2</sup></span>) ทำหน้าที่เป็นแรงสู่ศูนย์กลางให้ดาวเทียมโคจรรอบโลก:
+          </p>
+          <div class="formula-box math">
+            <i>v</i> = &radic;<span style="text-decoration:overline;">(<i>GM</i> / <i>r</i>)</span>
+            &nbsp;&nbsp;,&nbsp;&nbsp;
+            <i>T</i><sup>2</sup> = <span class="frac"><span class="num">4&pi;<sup>2</sup></span><span class="den"><i>GM</i></span></span> <i>r</i><sup>3</sup>
+            &nbsp;&nbsp;&rArr;&nbsp;&nbsp;
+            <i>T</i><sup>2</sup> &prop; <i>r</i><sup>3</sup>
+          </div>
+          <ul class="var-list">
+            <li><strong>ดาวเทียมค้างฟ้า (Geostationary Satellite):</strong> โคจรในระนาบเส้นศูนย์สูตรด้วยคาบเท่ากับการหมุนรอบตัวเองของโลก (<strong>T = 24 ชั่วโมง</strong>) จึงดูเหมือนลอยนิ่งเหนือตำแหน่งเดิมบนโลกตลอดเวลา</li>
+          </ul>
+        </section>
+
+        <!-- แบบฝึกหัดท้ายบทที่ 7 -->
+        <section id="sec7-exercises" class="card">
+          <span class="section-tag">แบบฝึกหัดท้ายบทที่ 7 (20 ข้อ)</span>
+          <h2>แบบฝึกหัดการเคลื่อนที่แนวโค้ง พร้อมเฉลยอย่างละเอียด</h2>
+          <div class="exercises-toolbar">
+            <div class="filter-tabs" data-chapter-filter="ch7" role="tablist" aria-label="กรองแบบฝึกหัดบทที่ 7">
+              <button class="filter-tab active" data-filter="all" type="button">ทั้งหมด (20)</button>
+              <button class="filter-tab" data-filter="projectile" type="button">โพรเจกไทล์ (ข้อ 1–8)</button>
+              <button class="filter-tab" data-filter="circular" type="button">วงกลมสม่ำเสมอและ F<sub>c</sub> (ข้อ 9–14)</button>
+              <button class="filter-tab" data-filter="app" type="button">ถนนโค้ง / แนวดิ่ง / ดาวเทียม (ข้อ 15–20)</button>
+            </div>
+            <div style="font-size:0.88rem;color:var(--text-muted);">
+              หมายเหตุ: ค่าความเร่งโน้มถ่วงที่ใช้ในแบบฝึกหัดคือ <strong>g = 10 m/s<sup>2</sup></strong>
+            </div>
+          </div>
+
+          <div id="exercise-list-ch7" class="exercise-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="exercises-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
