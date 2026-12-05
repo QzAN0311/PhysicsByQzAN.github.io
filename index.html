@@ -1628,6 +1628,33 @@
     </main>
   </div>
 
+  <!-- แถบ Pop-up เลือกหัวข้อเพื่อเลื่อนไปหาอย่างรวดเร็ว -->
+  <div id="quick-jump-widget" class="quick-jump-widget">
+    <div id="quick-jump-popup" class="qj-popup hidden" role="dialog" aria-label="เลือกหัวข้อเพื่อเลื่อนไปหาอย่างรวดเร็ว">
+      <div class="qj-header">
+        <span class="qj-title">เลือกหัวข้ออย่างรวดเร็ว</span>
+        <button id="btn-quick-jump-close" class="qj-close" type="button" aria-label="ปิดหน้าต่างเลือกหัวข้อ">&times;</button>
+      </div>
+      <div class="qj-search-wrap">
+        <input id="quick-jump-search" class="qj-search" type="search" placeholder="ค้นหาเรื่อง เช่น โมเมนต์, โพรเจกไทล์, พลังงาน..." aria-label="ค้นหาหัวข้อ" />
+      </div>
+      <div class="qj-tabs" role="tablist" aria-label="กรองหัวข้อตามบท">
+        <button class="qj-tab active" data-qj-scope="current" type="button">บทนี้</button>
+        <button class="qj-tab" data-qj-scope="ch4" type="button">บท 4</button>
+        <button class="qj-tab" data-qj-scope="ch5" type="button">บท 5</button>
+        <button class="qj-tab" data-qj-scope="ch6" type="button">บท 6</button>
+        <button class="qj-tab" data-qj-scope="ch7" type="button">บท 7</button>
+      </div>
+      <div id="quick-jump-list" class="qj-list"></div>
+      <div class="qj-footer">
+        <button id="btn-quick-jump-top" class="qj-top-btn" type="button">&uarr; กลับขึ้นด้านบนสุด</button>
+      </div>
+    </div>
+    <button id="btn-quick-jump-toggle" class="qj-fab" type="button" aria-expanded="false" aria-controls="quick-jump-popup">
+      &#9776; เลือกหัวข้อด่วน
+    </button>
+  </div>
+
   <script src="exercises-data.js"></script>
   <script src="app.js"></script>
 </body>

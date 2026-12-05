@@ -145,11 +145,29 @@ function setActiveChapter(chapterKey, options = {}) {
   if (options.targetId) {
     requestAnimationFrame(() => {
       const el = document.getElementById(options.targetId);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        highlightTargetSection(options.targetId);
+      }
     });
   } else if (options.scrollToTop) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+
+  if (typeof window.refreshQuickJump === "function") {
+    window.refreshQuickJump();
+  }
+}
+
+function highlightTargetSection(targetId) {
+  const el = document.getElementById(targetId);
+  if (!el) return;
+  el.classList.remove("card-highlight");
+  void el.offsetWidth;
+  el.classList.add("card-highlight");
+  setTimeout(() => {
+    el.classList.remove("card-highlight");
+  }, 1300);
 }
 
 (function initChapterManager() {
@@ -1775,4 +1793,169 @@ function setActiveChapter(chapterKey, options = {}) {
   });
 
   update();
+})();
+
+// =========================================================
+// 11. Floating Quick-Jump Pop-up Bar
+// =========================================================
+(function initQuickJumpPopup() {
+  const widget = document.getElementById("quick-jump-widget");
+  const popup = document.getElementById("quick-jump-popup");
+  const toggleBtn = document.getElementById("btn-quick-jump-toggle");
+  const closeBtn = document.getElementById("btn-quick-jump-close");
+  const searchInput = document.getElementById("quick-jump-search");
+  const listEl = document.getElementById("quick-jump-list");
+  const topBtn = document.getElementById("btn-quick-jump-top");
+  const scopeTabs = document.querySelectorAll(".qj-tab");
+
+  if (!widget || !popup || !toggleBtn || !listEl) return;
+
+  const CH_SHORT = { ch4: "บท 4", ch5: "บท 5", ch6: "บท 6", ch7: "บท 7" };
+  let activeScope = "current";
+
+  function getAllTopics() {
+    const all = [];
+    ["ch4", "ch5", "ch6", "ch7"].forEach((chKey) => {
+      const meta = CHAPTER_META[chKey];
+      if (!meta) return;
+      meta.nav.forEach((item) => {
+        all.push({
+          chapter: chKey,
+          chapterTitle: meta.shortBtnLabel,
+          targetId: item.href.replace(/^#/, ""),
+          label: item.label
+        });
+      });
+    });
+    return all;
+  }
+
+  function renderList() {
+    const query = searchInput.value.trim().toLowerCase();
+    const allTopics = getAllTopics();
+
+    const filtered = allTopics.filter((item) => {
+      if (query) {
+        return (
+          item.label.toLowerCase().includes(query) ||
+          item.chapterTitle.toLowerCase().includes(query)
+        );
+      }
+      const targetCh = activeScope === "current" ? window.ACTIVE_CHAPTER : activeScope;
+      return item.chapter === targetCh;
+    });
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = "";
+      const emptyEl = document.createElement("div");
+      emptyEl.className = "qj-empty";
+      emptyEl.textContent = `ไม่พบหัวข้อที่ตรงกับ "${searchInput.value.trim()}"`;
+      listEl.appendChild(emptyEl);
+      return;
+    }
+
+    const showBadge = Boolean(query) || (activeScope !== "current" && activeScope !== window.ACTIVE_CHAPTER);
+    listEl.innerHTML = filtered
+      .map(
+        (item) => `
+          <button class="qj-item" type="button" data-qj-ch="${item.chapter}" data-qj-target="${item.targetId}">
+            <span class="qj-item-main">
+              ${showBadge ? `<span class="qj-ch-badge">${CH_SHORT[item.chapter]}</span>` : ""}
+              <span class="qj-item-label">${item.label}</span>
+            </span>
+            <span class="qj-item-arrow">&rarr;</span>
+          </button>
+        `
+      )
+      .join("");
+
+    listEl.querySelectorAll(".qj-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const ch = btn.dataset.qjCh;
+        const targetId = btn.dataset.qjTarget;
+        closePopup();
+
+        if (ch === window.ACTIVE_CHAPTER) {
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            highlightTargetSection(targetId);
+          }
+          const navEl = document.getElementById("sidebar-nav");
+          if (navEl) {
+            navEl.querySelectorAll("a").forEach((a) => {
+              a.classList.toggle("active", a.getAttribute("href") === `#${targetId}`);
+            });
+          }
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.set("chapter", ch);
+            url.hash = targetId;
+            window.history.replaceState({}, "", url.toString());
+          } catch (err) {
+            // Ignore replaceState restriction
+          }
+        } else {
+          setActiveChapter(ch, { targetId });
+        }
+      });
+    });
+  }
+
+  function openPopup() {
+    popup.classList.remove("hidden");
+    toggleBtn.setAttribute("aria-expanded", "true");
+    renderList();
+    requestAnimationFrame(() => searchInput.focus());
+  }
+
+  function closePopup() {
+    popup.classList.add("hidden");
+    toggleBtn.setAttribute("aria-expanded", "false");
+  }
+
+  window.refreshQuickJump = function () {
+    if (!popup.classList.contains("hidden")) {
+      renderList();
+    }
+  };
+
+  toggleBtn.addEventListener("click", () => {
+    if (popup.classList.contains("hidden")) {
+      openPopup();
+    } else {
+      closePopup();
+    }
+  });
+
+  closeBtn.addEventListener("click", closePopup);
+
+  searchInput.addEventListener("input", renderList);
+
+  scopeTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      scopeTabs.forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      activeScope = tab.dataset.qjScope;
+      searchInput.value = "";
+      renderList();
+    });
+  });
+
+  topBtn.addEventListener("click", () => {
+    closePopup();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!popup.classList.contains("hidden") && !widget.contains(e.target)) {
+      closePopup();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !popup.classList.contains("hidden")) {
+      closePopup();
+    }
+  });
 })();
