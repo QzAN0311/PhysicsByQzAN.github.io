@@ -782,6 +782,22 @@ const EXERCISES_CH6 = [
       "พื้นที่ใต้กราฟเป็นรูปสามเหลี่ยมที่มีฐาน = 0.4 s และความสูง = 60 N",
       "คำนวณพื้นที่: I = &frac12; &times; 0.4 &times; 60 = 12 N&middot;s"
     ],
+    blankSvg: `
+      <div class="svg-wrap" style="margin:0.55rem 0;max-width:340px;">
+        <svg viewBox="0 0 320 185" width="300" height="160" aria-label="กราฟ F-t ข้อ 6">
+          <polygon points="50,145 155,32 260,145" fill="rgba(37,99,235,0.14)" stroke="#2563eb" stroke-width="2.5" />
+          <line x1="50" y1="145" x2="290" y2="145" stroke="#0f172a" stroke-width="2" />
+          <line x1="50" y1="145" x2="50" y2="14" stroke="#0f172a" stroke-width="2" />
+          <line x1="50" y1="32" x2="155" y2="32" stroke="#94a3b8" stroke-dasharray="4,4" />
+          <text x="42" y="37" text-anchor="end" font-size="12" font-weight="600">60</text>
+          <text x="42" y="150" text-anchor="end" font-size="12">0</text>
+          <text x="155" y="163" text-anchor="middle" font-size="12" fill="#475569">0.2</text>
+          <text x="260" y="163" text-anchor="middle" font-size="12" font-weight="600">0.4</text>
+          <text x="294" y="149" font-size="12" font-weight="600">t (s)</text>
+          <text x="55" y="19" font-size="12" font-weight="600">F (N)</text>
+        </svg>
+      </div>
+    `,
     extraSvg: `
       <div class="svg-wrap" style="margin:0.75rem 0;max-width:380px;">
         <svg viewBox="0 0 320 190" width="100%" height="170" aria-label="กราฟ F-t ข้อ 6">
@@ -816,6 +832,22 @@ const EXERCISES_CH6 = [
       "ตั้งสมการการดล: I = m(v &minus; u) &rArr; 30 = 5(v &minus; 4)",
       "6 = v &minus; 4 &rArr; v = 10 m/s"
     ],
+    blankSvg: `
+      <div class="svg-wrap" style="margin:0.55rem 0;max-width:340px;">
+        <svg viewBox="0 0 320 185" width="300" height="160" aria-label="กราฟ F-t ข้อ 7">
+          <polygon points="50,145 50,42 155,42 260,145" fill="rgba(22,163,74,0.13)" stroke="#16a34a" stroke-width="2.5" />
+          <line x1="50" y1="145" x2="290" y2="145" stroke="#0f172a" stroke-width="2" />
+          <line x1="50" y1="145" x2="50" y2="14" stroke="#0f172a" stroke-width="2" />
+          <line x1="155" y1="42" x2="155" y2="145" stroke="#94a3b8" stroke-dasharray="4,4" />
+          <text x="42" y="47" text-anchor="end" font-size="12" font-weight="600">20</text>
+          <text x="42" y="150" text-anchor="end" font-size="12">0</text>
+          <text x="155" y="163" text-anchor="middle" font-size="12" font-weight="600">1</text>
+          <text x="260" y="163" text-anchor="middle" font-size="12" font-weight="600">2</text>
+          <text x="294" y="149" font-size="12" font-weight="600">t (s)</text>
+          <text x="55" y="19" font-size="12" font-weight="600">F (N)</text>
+        </svg>
+      </div>
+    `,
     extraSvg: `
       <div class="svg-wrap" style="margin:0.75rem 0;max-width:380px;">
         <svg viewBox="0 0 320 190" width="100%" height="170" aria-label="กราฟ F-t ข้อ 7">
@@ -1207,6 +1239,21 @@ const EXERCISES_CH5 = [
       "พื้นที่ใต้กราฟมีลักษณะเป็นรูปสามเหลี่ยมมุมฉาก ที่มีฐานยาว = 10 m และความสูง = 40 N",
       "คำนวณพื้นที่: W = &frac12; &times; 10 &times; 40 = 200 J"
     ],
+    blankSvg: `
+      <div class="svg-wrap" style="margin:0.55rem 0;max-width:340px;">
+        <svg viewBox="0 0 320 185" width="300" height="160" aria-label="กราฟ F-s ข้อ 10">
+          <polygon points="50,145 260,145 260,32" fill="rgba(37,99,235,0.14)" stroke="#2563eb" stroke-width="2.5" />
+          <line x1="50" y1="145" x2="290" y2="145" stroke="#0f172a" stroke-width="2" />
+          <line x1="50" y1="145" x2="50" y2="14" stroke="#0f172a" stroke-width="2" />
+          <line x1="50" y1="32" x2="260" y2="32" stroke="#94a3b8" stroke-dasharray="4,4" />
+          <text x="42" y="37" text-anchor="end" font-size="12" font-weight="600">40</text>
+          <text x="42" y="150" text-anchor="end" font-size="12">0</text>
+          <text x="260" y="163" text-anchor="middle" font-size="12" font-weight="600">10</text>
+          <text x="295" y="149" font-size="12" font-weight="600">s (m)</text>
+          <text x="55" y="19" font-size="12" font-weight="600">F (N)</text>
+        </svg>
+      </div>
+    `,
     extraSvg: `
       <div class="svg-wrap" style="margin:0.75rem 0;max-width:380px;">
         <svg viewBox="0 0 320 190" width="100%" height="170" aria-label="กราฟ F-s ข้อ 10">

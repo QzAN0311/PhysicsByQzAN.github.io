@@ -3,66 +3,264 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>บทที่ 7 การเคลื่อนที่แนวโค้ง (สสวท.) — เว็บแอปทบทวนฟิสิกส์พร้อมเฉลยละเอียด</title>
+  <title>PhysSheet Studio — ฟิสิกส์ ม.4 เล่ม 2 (บทที่ 4–7 สสวท.)</title>
+
+  <!-- Thai Academic Fonts: Sarabun (body/print) & Prompt (UI headings) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <header class="top-header">
-    <div class="header-inner">
-      <!-- แถบเลือกบทเรียน & เปิดแยกหน้าต่าง -->
-      <nav class="chapter-switcher" aria-label="สลับหน้าต่างบทเรียน">
-        <div class="chapter-pill-group" data-chapter-group="ch4">
-          <button class="chapter-tab" data-chapter="ch4" type="button">บทที่ 4: สมดุลกล</button>
-          <a class="popout-link" href="?chapter=ch4" target="_blank" rel="noopener" title="เปิดบทที่ 4 ในหน้าต่างใหม่">เปิดหน้าต่างใหม่ ↗</a>
+<body data-chapter="ch4">
+  <div class="app-shell" id="appShell">
+    <!-- Left Control Sidebar (Hidden in Print / PDF Export) -->
+    <aside class="sidebar no-print" aria-label="แผงควบคุมการสร้างเอกสาร">
+      <div class="sidebar-brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="url(#physGrad)"/>
+            <ellipse cx="18" cy="18" rx="11" ry="5" transform="rotate(35 18 18)" stroke="white" stroke-width="1.8"/>
+            <ellipse cx="18" cy="18" rx="11" ry="5" transform="rotate(-35 18 18)" stroke="#A5B4FC" stroke-width="1.8"/>
+            <circle cx="18" cy="18" r="2.6" fill="white"/>
+            <defs>
+              <linearGradient id="physGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4F46E5"/>
+                <stop offset="1" stop-color="#0EA5E9"/>
+              </linearGradient>
+            </defs>
+          </svg>
         </div>
-        <div class="chapter-pill-group" data-chapter-group="ch5">
-          <button class="chapter-tab" data-chapter="ch5" type="button">บทที่ 5: งานและพลังงาน</button>
-          <a class="popout-link" href="?chapter=ch5" target="_blank" rel="noopener" title="เปิดบทที่ 5 ในหน้าต่างใหม่">เปิดหน้าต่างใหม่ ↗</a>
+        <div>
+          <h1 class="brand-title">PhysSheet Studio</h1>
+          <p class="brand-sub" id="brandSub">ฟิสิกส์ ม.4 • บทที่ 4 สมดุลกล</p>
         </div>
-        <div class="chapter-pill-group" data-chapter-group="ch6">
-          <button class="chapter-tab" data-chapter="ch6" type="button">บทที่ 6: โมเมนตัมและการชน</button>
-          <a class="popout-link" href="?chapter=ch6" target="_blank" rel="noopener" title="เปิดบทที่ 6 ในหน้าต่างใหม่">เปิดหน้าต่างใหม่ ↗</a>
-        </div>
-        <div class="chapter-pill-group active" data-chapter-group="ch7">
-          <button class="chapter-tab" data-chapter="ch7" type="button">บทที่ 7: การเคลื่อนที่แนวโค้ง</button>
-          <a class="popout-link" href="?chapter=ch7" target="_blank" rel="noopener" title="เปิดบทที่ 7 ในหน้าต่างใหม่">เปิดหน้าต่างใหม่ ↗</a>
-        </div>
-      </nav>
+      </div>
 
-      <span id="header-badge" class="badge">ฟิสิกส์ ม.4 เล่ม 2 (หลักสูตร สสวท.) • สรุปเนื้อหา &amp; เฉลยแบบฝึกหัด 20 ข้อ</span>
-      <h1 id="header-title">บทที่ 7 การเคลื่อนที่แนวโค้ง (Curved Motion)</h1>
-      <p id="header-desc">
-        สรุปเนื้อหาตามหลักสูตรแกนกลาง สสวท. (ฉบับปรับปรุง พ.ศ. 2560) ครบทั้งการเคลื่อนที่แบบโพรเจกไทล์
-        การเคลื่อนที่แบบวงกลมสม่ำเสมอ แรงสู่ศูนย์กลาง ถนนโค้ง วงกลมแนวดิ่ง และดาวเทียม พร้อมสื่อจำลองโต้ตอบได้และแบบฝึกหัด 20 ข้อพร้อมเฉลยละเอียด
-      </p>
-    </div>
-  </header>
+      <div class="sidebar-scroll">
+        <!-- Chapter Switcher + Pop-out Window Links -->
+        <section class="panel-group">
+          <div class="panel-label">เลือกบทเรียน / แยกหน้าต่าง</div>
+          <div class="sidebar-chapter-list">
+            <div class="sidebar-chapter-row active" data-chapter-group="ch4">
+              <button type="button" class="sidebar-chapter-btn" data-chapter="ch4">
+                <span class="ch-num">บทที่ 4</span>
+                <span class="ch-name">สมดุลกล</span>
+              </button>
+              <a class="sidebar-popout-btn" href="?chapter=ch4" target="_blank" rel="noopener" title="เปิดบทที่ 4 ในหน้าต่างใหม่" aria-label="เปิดบทที่ 4 ในหน้าต่างใหม่">↗</a>
+            </div>
+            <div class="sidebar-chapter-row" data-chapter-group="ch5">
+              <button type="button" class="sidebar-chapter-btn" data-chapter="ch5">
+                <span class="ch-num">บทที่ 5</span>
+                <span class="ch-name">งานและพลังงาน</span>
+              </button>
+              <a class="sidebar-popout-btn" href="?chapter=ch5" target="_blank" rel="noopener" title="เปิดบทที่ 5 ในหน้าต่างใหม่" aria-label="เปิดบทที่ 5 ในหน้าต่างใหม่">↗</a>
+            </div>
+            <div class="sidebar-chapter-row" data-chapter-group="ch6">
+              <button type="button" class="sidebar-chapter-btn" data-chapter="ch6">
+                <span class="ch-num">บทที่ 6</span>
+                <span class="ch-name">โมเมนตัมและการชน</span>
+              </button>
+              <a class="sidebar-popout-btn" href="?chapter=ch6" target="_blank" rel="noopener" title="เปิดบทที่ 6 ในหน้าต่างใหม่" aria-label="เปิดบทที่ 6 ในหน้าต่างใหม่">↗</a>
+            </div>
+            <div class="sidebar-chapter-row" data-chapter-group="ch7">
+              <button type="button" class="sidebar-chapter-btn" data-chapter="ch7">
+                <span class="ch-num">บทที่ 7</span>
+                <span class="ch-name">การเคลื่อนที่แนวโค้ง</span>
+              </button>
+              <a class="sidebar-popout-btn" href="?chapter=ch7" target="_blank" rel="noopener" title="เปิดบทที่ 7 ในหน้าต่างใหม่" aria-label="เปิดบทที่ 7 ในหน้าต่างใหม่">↗</a>
+            </div>
+          </div>
+        </section>
 
-  <div class="layout">
-    <aside class="sidebar">
-      <h2>สารบัญบทเรียน</h2>
-      <ul id="sidebar-nav" class="nav-list"></ul>
+        <!-- Quick Mode Presets -->
+        <section class="panel-group">
+          <div class="panel-label">โหมดเอกสารด่วน</div>
+          <div class="preset-grid">
+            <button type="button" class="preset-btn active" data-preset="student" title="สรุป + โจทย์ + เส้นบรรทัด (ซ่อนเฉลย)">
+              <span class="preset-dot dot-indigo"></span>ชุดนักเรียน
+            </button>
+            <button type="button" class="preset-btn" data-preset="teacher" title="สรุป + โจทย์ + เฉลยวิธีทำละเอียด">
+              <span class="preset-dot dot-emerald"></span>ชุดเฉลยครู
+            </button>
+            <button type="button" class="preset-btn" data-preset="notes" title="เฉพาะสรุปเนื้อหาสำคัญและสูตร">
+              <span class="preset-dot dot-amber"></span>สรุปสูตร
+            </button>
+          </div>
+        </section>
 
-      <div class="sidebar-tools">
-        <button id="btn-show-all" class="btn btn-primary" type="button">แสดงเฉลยทั้งหมด</button>
-        <button id="btn-hide-all" class="btn" type="button">ซ่อนเฉลยทั้งหมด (ฝึกทำเอง)</button>
-        <button id="btn-print" class="btn" type="button">พิมพ์ / บันทึก PDF</button>
-        <div id="sidebar-other-chapters" class="sidebar-chapter-links"></div>
+        <!-- Exercise Set Switcher -->
+        <section class="panel-group">
+          <div class="panel-label">ชุดโจทย์แบบฝึกหัด</div>
+          <div class="segmented-control" id="setSwitcher" role="tablist" aria-label="เลือกชุดแบบฝึกหัด">
+            <button type="button" class="seg-btn active" data-set="set1" role="tab" aria-selected="true">ชุดที่ 1</button>
+            <button type="button" class="seg-btn" data-set="set2" role="tab" aria-selected="false">ชุดที่ 2</button>
+            <button type="button" class="seg-btn" data-set="set3" role="tab" aria-selected="false">ชุดที่ 3</button>
+          </div>
+          <p class="panel-hint" id="setHintText">ชุดพื้นฐาน สสวท. 20 ข้อ พร้อมสื่อกราฟและเฉลยละเอียดทุกข้อ</p>
+        </section>
+
+        <!-- Display & PDF Options -->
+        <section class="panel-group">
+          <div class="panel-label">องค์ประกอบในเอกสาร</div>
+          <label class="toggle-row">
+            <span>แทรกเนื้อหาสรุป &amp; สูตร</span>
+            <input type="checkbox" id="optShowNotes" checked />
+            <span class="switch"></span>
+          </label>
+          <label class="toggle-row">
+            <span>แสดงสื่อจำลองโต้ตอบ (SVG)</span>
+            <input type="checkbox" id="optShowSims" checked />
+            <span class="switch"></span>
+          </label>
+          <label class="toggle-row">
+            <span>แสดงโจทย์แบบฝึกหัด</span>
+            <input type="checkbox" id="optShowProblems" checked />
+            <span class="switch"></span>
+          </label>
+          <label class="toggle-row">
+            <span>พื้นที่ว่างสำหรับแสดงวิธีทำ</span>
+            <input type="checkbox" id="optShowLines" checked />
+            <span class="switch"></span>
+          </label>
+          <label class="toggle-row">
+            <span>แสดงเฉลยละเอียด</span>
+            <input type="checkbox" id="optShowSolutions" />
+            <span class="switch"></span>
+          </label>
+          <label class="toggle-row">
+            <span>ขึ้นหน้าใหม่ทุกหัวข้อ (PDF)</span>
+            <input type="checkbox" id="optPageBreak" />
+            <span class="switch"></span>
+          </label>
+          <label class="toggle-row">
+            <span>ช่องกรอกชื่อ–ชั้น–เลขที่</span>
+            <input type="checkbox" id="optStudentBar" checked />
+            <span class="switch"></span>
+          </label>
+        </section>
+
+        <!-- Topic Selection -->
+        <section class="panel-group">
+          <div class="panel-label-row">
+            <span class="panel-label">เลือกหัวข้อตามลำดับ</span>
+            <div class="mini-actions">
+              <button type="button" class="link-btn" id="btnSelectAll">ทั้งหมด</button>
+              <span>·</span>
+              <button type="button" class="link-btn" id="btnSelectNone">ล้าง</button>
+            </div>
+          </div>
+          <div class="topic-list" id="topicChecklist"></div>
+        </section>
+
+        <!-- Header Customization -->
+        <section class="panel-group">
+          <div class="panel-label">ปรับแต่งหัวเอกสาร</div>
+          <div class="field-stack">
+            <label class="field-item">
+              <span>ชื่อเอกสาร</span>
+              <input type="text" id="inputDocTitle" value="เอกสารประกอบการเรียนวิชาฟิสิกส์" />
+            </label>
+            <label class="field-item">
+              <span>สถาบัน / คอร์สเรียน</span>
+              <input type="text" id="inputDocOrg" value="หลักสูตร สสวท. (ฉบับปรับปรุง พ.ศ. 2560) • เรียงตามลำดับหัวข้อ" />
+            </label>
+            <label class="field-item">
+              <span>ระดับชั้นและบทเรียน</span>
+              <input type="text" id="inputDocSub" value="ชั้นมัธยมศึกษาปีที่ 4 เล่ม 2 | บทที่ 4 เรื่อง สมดุลกล" />
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sticky Export Actions -->
+      <div class="sidebar-footer">
+        <button type="button" class="btn-export-primary" id="btnExportPdf">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span id="btnExportLabel">Export เป็น PDF (.pdf)</span>
+        </button>
+        <button type="button" class="btn-export-secondary" id="btnBrowserPrint">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span>พิมพ์ / Save as PDF</span>
+        </button>
+        <div class="server-status" id="serverStatus">กำลังเชื่อมต่อ Local PDF Engine...</div>
       </div>
     </aside>
 
-    <main class="main-content">
+    <!-- Right Preview Workspace -->
+    <main class="preview-stage">
+      <!-- Top Status & Chapter Window Toolbar (Hidden in Print) -->
+      <header class="stage-topbar no-print">
+        <div class="topbar-left">
+          <nav class="chapter-switcher" aria-label="สลับหน้าต่างบทเรียน">
+            <div class="chapter-pill-group active" data-chapter-group="ch4">
+              <button type="button" class="chapter-tab" data-chapter="ch4">บทที่ 4: สมดุลกล</button>
+              <a class="popout-link" href="?chapter=ch4" target="_blank" rel="noopener" title="เปิดบทที่ 4 ในหน้าต่างใหม่">เปิดหน้าต่างใหม่ ↗</a>
+            </div>
+            <div class="chapter-pill-group" data-chapter-group="ch5">
+              <button type="button" class="chapter-tab" data-chapter="ch5">บทที่ 5: งานและพลังงาน</button>
+              <a class="popout-link" href="?chapter=ch5" target="_blank" rel="noopener" title="เปิดบทที่ 5 ในหน้าต่างใหม่">เปิดหน้าต่างใหม่ ↗</a>
+            </div>
+            <div class="chapter-pill-group" data-chapter-group="ch6">
+              <button type="button" class="chapter-tab" data-chapter="ch6">บทที่ 6: โมเมนตัมและการชน</button>
+              <a class="popout-link" href="?chapter=ch6" target="_blank" rel="noopener" title="เปิดบทที่ 6 ในหน้าต่างใหม่">เปิดหน้าต่างใหม่ ↗</a>
+            </div>
+            <div class="chapter-pill-group" data-chapter-group="ch7">
+              <button type="button" class="chapter-tab" data-chapter="ch7">บทที่ 7: การเคลื่อนที่แนวโค้ง</button>
+              <a class="popout-link" href="?chapter=ch7" target="_blank" rel="noopener" title="เปิดบทที่ 7 ในหน้าต่างใหม่">เปิดหน้าต่างใหม่ ↗</a>
+            </div>
+          </nav>
+
+          <div class="topbar-info">
+            <span class="badge-pill" id="activeSetBadge">ชุดที่ 1: พื้นฐาน สสวท.</span>
+            <span class="badge-pill" id="activeModeBadge">ชุดนักเรียน</span>
+            <span class="stats-text" id="docStats">6 หัวข้อ • 20 ข้อคำถาม</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="mini-pill-btn qj-top-btn" id="btnTopQuickJump" aria-expanded="false" aria-controls="quickJumpPopup" title="เปิดแถบเลือกเรื่องเพื่อเลื่อนไปหาอย่างรวดเร็ว (Ctrl+K)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="8" y1="6" x2="21" y2="6"/>
+              <line x1="8" y1="12" x2="21" y2="12"/>
+              <line x1="8" y1="18" x2="21" y2="18"/>
+              <line x1="3" y1="6" x2="3.01" y2="6"/>
+              <line x1="3" y1="12" x2="3.01" y2="12"/>
+              <line x1="3" y1="18" x2="3.01" y2="18"/>
+            </svg>
+            <span>เลือกเรื่องด่วน</span>
+          </button>
+          <button type="button" class="mini-pill-btn" id="btnQuickToggleSol">
+            <span id="quickSolText">เปิดดูเฉลย</span>
+          </button>
+          <button type="button" class="mini-pill-btn primary" id="btnTopExport">Export PDF</button>
+        </div>
+      </header>
+
+      <!-- Printable A4 Document Sheet -->
+      <div class="sheet-viewport">
+        <article class="a4-sheet" id="worksheetRoot">
+          <div id="docHeaderSlot"></div>
+
       <!-- ================================================================= -->
       <!-- CHAPTER 4: สมดุลกล (IPST)                                        -->
       <!-- ================================================================= -->
-      <div id="chapter-ch4" class="chapter-view hidden" data-chapter-view="ch4">
+      <div id="chapter-ch4" class="chapter-view" data-chapter-view="ch4">
         <!-- 4.1 สมดุลกล -->
-        <section id="sec4-intro" class="card">
-          <span class="section-tag">หัวข้อที่ 4.1</span>
-          <h2>4.1 สมดุลกล (Mechanical Equilibrium)</h2>
+        <section id="sec4-intro" class="topic-section" data-topic-id="4.1">
+          <div class="topic-banner">
+            <h2>4.1 สมดุลกล (Mechanical Equilibrium)</h2>
+            <span class="topic-subtitle">หัวข้อที่ 4.1</span>
+          </div>
+          <div class="notes-card">
           <p>
             ตามหลักสูตร สสวท. <strong>"สมดุลกล"</strong> หมายถึง สภาพที่วัตถุรักษาสภาพการเคลื่อนที่ให้คงเดิม กล่าวคือ
             วัตถุอยู่นิ่ง (<strong>สมดุลสถิต:</strong> <span class="math vec">v</span> = 0, <span class="math">&omega;</span> = 0)
@@ -99,12 +297,16 @@
               หาก <span class="math">&Sigma;F = 0</span> แต่ <span class="math">&Sigma;M &ne; 0</span> วัตถุจะยังหมุนอยู่ได้ (เช่น แรงคู่ควบ)
             </div>
           </div>
+                  </div>
         </section>
 
         <!-- 4.2 ศูนย์กลางมวลและศูนย์ถ่วง -->
-        <section id="sec4-cm-cg" class="card">
-          <span class="section-tag">หัวข้อที่ 4.2</span>
-          <h2>4.2 ศูนย์กลางมวลและศูนย์ถ่วง (C.M. and C.G.)</h2>
+        <section id="sec4-cm-cg" class="topic-section" data-topic-id="4.2">
+          <div class="topic-banner">
+            <h2>4.2 ศูนย์กลางมวลและศูนย์ถ่วง (C.M. and C.G.)</h2>
+            <span class="topic-subtitle">หัวข้อที่ 4.2</span>
+          </div>
+          <div class="notes-card">
           <p>
             <strong>ศูนย์กลางมวล (Center of Mass: C.M.)</strong> คือ ตำแหน่งเสมือนจุดที่รวมมวลทั้งหมดของวัตถุหรือระบบอนุภาคเอาไว้
             ส่วน <strong>ศูนย์ถ่วง (Center of Gravity: C.G.)</strong> คือ ตำแหน่งจุดที่แรงโน้มถ่วงลัพธ์ (น้ำหนักทั้งหมดของวัตถุ) กระทำผ่าน
@@ -120,12 +322,16 @@
             <li><strong>สำหรับวัตถุที่มีความหนาแน่นสม่ำเสมอและสมมาตร:</strong> จุด C.M. / C.G. จะอยู่ที่จุดศูนย์กลางเรขาคณิตของวัตถุ</li>
             <li><strong>ข้อสังเกตสำคัญ:</strong> จุดศูนย์กลางมวลไม่จำเป็นต้องอยู่ภายในเนื้อวัตถุเสมอไป เช่น ห่วงยาง รูปตัว U หรือบูมเมอแรง มีจุด C.M. อยู่นอกเนื้อวัตถุ</li>
           </ul>
+                  </div>
         </section>
 
         <!-- 4.3 สมดุลต่อการเลื่อนที่ -->
-        <section id="sec4-trans" class="card">
-          <span class="section-tag">หัวข้อที่ 4.3</span>
-          <h2>4.3 สมดุลต่อการเลื่อนที่ (Translational Equilibrium)</h2>
+        <section id="sec4-trans" class="topic-section" data-topic-id="4.3">
+          <div class="topic-banner">
+            <h2>4.3 สมดุลต่อการเลื่อนที่ (Translational Equilibrium)</h2>
+            <span class="topic-subtitle">หัวข้อที่ 4.3</span>
+          </div>
+          <div class="notes-card">
           <p>
             เกิดขึ้นเมื่อแรงลัพธ์ที่กระทำต่อวัตถุเป็นศูนย์ ทำให้ความเร่งเป็นศูนย์ สามารถแตกแรงเข้าสู่แกนตั้งฉากเพื่อคำนวณได้ดังนี้:
           </p>
@@ -151,7 +357,8 @@
           </p>
 
           <!-- ภาพที่ 1 แบบโต้ตอบได้ (สมดุลเชือก 2 เส้นสมมาตร) -->
-          <div class="sim-panel">
+          <div class="sim-panel-wrap">
+<div class="sim-panel">
             <div class="sim-header">
               <span class="sim-title">ภาพที่ 1 (Interactive): สมดุลต่อการเลื่อนที่เมื่อแขวนวัตถุด้วยเชือก 2 เส้นสมมาตร</span>
               <button id="btn-reset-str" class="btn btn-sm" type="button">รีเซ็ตค่า</button>
@@ -220,12 +427,17 @@
               </div>
             </div>
           </div>
+</div>
+                  </div>
         </section>
 
         <!-- 4.4 สมดุลต่อการหมุน -->
-        <section id="sec4-rot" class="card">
-          <span class="section-tag">หัวข้อที่ 4.4</span>
-          <h2>4.4 สมดุลต่อการหมุน (Rotational Equilibrium)</h2>
+        <section id="sec4-rot" class="topic-section" data-topic-id="4.4">
+          <div class="topic-banner">
+            <h2>4.4 สมดุลต่อการหมุน (Rotational Equilibrium)</h2>
+            <span class="topic-subtitle">หัวข้อที่ 4.4</span>
+          </div>
+          <div class="notes-card">
 
           <h3>4.4.1 โมเมนต์ของแรง (Moment of Force: M)</h3>
           <p>
@@ -249,7 +461,8 @@
           </ul>
 
           <!-- ภาพที่ 2 แบบโต้ตอบได้ (คานกระดกสมดุลโมเมนต์) -->
-          <div class="sim-panel">
+          <div class="sim-panel-wrap">
+<div class="sim-panel">
             <div class="sim-header">
               <span class="sim-title">ภาพที่ 2 (Interactive): คานกระดกและสมดุลของโมเมนต์ (&Sigma;M<sub>ทวน</sub> กับ &Sigma;M<sub>ตาม</sub>)</span>
               <div class="sim-actions">
@@ -335,6 +548,7 @@
               </div>
             </div>
           </div>
+</div>
 
           <h3>4.4.2 โมเมนต์ของแรงคู่ควบ (Moment of a Couple: M<sub>c</sub>)</h3>
           <p>
@@ -347,12 +561,16 @@
           <ul class="var-list">
             <li><strong>d</strong> = ระยะห่างตั้งฉากระหว่างแนวแรงทั้งสอง (m)</li>
           </ul>
+                  </div>
         </section>
 
         <!-- 4.5 เสถียรภาพของวัตถุ -->
-        <section id="sec4-stability" class="card">
-          <span class="section-tag">หัวข้อที่ 4.5</span>
-          <h2>4.5 เสถียรภาพของวัตถุและการประยุกต์ (Stability of Objects)</h2>
+        <section id="sec4-stability" class="topic-section" data-topic-id="4.5">
+          <div class="topic-banner">
+            <h2>4.5 เสถียรภาพของวัตถุและการประยุกต์ (Stability of Objects)</h2>
+            <span class="topic-subtitle">หัวข้อที่ 4.5</span>
+          </div>
+          <div class="notes-card">
           <p>
             <strong>เสถียรภาพของวัตถุ</strong> คือ ความสามารถในการทรงตัวของวัตถุให้อยู่ในสมดุลได้เมื่อถูกรบกวนให้เบี่ยงเบนเล็กน้อย
             ขึ้นอยู่กับ 2 ปัจจัยหลัก ได้แก่ <strong>(1) ความสูงของจุดศูนย์ถ่วง (C.G. ยิ่งต่ำยิ่งมั่นคง)</strong> และ <strong>(2) พื้นที่ฐานรองรับ (ฐานยิ่งกว้างยิ่งไม่ล้มง่าย)</strong>
@@ -381,7 +599,8 @@
           </div>
 
           <!-- ภาพที่ 3 แบบโต้ตอบได้ (เสถียรภาพและการล้มบนพื้นเอียง) -->
-          <div class="sim-panel">
+          <div class="sim-panel-wrap">
+<div class="sim-panel">
             <div class="sim-header">
               <span class="sim-title">ภาพที่ 3 (Interactive): ทดสอบแนวแรง C.G. กับขอบฐานเมื่อวัตถุเอียงตัว (&alpha; เทียบมุมวิกฤต)</span>
               <button id="btn-reset-stab" class="btn btn-sm" type="button">รีเซ็ตค่า</button>
@@ -441,12 +660,16 @@
               </div>
             </div>
           </div>
+</div>
+                  </div>
         </section>
 
         <!-- แบบฝึกหัดท้ายบทที่ 4 -->
-        <section id="sec4-exercises" class="card">
-          <span class="section-tag">แบบฝึกหัดท้ายบทที่ 4 (20 ข้อ)</span>
-          <h2>แบบฝึกหัดสมดุลกล พร้อมเฉลยอย่างละเอียด</h2>
+        <section id="sec4-exercises" class="topic-section exercises-topic-section" data-topic-id="4.ex">
+          <div class="topic-banner">
+            <h2>แบบฝึกหัดสมดุลกล พร้อมเฉลยอย่างละเอียด</h2>
+            <span class="topic-subtitle">แบบฝึกหัดท้ายบทที่ 4 (20 ข้อ)</span>
+          </div>
           <div class="exercises-toolbar">
             <div class="filter-tabs" data-chapter-filter="ch4" role="tablist" aria-label="กรองแบบฝึกหัดบทที่ 4">
               <button class="filter-tab active" data-filter="all" type="button">ทั้งหมด (20)</button>
@@ -468,9 +691,12 @@
       <!-- ================================================================= -->
       <div id="chapter-ch6" class="chapter-view hidden" data-chapter-view="ch6">
         <!-- 6.1 โมเมนตัม -->
-        <section id="sec6-momentum" class="card">
-          <span class="section-tag">หัวข้อที่ 6.1</span>
-          <h2>6.1 โมเมนตัม (Momentum: <span class="math vec">p</span>)</h2>
+        <section id="sec6-momentum" class="topic-section" data-topic-id="6.1">
+          <div class="topic-banner">
+            <h2>6.1 โมเมนตัม (Momentum: <span class="math vec">p</span>)</h2>
+            <span class="topic-subtitle">หัวข้อที่ 6.1</span>
+          </div>
+          <div class="notes-card">
           <p>
             ตามหลักสูตร สสวท. <strong>"โมเมนตัม"</strong> คือ ปริมาณที่บอกสภาพการเคลื่อนที่ของวัตถุ หรือความพยายามที่จะเคลื่อนที่ต่อไปข้างหน้าของวัตถุ
             โดยนิยามเป็นผลคูณระหว่าง <strong>มวล</strong> กับ <strong>ความเร็ว</strong> ของวัตถุ วัตถุที่มีมวลมากหรือมีความเร็วมากจะมีโมเมนตัมมาก
@@ -478,7 +704,8 @@
           </p>
 
           <!-- ภาพที่ 1 แบบโต้ตอบได้ (โมเมนตัม) -->
-          <div class="sim-panel">
+          <div class="sim-panel-wrap">
+<div class="sim-panel">
             <div class="sim-header">
               <span class="sim-title">ภาพที่ 1 (Interactive): ทิศทางและขนาดของโมเมนตัมเมื่อปรับมวลและความเร็ว</span>
               <button id="btn-reset-mom" class="btn btn-sm" type="button">รีเซ็ตค่า</button>
@@ -537,6 +764,7 @@
               </div>
             </div>
           </div>
+</div>
 
           <p><strong>สมการโมเมนตัม</strong></p>
           <div class="formula-box math">
@@ -562,12 +790,16 @@
               นิยมกำหนดทิศไปทางขวาเป็นบวก (+) และทิศไปทางซ้ายเป็นลบ (&minus;) ก่อนแทนค่าทุกครั้ง
             </div>
           </div>
+                  </div>
         </section>
 
         <!-- 6.2 แรงและการเปลี่ยนโมเมนตัม -->
-        <section id="sec6-force" class="card">
-          <span class="section-tag">หัวข้อที่ 6.2</span>
-          <h2>6.2 แรงและการเปลี่ยนโมเมนตัม (Force and Change in Momentum)</h2>
+        <section id="sec6-force" class="topic-section" data-topic-id="6.2">
+          <div class="topic-banner">
+            <h2>6.2 แรงและการเปลี่ยนโมเมนตัม (Force and Change in Momentum)</h2>
+            <span class="topic-subtitle">หัวข้อที่ 6.2</span>
+          </div>
+          <div class="notes-card">
           <p>
             จากกฎการเคลื่อนที่ข้อที่ 2 ของนิวตัน (<span class="math">&Sigma;<span class="vec">F</span> = <i>m</i><span class="vec">a</span></span>)
             เมื่อแทนความเร่ง <span class="math"><span class="vec">a</span> = (<span class="vec">v</span> &minus; <span class="vec">u</span>) / &Delta;<i>t</i></span>
@@ -600,12 +832,16 @@
               <span class="math">u = +10, v = 0 &rArr; &Delta;p = m(0 &minus; 10) = &minus;10m</span>
             </div>
           </div>
+                  </div>
         </section>
 
         <!-- 6.3 การดลและแรงดล -->
-        <section id="sec6-impulse" class="card">
-          <span class="section-tag">หัวข้อที่ 6.3</span>
-          <h2>6.3 การดลและแรงดล (Impulse &amp; Impulsive Force)</h2>
+        <section id="sec6-impulse" class="topic-section" data-topic-id="6.3">
+          <div class="topic-banner">
+            <h2>6.3 การดลและแรงดล (Impulse &amp; Impulsive Force)</h2>
+            <span class="topic-subtitle">หัวข้อที่ 6.3</span>
+          </div>
+          <div class="notes-card">
           <p>
             <strong>การดล (<span class="math vec">I</span>)</strong> คือ ผลคูณระหว่างแรงลัพธ์เฉลี่ยที่กระทำต่อวัตถุในช่วงเวลาสั้นๆ กับช่วงเวลานั้น
             ซึ่งมีค่าเท่ากับ <strong>โมเมนตัมที่เปลี่ยนไปของวัตถุ</strong> ส่วนแรงขนาดมากที่กระทำในช่วงเวลาสั้นมากๆ เรียกว่า <strong>แรงดล (<span class="math"><span class="vec">F</span><sub>avg</sub></span>)</strong>
@@ -633,7 +869,8 @@
           </div>
 
           <!-- ภาพที่ 2 แบบโต้ตอบได้ (กราฟ F-t และการยืดเวลาปะทะ) -->
-          <div class="sim-panel">
+          <div class="sim-panel-wrap">
+<div class="sim-panel">
             <div class="sim-header">
               <span class="sim-title">ภาพที่ 2 (Interactive): กราฟแรงดล–เวลา (F–t) กับการลดแรงกระแทกเมื่อยืดเวลา &Delta;t</span>
               <button id="btn-reset-imp" class="btn btn-sm" type="button">รีเซ็ตค่า</button>
@@ -691,12 +928,17 @@
               </div>
             </div>
           </div>
+</div>
+                  </div>
         </section>
 
         <!-- 6.4 กฎการอนุรักษ์โมเมนตัม -->
-        <section id="sec6-conservation" class="card">
-          <span class="section-tag">หัวข้อที่ 6.4</span>
-          <h2>6.4 กฎการอนุรักษ์โมเมนตัม (Law of Conservation of Momentum)</h2>
+        <section id="sec6-conservation" class="topic-section" data-topic-id="6.4">
+          <div class="topic-banner">
+            <h2>6.4 กฎการอนุรักษ์โมเมนตัม (Law of Conservation of Momentum)</h2>
+            <span class="topic-subtitle">หัวข้อที่ 6.4</span>
+          </div>
+          <div class="notes-card">
           <p>
             เมื่อวัตถุสองก้อนชนกันหรือดีดตัวออกจากกัน แรงที่วัตถุทั้งสองกระทำต่อกันเป็น <strong>แรงกิริยา–ปฏิกิริยา</strong> ที่มีขนาดเท่ากันแต่ทิศตรงข้าม
             (<span class="math"><span class="vec">F</span><sub>12</sub> = &minus;<span class="vec">F</span><sub>21</sub></span>)
@@ -718,12 +960,16 @@
             <li><strong class="math"><span class="vec">u</span><sub>1</sub>, <span class="vec">u</span><sub>2</sub></strong> = ความเร็วก่อนชนของวัตถุที่ 1 และ 2 (m/s)</li>
             <li><strong class="math"><span class="vec">v</span><sub>1</sub>, <span class="vec">v</span><sub>2</sub></strong> = ความเร็วหลังชนของวัตถุที่ 1 และ 2 (m/s)</li>
           </ul>
+                  </div>
         </section>
 
         <!-- 6.5 การชนและการดีดตัวแยกจากกัน -->
-        <section id="sec6-collisions" class="card">
-          <span class="section-tag">หัวข้อที่ 6.5</span>
-          <h2>6.5 การชนและการดีดตัวแยกจากกัน</h2>
+        <section id="sec6-collisions" class="topic-section" data-topic-id="6.5">
+          <div class="topic-banner">
+            <h2>6.5 การชนและการดีดตัวแยกจากกัน</h2>
+            <span class="topic-subtitle">หัวข้อที่ 6.5</span>
+          </div>
+          <div class="notes-card">
 
           <h3>6.5.1 การชนของวัตถุในหนึ่งมิติ (Collisions in 1D)</h3>
           <p>
@@ -777,7 +1023,8 @@
           </div>
 
           <!-- ภาพที่ 3 แบบเคลื่อนไหวและโต้ตอบได้ (การชนใน 1 มิติ) -->
-          <div class="sim-panel">
+          <div class="sim-panel-wrap">
+<div class="sim-panel">
             <div class="sim-header">
               <span class="sim-title">ภาพที่ 3 (Animation): แบบจำลองการชนของรถทดลองใน 1 มิติ</span>
               <div class="sim-actions">
@@ -887,6 +1134,7 @@
               </div>
             </div>
           </div>
+</div>
 
           <h3>6.5.2 การดีดตัวแยกจากกันของวัตถุในหนึ่งมิติ (Recoil / Separation)</h3>
           <p>
@@ -927,12 +1175,15 @@
           <p style="font-size:0.94rem;color:var(--text-muted);">
             กรณีพิเศษ: หากวัตถุมวลเท่ากัน (m<sub>1</sub> = m<sub>2</sub>) ชนวัตถุที่อยู่นิ่งแบบยืดหยุ่นในสองมิติ หลังชนวัตถุทั้งสองจะแยกออกจากกันทำมุมตั้งฉากเสมอ (&theta;<sub>1</sub> + &theta;<sub>2</sub> = 90&deg;)
           </p>
+                  </div>
         </section>
 
         <!-- แบบฝึกหัดท้ายบทที่ 6 -->
-        <section id="sec6-exercises" class="card">
-          <span class="section-tag">แบบฝึกหัดท้ายบทที่ 6 (20 ข้อ)</span>
-          <h2>แบบฝึกหัดโมเมนตัมและการชน พร้อมเฉลยอย่างละเอียด</h2>
+        <section id="sec6-exercises" class="topic-section exercises-topic-section" data-topic-id="6.ex">
+          <div class="topic-banner">
+            <h2>แบบฝึกหัดโมเมนตัมและการชน พร้อมเฉลยอย่างละเอียด</h2>
+            <span class="topic-subtitle">แบบฝึกหัดท้ายบทที่ 6 (20 ข้อ)</span>
+          </div>
           <div class="exercises-toolbar">
             <div class="filter-tabs" data-chapter-filter="ch6" role="tablist" aria-label="กรองแบบฝึกหัดบทที่ 6">
               <button class="filter-tab active" data-filter="all" type="button">ทั้งหมด (20)</button>
@@ -954,16 +1205,20 @@
       <!-- ================================================================= -->
       <div id="chapter-ch5" class="chapter-view hidden" data-chapter-view="ch5">
         <!-- 1. งาน -->
-        <section id="sec5-work" class="card">
-          <span class="section-tag">หัวข้อที่ 1</span>
-          <h2>1. งาน (Work: W)</h2>
+        <section id="sec5-work" class="topic-section" data-topic-id="5.1">
+          <div class="topic-banner">
+            <h2>1. งาน (Work: W)</h2>
+            <span class="topic-subtitle">หัวข้อที่ 1</span>
+          </div>
+          <div class="notes-card">
           <p>
             ในทางฟิสิกส์ <strong>"งาน"</strong> จะเกิดขึ้นก็ต่อเมื่อมีแรงมากระทำต่อวัตถุ แล้วส่งผลให้วัตถุเกิดการเคลื่อนที่
             (เกิดการกระจัด) ไปในแนวเดียวกับแรง หรือมีองค์ประกอบของแรงในแนวเดียวกับการกระจัด
           </p>
 
           <!-- ภาพที่ 1 แบบโต้ตอบได้ -->
-          <div class="sim-panel">
+          <div class="sim-panel-wrap">
+<div class="sim-panel">
             <div class="sim-header">
               <span class="sim-title">ภาพที่ 1 (Interactive): การเกิดงานเมื่อออกแรงดึงวัตถุทำมุมกับแนวระดับ</span>
               <button id="btn-reset-work" class="btn btn-sm" type="button">รีเซ็ตค่า</button>
@@ -1037,6 +1292,7 @@
               </div>
             </div>
           </div>
+</div>
 
           <p><strong>สมการการคำนวณงาน</strong></p>
           <div class="formula-box math">
@@ -1064,12 +1320,16 @@
               แรงและการกระจัดมีทิศตรงข้ามกัน เช่น แรงเสียดทาน (ต้านการเคลื่อนที่, &theta; = 180°)
             </div>
           </div>
+                  </div>
         </section>
 
         <!-- 2. กำลัง -->
-        <section id="sec5-power" class="card">
-          <span class="section-tag">หัวข้อที่ 2</span>
-          <h2>2. กำลัง (Power: P)</h2>
+        <section id="sec5-power" class="topic-section" data-topic-id="5.2">
+          <div class="topic-banner">
+            <h2>2. กำลัง (Power: P)</h2>
+            <span class="topic-subtitle">หัวข้อที่ 2</span>
+          </div>
+          <div class="notes-card">
           <p>
             <strong>กำลัง</strong> คือ อัตราการทำงาน หรือ ปริมาณงานที่ทำได้ในหนึ่งหน่วยเวลา
             ใช้บอกว่าเครื่องยนต์หรือคนออกแรงทำงานได้เร็วแค่ไหน
@@ -1086,12 +1346,16 @@
             <li><strong>t</strong> = เวลาที่ใช้ในการทำงาน (วินาที, s)</li>
             <li><strong>v</strong> = ความเร็วของวัตถุ (เมตร/วินาที, m/s)</li>
           </ul>
+                  </div>
         </section>
 
         <!-- 3. พลังงานกล -->
-        <section id="sec5-energy" class="card">
-          <span class="section-tag">หัวข้อที่ 3</span>
-          <h2>3. พลังงานกล (Mechanical Energy: E)</h2>
+        <section id="sec5-energy" class="topic-section" data-topic-id="5.3">
+          <div class="topic-banner">
+            <h2>3. พลังงานกล (Mechanical Energy: E)</h2>
+            <span class="topic-subtitle">หัวข้อที่ 3</span>
+          </div>
+          <div class="notes-card">
           <p>
             <strong>พลังงาน</strong> คือ ความสามารถในการทำงาน พลังงานกลที่สำคัญแบ่งออกเป็น 2 ประเภทหลัก ได้แก่:
           </p>
@@ -1125,12 +1389,16 @@
               </div>
             </div>
           </div>
+                  </div>
         </section>
 
         <!-- 4. กฎการอนุรักษ์พลังงานกล -->
-        <section id="sec5-conservation" class="card">
-          <span class="section-tag">หัวข้อที่ 4</span>
-          <h2>4. กฎการอนุรักษ์พลังงานกล (Law of Conservation of Energy)</h2>
+        <section id="sec5-conservation" class="topic-section" data-topic-id="5.4">
+          <div class="topic-banner">
+            <h2>4. กฎการอนุรักษ์พลังงานกล (Law of Conservation of Energy)</h2>
+            <span class="topic-subtitle">หัวข้อที่ 4</span>
+          </div>
+          <div class="notes-card">
           <p>
             กฎนี้กล่าวว่า <strong>"พลังงานไม่สามารถสร้างขึ้นใหม่หรือทำให้สูญหายได้ แต่สามารถเปลี่ยนรูปหรือถ่ายโอนระหว่างกันได้"</strong>
             หากระบบไม่มีแรงภายนอกหรือแรงเสียดทานมากระทำ พลังงานกลรวมของระบบจะคงที่เสมอ
@@ -1141,7 +1409,8 @@
           </div>
 
           <!-- ภาพที่ 2 แบบเคลื่อนไหวได้ -->
-          <div class="sim-panel">
+          <div class="sim-panel-wrap">
+<div class="sim-panel">
             <div class="sim-header">
               <span class="sim-title">ภาพที่ 2 (Animation): การเปลี่ยนรูปพลังงานของการแกว่งลูกตุ้ม (ศักย์ &harr; จลน์)</span>
               <button id="btn-pendulum-toggle" class="btn btn-sm btn-primary" type="button">หยุดชั่วคราว</button>
@@ -1187,24 +1456,32 @@
               </div>
             </div>
           </div>
+</div>
+                  </div>
         </section>
 
         <!-- 5. ทฤษฎีบทงานและพลังงานจลน์ -->
-        <section id="sec5-theorem" class="card">
-          <span class="section-tag">หัวข้อที่ 5</span>
-          <h2>5. ทฤษฎีบทงานและพลังงานจลน์ (Work-Kinetic Energy Theorem)</h2>
+        <section id="sec5-theorem" class="topic-section" data-topic-id="5.5">
+          <div class="topic-banner">
+            <h2>5. ทฤษฎีบทงานและพลังงานจลน์ (Work-Kinetic Energy Theorem)</h2>
+            <span class="topic-subtitle">หัวข้อที่ 5</span>
+          </div>
+          <div class="notes-card">
           <p>
             งานลัพธ์ทั้งหมดที่กระทำต่อวัตถุ จะมีค่าเท่ากับ พลังงานจลน์ของวัตถุที่เปลี่ยนแปลงไป
           </p>
           <div class="formula-box math">
             <i>W</i><sub>net</sub> = &Delta;<i>E</i><sub>k</sub> = <i>E</i><sub>k2</sub> &minus; <i>E</i><sub>k1</sub>
           </div>
+                  </div>
         </section>
 
         <!-- แบบฝึกหัดและเฉลยละเอียด บทที่ 5 -->
-        <section id="sec5-exercises" class="card">
-          <span class="section-tag">แบบฝึกหัดท้ายบท (20 ข้อ)</span>
-          <h2>แบบฝึกหัดพร้อมเฉลยอย่างละเอียด</h2>
+        <section id="sec5-exercises" class="topic-section exercises-topic-section" data-topic-id="5.ex">
+          <div class="topic-banner">
+            <h2>แบบฝึกหัดพร้อมเฉลยอย่างละเอียด</h2>
+            <span class="topic-subtitle">แบบฝึกหัดท้ายบท (20 ข้อ)</span>
+          </div>
           <div class="exercises-toolbar">
             <div class="filter-tabs" data-chapter-filter="ch5" role="tablist" aria-label="กรองแบบฝึกหัดบทที่ 5">
               <button class="filter-tab active" data-filter="all" type="button">ทั้งหมด (20)</button>
@@ -1224,11 +1501,14 @@
       <!-- ================================================================= -->
       <!-- CHAPTER 7: การเคลื่อนที่แนวโค้ง (IPST)                             -->
       <!-- ================================================================= -->
-      <div id="chapter-ch7" class="chapter-view" data-chapter-view="ch7">
+      <div id="chapter-ch7" class="chapter-view hidden" data-chapter-view="ch7">
         <!-- 7.1 การเคลื่อนที่แบบโพรเจกไทล์ -->
-        <section id="sec7-projectile" class="card">
-          <span class="section-tag">หัวข้อที่ 7.1</span>
-          <h2>7.1 การเคลื่อนที่แบบโพรเจกไทล์ (Projectile Motion)</h2>
+        <section id="sec7-projectile" class="topic-section" data-topic-id="7.1">
+          <div class="topic-banner">
+            <h2>7.1 การเคลื่อนที่แบบโพรเจกไทล์ (Projectile Motion)</h2>
+            <span class="topic-subtitle">หัวข้อที่ 7.1</span>
+          </div>
+          <div class="notes-card">
           <p>
             ตามหลักสูตร สสวท. <strong>การเคลื่อนที่แบบโพรเจกไทล์</strong> คือ การเคลื่อนที่ของวัตถุเป็นแนวโค้งพาราโบลาภายใต้แรงโน้มถ่วงของโลกเพียงอย่างเดียว
             (ไม่คิดแรงต้านอากาศ) หัวใจสำคัญคือ <strong>การเคลื่อนที่ในแนวระดับ (แกน X) และแนวดิ่ง (แกน Y) เป็นอิสระต่อกัน</strong> แต่ใช้ <strong>เวลา (t) เดียวกัน</strong>
@@ -1278,7 +1558,8 @@
           </div>
 
           <!-- ภาพที่ 1 แบบเคลื่อนไหวและโต้ตอบได้ (โพรเจกไทล์) -->
-          <div class="sim-panel">
+          <div class="sim-panel-wrap">
+<div class="sim-panel">
             <div class="sim-header">
               <span class="sim-title">ภาพที่ 1 (Animation): แบบจำลองการเคลื่อนที่แบบโพรเจกไทล์พร้อมเวกเตอร์ v<sub>x</sub> และ v<sub>y</sub></span>
               <div class="sim-actions">
@@ -1354,12 +1635,17 @@
               </div>
             </div>
           </div>
+</div>
+                  </div>
         </section>
 
         <!-- 7.2 การเคลื่อนที่แบบวงกลมสม่ำเสมอ -->
-        <section id="sec7-circular-basic" class="card">
-          <span class="section-tag">หัวข้อที่ 7.2</span>
-          <h2>7.2 การเคลื่อนที่แบบวงกลมสม่ำเสมอ (Uniform Circular Motion)</h2>
+        <section id="sec7-circular-basic" class="topic-section" data-topic-id="7.2">
+          <div class="topic-banner">
+            <h2>7.2 การเคลื่อนที่แบบวงกลมสม่ำเสมอ (Uniform Circular Motion)</h2>
+            <span class="topic-subtitle">หัวข้อที่ 7.2</span>
+          </div>
+          <div class="notes-card">
           <p>
             เป็นการเคลื่อนที่ของวัตถุเป็นรูปวงกลมด้วย <strong>อัตราเร็วคงตัว</strong> แต่ <strong>ทิศทางของความเร็วเปลี่ยนตลอดเวลา</strong>
             จึงเกิดความเร่งและแรงลัพธ์ที่พุ่งเข้าสู่ศูนย์กลางวงกลมตลอดเวลา (ตั้งฉากกับทิศการเคลื่อนที่เสมอ)
@@ -1389,7 +1675,8 @@
           </ul>
 
           <!-- ภาพที่ 2 แบบเคลื่อนไหวได้ (วงกลมสม่ำเสมอ) -->
-          <div class="sim-panel">
+          <div class="sim-panel-wrap">
+<div class="sim-panel">
             <div class="sim-header">
               <span class="sim-title">ภาพที่ 2 (Animation): ทิศของความเร็วเชิงเส้น (<span class="math vec">v</span>) และแรงสู่ศูนย์กลาง (<span class="math vec">F</span><sub>c</sub>)</span>
               <div class="sim-actions">
@@ -1453,12 +1740,17 @@
               </div>
             </div>
           </div>
+</div>
+                  </div>
         </section>
 
         <!-- 7.3 การประยุกต์วงกลมในแนวระดับ -->
-        <section id="sec7-circular-app" class="card">
-          <span class="section-tag">หัวข้อที่ 7.3</span>
-          <h2>7.3 การประยุกต์วงกลมในแนวระดับ (ถนนโค้งและลูกตุ้มกรวย)</h2>
+        <section id="sec7-circular-app" class="topic-section" data-topic-id="7.3">
+          <div class="topic-banner">
+            <h2>7.3 การประยุกต์วงกลมในแนวระดับ (ถนนโค้งและลูกตุ้มกรวย)</h2>
+            <span class="topic-subtitle">หัวข้อที่ 7.3</span>
+          </div>
+          <div class="notes-card">
           <p>
             ในการเลี้ยวโค้งของรถหรือการแกว่งวัตถุเป็นกรวย แรงลัพธ์ในแนวระดับต้องทำหน้าที่เป็น<strong>แรงสู่ศูนย์กลาง</strong> ส่วนแรงในแนวดิ่งสมดุลกัน (<span class="math">&Sigma;F<sub>y</sub> = 0</span>):
           </p>
@@ -1479,7 +1771,8 @@
           </div>
 
           <!-- ภาพที่ 3 แบบโต้ตอบได้ (ความปลอดภัยการเข้าโค้งถนนราบ) -->
-          <div class="sim-panel">
+          <div class="sim-panel-wrap">
+<div class="sim-panel">
             <div class="sim-header">
               <span class="sim-title">ภาพที่ 3 (Interactive): ทดสอบความปลอดภัยการเลี้ยวโค้งบนถนนราบ (v เทียบ v<sub>max</sub>)</span>
               <button id="btn-curve-reset" class="btn btn-sm" type="button">รีเซ็ตค่า</button>
@@ -1553,12 +1846,17 @@
               </div>
             </div>
           </div>
+</div>
+                  </div>
         </section>
 
         <!-- 7.4 วงกลมแนวดิ่งและดาวเทียม -->
-        <section id="sec7-vertical-orbit" class="card">
-          <span class="section-tag">หัวข้อที่ 7.4</span>
-          <h2>7.4 วงกลมในแนวดิ่งและการโคจรของดาวเทียม</h2>
+        <section id="sec7-vertical-orbit" class="topic-section" data-topic-id="7.4">
+          <div class="topic-banner">
+            <h2>7.4 วงกลมในแนวดิ่งและการโคจรของดาวเทียม</h2>
+            <span class="topic-subtitle">หัวข้อที่ 7.4</span>
+          </div>
+          <div class="notes-card">
 
           <h3>ก) การเคลื่อนที่วงกลมในแนวดิ่ง (Vertical Circular Motion)</h3>
           <p>
@@ -1604,12 +1902,15 @@
           <ul class="var-list">
             <li><strong>ดาวเทียมค้างฟ้า (Geostationary Satellite):</strong> โคจรในระนาบเส้นศูนย์สูตรด้วยคาบเท่ากับการหมุนรอบตัวเองของโลก (<strong>T = 24 ชั่วโมง</strong>) จึงดูเหมือนลอยนิ่งเหนือตำแหน่งเดิมบนโลกตลอดเวลา</li>
           </ul>
+                  </div>
         </section>
 
         <!-- แบบฝึกหัดท้ายบทที่ 7 -->
-        <section id="sec7-exercises" class="card">
-          <span class="section-tag">แบบฝึกหัดท้ายบทที่ 7 (20 ข้อ)</span>
-          <h2>แบบฝึกหัดการเคลื่อนที่แนวโค้ง พร้อมเฉลยอย่างละเอียด</h2>
+        <section id="sec7-exercises" class="topic-section exercises-topic-section" data-topic-id="7.ex">
+          <div class="topic-banner">
+            <h2>แบบฝึกหัดการเคลื่อนที่แนวโค้ง พร้อมเฉลยอย่างละเอียด</h2>
+            <span class="topic-subtitle">แบบฝึกหัดท้ายบทที่ 7 (20 ข้อ)</span>
+          </div>
           <div class="exercises-toolbar">
             <div class="filter-tabs" data-chapter-filter="ch7" role="tablist" aria-label="กรองแบบฝึกหัดบทที่ 7">
               <button class="filter-tab active" data-filter="all" type="button">ทั้งหมด (20)</button>
@@ -1625,37 +1926,66 @@
           <div id="exercise-list-ch7" class="exercise-list"></div>
         </section>
       </div>
+    
+        </article>
+      </div>
     </main>
   </div>
 
-  <!-- แถบ Pop-up เลือกหัวข้อเพื่อเลื่อนไปหาอย่างรวดเร็ว -->
-  <div id="quick-jump-widget" class="quick-jump-widget">
-    <div id="quick-jump-popup" class="qj-popup hidden" role="dialog" aria-label="เลือกหัวข้อเพื่อเลื่อนไปหาอย่างรวดเร็ว">
+  <!-- Floating Quick-Jump Topic Popup Widget (Hidden in Print) -->
+  <div class="quick-jump-widget no-print" id="quickJumpWidget">
+    <section class="quick-jump-popup" id="quickJumpPopup" role="dialog" aria-label="เลือกหัวข้อเพื่อเลื่อนไปหาอย่างรวดเร็ว" aria-hidden="true">
       <div class="qj-header">
-        <span class="qj-title">เลือกหัวข้ออย่างรวดเร็ว</span>
-        <button id="btn-quick-jump-close" class="qj-close" type="button" aria-label="ปิดหน้าต่างเลือกหัวข้อ">&times;</button>
+        <div class="qj-header-top">
+          <div>
+            <div class="qj-title">เลื่อนไปยังหัวข้ออย่างรวดเร็ว</div>
+            <div class="qj-sub">คลิกเลือกเรื่องที่ต้องการ • ข้ามบทได้ทันที</div>
+          </div>
+          <button type="button" class="qj-close-btn" id="btnCloseQuickJump" aria-label="ปิดหน้าต่างเลือกหัวข้อ">✕</button>
+        </div>
+        <div class="qj-chapter-tabs" role="tablist" aria-label="เลือกบทในป๊อปอัป">
+          <button type="button" class="qj-ch-tab active" data-qj-chapter="ch4">บทที่ 4</button>
+          <button type="button" class="qj-ch-tab" data-qj-chapter="ch5">บทที่ 5</button>
+          <button type="button" class="qj-ch-tab" data-qj-chapter="ch6">บทที่ 6</button>
+          <button type="button" class="qj-ch-tab" data-qj-chapter="ch7">บทที่ 7</button>
+        </div>
       </div>
+
       <div class="qj-search-wrap">
-        <input id="quick-jump-search" class="qj-search" type="search" placeholder="ค้นหาเรื่อง เช่น โมเมนต์, โพรเจกไทล์, พลังงาน..." aria-label="ค้นหาหัวข้อ" />
+        <svg class="qj-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="search" id="quickJumpSearch" class="qj-search-input" placeholder="ค้นหาเรื่อง เช่น โมเมนต์, งาน, โมเมนตัม, โพรเจกไทล์..." autocomplete="off" />
       </div>
-      <div class="qj-tabs" role="tablist" aria-label="กรองหัวข้อตามบท">
-        <button class="qj-tab active" data-qj-scope="current" type="button">บทนี้</button>
-        <button class="qj-tab" data-qj-scope="ch4" type="button">บท 4</button>
-        <button class="qj-tab" data-qj-scope="ch5" type="button">บท 5</button>
-        <button class="qj-tab" data-qj-scope="ch6" type="button">บท 6</button>
-        <button class="qj-tab" data-qj-scope="ch7" type="button">บท 7</button>
-      </div>
-      <div id="quick-jump-list" class="qj-list"></div>
+
+      <div class="qj-list" id="quickJumpList" role="list"></div>
+
       <div class="qj-footer">
-        <button id="btn-quick-jump-top" class="qj-top-btn" type="button">&uarr; กลับขึ้นด้านบนสุด</button>
+        <button type="button" class="qj-footer-btn" id="btnScrollTop">↑ เลื่อนขึ้นบนสุด</button>
+        <a class="qj-footer-link" id="quickJumpPopoutLink" href="?chapter=ch4" target="_blank" rel="noopener">เปิดบทนี้ในหน้าต่างใหม่ ↗</a>
       </div>
-    </div>
-    <button id="btn-quick-jump-toggle" class="qj-fab" type="button" aria-expanded="false" aria-controls="quick-jump-popup">
-      &#9776; เลือกหัวข้อด่วน
+    </section>
+
+    <button type="button" class="quick-jump-fab" id="btnQuickJumpFab" aria-expanded="false" aria-controls="quickJumpPopup" title="เปิดเมนูเลือกเรื่องเพื่อเลื่อนไปหาอย่างรวดเร็ว (Ctrl+K)">
+      <svg class="qj-fab-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      </svg>
+      <span class="qj-fab-label">เลือกเรื่อง</span>
+      <span class="qj-fab-code" id="quickJumpCurrentCode">4.1</span>
+      <svg class="qj-fab-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
     </button>
   </div>
 
+  <!-- Toast Notification -->
+  <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+
   <script src="exercises-data.js"></script>
+  <script src="data/exercises-set2.js"></script>
+  <script src="data/exercises-set3.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

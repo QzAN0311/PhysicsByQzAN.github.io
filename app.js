@@ -1,199 +1,1089 @@
-// =========================================================
-// 1. Chapter Metadata & Window Switcher Manager
-// =========================================================
-const CHAPTER_META = {
-  ch4: {
-    docTitle: "บทที่ 4 สมดุลกล (สสวท.) — เว็บแอปทบทวนฟิสิกส์พร้อมเฉลยละเอียด",
-    badge: "ฟิสิกส์ ม.4 เล่ม 2 (หลักสูตร สสวท.) • สรุปเนื้อหา & เฉลยแบบฝึกหัด 20 ข้อ",
-    title: "บทที่ 4 สมดุลกล (Mechanical Equilibrium)",
-    desc: "สรุปเนื้อหาตามหลักสูตรแกนกลาง สสวท. (ฉบับปรับปรุง พ.ศ. 2560) ตั้งแต่สมดุลกล ศูนย์กลางมวลและศูนย์ถ่วง สมดุลต่อการเลื่อนที่ สมดุลต่อการหมุน โมเมนต์ของแรงคู่ควบ และเสถียรภาพของวัตถุ พร้อมสื่อจำลองโต้ตอบได้ และแบบฝึกหัด 20 ข้อพร้อมเฉลยละเอียด",
-    shortBtnLabel: "บทที่ 4: สมดุลกล",
-    nav: [
-      { href: "#sec4-intro", label: "4.1 สมดุลกล" },
-      { href: "#sec4-cm-cg", label: "4.2 ศูนย์กลางมวลและศูนย์ถ่วง" },
-      { href: "#sec4-trans", label: "4.3 สมดุลต่อการเลื่อนที่" },
-      { href: "#sec4-rot", label: "4.4 สมดุลต่อการหมุนและแรงคู่ควบ" },
-      { href: "#sec4-stability", label: "4.5 เสถียรภาพของวัตถุ" },
-      { href: "#sec4-exercises", label: "แบบฝึกหัดบทที่ 4 (20 ข้อ)" }
-    ]
-  },
-  ch5: {
-    docTitle: "บทที่ 5 งานและพลังงาน — เว็บแอปทบทวนฟิสิกส์พร้อมเฉลยละเอียด",
-    badge: "ฟิสิกส์พื้นฐาน • สรุปเนื้อหา & เฉลยแบบฝึกหัด 20 ข้อ",
-    title: "บทที่ 5 งานและพลังงาน (Work and Energy)",
-    desc: "เอกสารฉบับนี้จัดทำขึ้นเพื่อปูพื้นฐานความเข้าใจในวิชาฟิสิกส์ เรื่อง งานและพลังงาน (Work and Energy) โดยสรุปหลักการสำคัญ สูตรการคำนวณ พร้อมภาพประกอบโต้ตอบได้ และเฉลยแบบฝึกหัดอย่างละเอียดทุกข้อ เพื่อให้ง่ายต่อการทบทวน",
-    shortBtnLabel: "บทที่ 5: งานและพลังงาน",
-    nav: [
-      { href: "#sec5-work", label: "1. งาน (Work: W)" },
-      { href: "#sec5-power", label: "2. กำลัง (Power: P)" },
-      { href: "#sec5-energy", label: "3. พลังงานกล (Mechanical Energy)" },
-      { href: "#sec5-conservation", label: "4. กฎการอนุรักษ์พลังงานกล" },
-      { href: "#sec5-theorem", label: "5. ทฤษฎีบทงานและพลังงานจลน์" },
-      { href: "#sec5-exercises", label: "แบบฝึกหัดบทที่ 5 (20 ข้อ)" }
-    ]
-  },
-  ch6: {
-    docTitle: "บทที่ 6 โมเมนตัมและการชน (สสวท.) — เว็บแอปทบทวนฟิสิกส์พร้อมเฉลยละเอียด",
-    badge: "ฟิสิกส์ ม.4 เล่ม 2 (หลักสูตร สสวท.) • สรุปเนื้อหา & เฉลยแบบฝึกหัด 20 ข้อ",
-    title: "บทที่ 6 โมเมนตัมและการชน (Momentum and Collisions)",
-    desc: "สรุปเนื้อหาตามหลักสูตรแกนกลาง สสวท. (ฉบับปรับปรุง พ.ศ. 2560) ตั้งแต่โมเมนตัม การดลและแรงดล กฎการอนุรักษ์โมเมนตัม การชนและการดีดตัวแยกจากกัน พร้อมสื่อจำลองโต้ตอบได้ และแบบฝึกหัดคำนวณ 20 ข้อพร้อมเฉลยละเอียด",
-    shortBtnLabel: "บทที่ 6: โมเมนตัมและการชน",
-    nav: [
-      { href: "#sec6-momentum", label: "6.1 โมเมนตัม (p = mv)" },
-      { href: "#sec6-force", label: "6.2 แรงและการเปลี่ยนโมเมนตัม" },
-      { href: "#sec6-impulse", label: "6.3 การดลและแรงดล" },
-      { href: "#sec6-conservation", label: "6.4 กฎการอนุรักษ์โมเมนตัม" },
-      { href: "#sec6-collisions", label: "6.5 การชนและการดีดตัว" },
-      { href: "#sec6-exercises", label: "แบบฝึกหัดบทที่ 6 (20 ข้อ)" }
-    ]
-  },
-  ch7: {
-    docTitle: "บทที่ 7 การเคลื่อนที่แนวโค้ง (สสวท.) — เว็บแอปทบทวนฟิสิกส์พร้อมเฉลยละเอียด",
-    badge: "ฟิสิกส์ ม.4 เล่ม 2 (หลักสูตร สสวท.) • สรุปเนื้อหา & เฉลยแบบฝึกหัด 20 ข้อ",
-    title: "บทที่ 7 การเคลื่อนที่แนวโค้ง (Curved Motion)",
-    desc: "สรุปเนื้อหาตามหลักสูตรแกนกลาง สสวท. (ฉบับปรับปรุง พ.ศ. 2560) ครบทั้งการเคลื่อนที่แบบโพรเจกไทล์ การเคลื่อนที่แบบวงกลมสม่ำเสมอ แรงสู่ศูนย์กลาง ถนนโค้ง วงกลมแนวดิ่ง และดาวเทียม พร้อมสื่อจำลองโต้ตอบได้และแบบฝึกหัด 20 ข้อพร้อมเฉลยละเอียด",
-    shortBtnLabel: "บทที่ 7: การเคลื่อนที่แนวโค้ง",
-    nav: [
-      { href: "#sec7-projectile", label: "7.1 การเคลื่อนที่แบบโพรเจกไทล์" },
-      { href: "#sec7-circular-basic", label: "7.2 การเคลื่อนที่แบบวงกลมสม่ำเสมอ" },
-      { href: "#sec7-circular-app", label: "7.3 ถนนโค้งและลูกตุ้มกรวย" },
-      { href: "#sec7-vertical-orbit", label: "7.4 วงกลมแนวดิ่งและดาวเทียม" },
-      { href: "#sec7-exercises", label: "แบบฝึกหัดบทที่ 7 (20 ข้อ)" }
-    ]
-  }
-};
+// PhysSheet Studio — Unified Multi-Chapter Controller (บทที่ 4–7 สสวท.), Quick-Jump Popup & Local PDF Export
+window.ACTIVE_CHAPTER = "ch4";
 
-window.ACTIVE_CHAPTER = "ch7";
+(function () {
+  const CHAPTER_META = {
+    ch4: {
+      id: "ch4",
+      number: 4,
+      shortName: "บทที่ 4: สมดุลกล",
+      pageTitle: "PhysSheet Studio — ฟิสิกส์ ม.4 บทที่ 4 สมดุลกล (สสวท.)",
+      brandSub: "ฟิสิกส์ ม.4 • บทที่ 4 สมดุลกล",
+      pdfFilenamePrefix: "ฟิสิกส์_ม4_บทที่4_สมดุลกล",
+      listId: "exercise-list-ch4",
+      filterSelector: '[data-chapter-filter="ch4"]',
+      multiStepIds: new Set([11, 13, 18, 19]),
+      defaults: {
+        docTitle: "เอกสารประกอบการเรียนวิชาฟิสิกส์",
+        docOrg: "หลักสูตร สสวท. (ฉบับปรับปรุง พ.ศ. 2560) • เรียงตามลำดับหัวข้อ",
+        docSub: "ชั้นมัธยมศึกษาปีที่ 4 เล่ม 2 | บทที่ 4 เรื่อง สมดุลกล"
+      },
+      topics: [
+        { id: "4.1", code: "4.1", shortTitle: "สมดุลกล", subtitle: "สมดุลสถิต สมดุลจลน์ และ 2 เงื่อนไข", domId: "sec4-intro" },
+        { id: "4.2", code: "4.2", shortTitle: "ศูนย์กลางมวลและศูนย์ถ่วง", subtitle: "C.M. และ C.G. ของระบบ", domId: "sec4-cm-cg" },
+        { id: "4.3", code: "4.3", shortTitle: "สมดุลต่อการเลื่อนที่", subtitle: "แยกแกน X, Y และทฤษฎีของลามี", domId: "sec4-trans" },
+        { id: "4.4", code: "4.4", shortTitle: "สมดุลต่อการหมุนและแรงคู่ควบ", subtitle: "โมเมนต์ M = Fℓ และ M_c = Fd", domId: "sec4-rot" },
+        { id: "4.5", code: "4.5", shortTitle: "เสถียรภาพของวัตถุ", subtitle: "เสถียร ไม่เสถียร สะเทิน และมุมวิกฤต", domId: "sec4-stability" },
+        { id: "4.ex", code: "โจทย์", shortTitle: "แบบฝึกหัดท้ายบทที่ 4", subtitle: "โจทย์คำนวณ 20 ข้อ + เฉลยละเอียด", domId: "sec4-exercises", isExercise: true }
+      ]
+    },
+    ch5: {
+      id: "ch5",
+      number: 5,
+      shortName: "บทที่ 5: งานและพลังงาน",
+      pageTitle: "PhysSheet Studio — ฟิสิกส์ ม.4 บทที่ 5 งานและพลังงาน (สสวท.)",
+      brandSub: "ฟิสิกส์ ม.4 • บทที่ 5 งานและพลังงาน",
+      pdfFilenamePrefix: "ฟิสิกส์_ม4_บทที่5_งานและพลังงาน",
+      listId: "exercise-list-ch5",
+      filterSelector: '[data-chapter-filter="ch5"]',
+      multiStepIds: new Set([16, 17, 19, 20]),
+      defaults: {
+        docTitle: "เอกสารประกอบการเรียนวิชาฟิสิกส์",
+        docOrg: "หลักสูตร สสวท. (ฉบับปรับปรุง พ.ศ. 2560) • เรียงตามลำดับหัวข้อ",
+        docSub: "ชั้นมัธยมศึกษาปีที่ 4 เล่ม 2 | บทที่ 5 เรื่อง งานและพลังงาน"
+      },
+      topics: [
+        { id: "5.1", code: "5.1", shortTitle: "งาน (Work: W)", subtitle: "W = Fs cos θ และเงื่อนไขบวก/ศูนย์/ลบ", domId: "sec5-work" },
+        { id: "5.2", code: "5.2", shortTitle: "กำลัง (Power: P)", subtitle: "P = W/t และ P = Fv", domId: "sec5-power" },
+        { id: "5.3", code: "5.3", shortTitle: "พลังงานกล", subtitle: "พลังงานจลน์ ศักย์โน้มถ่วง ศักย์ยืดหยุ่น", domId: "sec5-energy" },
+        { id: "5.4", code: "5.4", shortTitle: "กฎการอนุรักษ์พลังงานกล", subtitle: "E_เริ่มต้น = E_สุดท้าย และการแกว่งลูกตุ้ม", domId: "sec5-conservation" },
+        { id: "5.5", code: "5.5", shortTitle: "ทฤษฎีบทงานและพลังงานจลน์", subtitle: "W_net = ΔE_k", domId: "sec5-theorem" },
+        { id: "5.ex", code: "โจทย์", shortTitle: "แบบฝึกหัดท้ายบทที่ 5", subtitle: "โจทย์คำนวณ 20 ข้อ + เฉลยละเอียด", domId: "sec5-exercises", isExercise: true }
+      ]
+    },
+    ch6: {
+      id: "ch6",
+      number: 6,
+      shortName: "บทที่ 6: โมเมนตัมและการชน",
+      pageTitle: "PhysSheet Studio — ฟิสิกส์ ม.4 บทที่ 6 โมเมนตัมและการชน (สสวท.)",
+      brandSub: "ฟิสิกส์ ม.4 • บทที่ 6 โมเมนตัมและการชน",
+      pdfFilenamePrefix: "ฟิสิกส์_ม4_บทที่6_โมเมนตัมและการชน",
+      listId: "exercise-list-ch6",
+      filterSelector: '[data-chapter-filter="ch6"]',
+      multiStepIds: new Set([11, 13, 17, 18, 19, 20]),
+      defaults: {
+        docTitle: "เอกสารประกอบการเรียนวิชาฟิสิกส์",
+        docOrg: "หลักสูตร สสวท. (ฉบับปรับปรุง พ.ศ. 2560) • เรียงตามลำดับหัวข้อ",
+        docSub: "ชั้นมัธยมศึกษาปีที่ 4 เล่ม 2 | บทที่ 6 เรื่อง โมเมนตัมและการชน"
+      },
+      topics: [
+        { id: "6.1", code: "6.1", shortTitle: "โมเมนตัม (p = mv)", subtitle: "ปริมาณเวกเตอร์และทิศทาง 1 มิติ", domId: "sec6-momentum" },
+        { id: "6.2", code: "6.2", shortTitle: "แรงและการเปลี่ยนโมเมนตัม", subtitle: "ΣF = Δp / Δt", domId: "sec6-force" },
+        { id: "6.3", code: "6.3", shortTitle: "การดลและแรงดล", subtitle: "พื้นที่ใต้กราฟ F-t และการลดแรงกระแทก", domId: "sec6-impulse" },
+        { id: "6.4", code: "6.4", shortTitle: "กฎการอนุรักษ์โมเมนตัม", subtitle: "m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂", domId: "sec6-conservation" },
+        { id: "6.5", code: "6.5", shortTitle: "การชนและการดีดตัวแยกจากกัน", subtitle: "ยืดหยุ่น ไม่ยืดหยุ่น ดีดตัว และ 2 มิติ", domId: "sec6-collisions" },
+        { id: "6.ex", code: "โจทย์", shortTitle: "แบบฝึกหัดท้ายบทที่ 6", subtitle: "โจทย์คำนวณ 20 ข้อ + เฉลยละเอียด", domId: "sec6-exercises", isExercise: true }
+      ]
+    },
+    ch7: {
+      id: "ch7",
+      number: 7,
+      shortName: "บทที่ 7: การเคลื่อนที่แนวโค้ง",
+      pageTitle: "PhysSheet Studio — ฟิสิกส์ ม.4 บทที่ 7 การเคลื่อนที่แนวโค้ง (สสวท.)",
+      brandSub: "ฟิสิกส์ ม.4 • บทที่ 7 การเคลื่อนที่แนวโค้ง",
+      pdfFilenamePrefix: "ฟิสิกส์_ม4_บทที่7_การเคลื่อนที่แนวโค้ง",
+      listId: "exercise-list-ch7",
+      filterSelector: '[data-chapter-filter="ch7"]',
+      multiStepIds: new Set([6, 8, 16, 18, 19, 20]),
+      defaults: {
+        docTitle: "เอกสารประกอบการเรียนวิชาฟิสิกส์",
+        docOrg: "หลักสูตร สสวท. (ฉบับปรับปรุง พ.ศ. 2560) • เรียงตามลำดับหัวข้อ",
+        docSub: "ชั้นมัธยมศึกษาปีที่ 4 เล่ม 2 | บทที่ 7 เรื่อง การเคลื่อนที่แนวโค้ง"
+      },
+      topics: [
+        { id: "7.1", code: "7.1", shortTitle: "การเคลื่อนที่แบบโพรเจกไทล์", subtitle: "ความเป็นอิสระแกน X, Y และวิถีพาราโบลา", domId: "sec7-projectile" },
+        { id: "7.2", code: "7.2", shortTitle: "การเคลื่อนที่แบบวงกลมสม่ำเสมอ", subtitle: "v, ω, T, f, a_c และแรงสู่ศูนย์กลาง F_c", domId: "sec7-circular-basic" },
+        { id: "7.3", code: "7.3", shortTitle: "ถนนโค้งและลูกตุ้มกรวย", subtitle: "โค้งราบ โค้งยกเอียง และแรงตึงมุม θ", domId: "sec7-circular-app" },
+        { id: "7.4", code: "7.4", shortTitle: "วงกลมแนวดิ่งและดาวเทียม", subtitle: "v_min ที่จุดสูงสุด และกฎเคปเลอร์ T² ∝ r³", domId: "sec7-vertical-orbit" },
+        { id: "7.ex", code: "โจทย์", shortTitle: "แบบฝึกหัดท้ายบทที่ 7", subtitle: "โจทย์คำนวณ 20 ข้อ + เฉลยละเอียด", domId: "sec7-exercises", isExercise: true }
+      ]
+    }
+  };
 
-function resolveInitialChapter() {
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const q = params.get("chapter");
-    if (q === "ch4" || q === "ch5" || q === "ch6" || q === "ch7") return q;
-  } catch (err) {
-    // Ignore URLSearchParams issues on restricted environments
-  }
-  const hash = window.location.hash;
-  if (hash === "#ch4" || hash.startsWith("#sec4-")) return "ch4";
-  if (hash === "#ch5" || hash.startsWith("#sec5-")) return "ch5";
-  if (hash === "#ch6" || hash.startsWith("#sec6-")) return "ch6";
-  return "ch7";
-}
+  const SET_META = {
+    set1: {
+      label: "ชุดที่ 1",
+      badge: "ชุดที่ 1: พื้นฐาน สสวท.",
+      hint: "ชุดพื้นฐาน สสวท. 20 ข้อ พร้อมสื่อกราฟและเฉลยละเอียดทุกข้อ",
+      fileTag: "ชุดที่1_พื้นฐาน"
+    },
+    set2: {
+      label: "ชุดที่ 2",
+      badge: "ชุดที่ 2: ฝึกเสริมทักษะ",
+      hint: "ชุดฝึกเสริมทักษะ 20 ข้อ ตัวเลขและสถานการณ์ใหม่เพื่อฝึกความคล่องแคล่ว",
+      fileTag: "ชุดที่2_เสริมทักษะ"
+    },
+    set3: {
+      label: "ชุดที่ 3",
+      badge: "ชุดที่ 3: ติวสอบประยุกต์",
+      hint: "ชุดติวสอบประยุกต์ 20 ข้อ โจทย์หลายขั้นตอนแนวข้อสอบ ม.4 / A-Level",
+      fileTag: "ชุดที่3_ติวสอบ"
+    }
+  };
 
-function setActiveChapter(chapterKey, options = {}) {
-  const ch = CHAPTER_META[chapterKey] ? chapterKey : "ch7";
-  window.ACTIVE_CHAPTER = ch;
-  const meta = CHAPTER_META[ch];
-
-  document.title = meta.docTitle;
-  document.getElementById("header-badge").textContent = meta.badge;
-  document.getElementById("header-title").textContent = meta.title;
-  document.getElementById("header-desc").textContent = meta.desc;
-
-  // Toggle chapter pill groups
-  document.querySelectorAll(".chapter-pill-group").forEach((grp) => {
-    grp.classList.toggle("active", grp.dataset.chapterGroup === ch);
-  });
-
-  // Toggle chapter views
-  document.querySelectorAll(".chapter-view").forEach((view) => {
-    view.classList.toggle("hidden", view.dataset.chapterView !== ch);
-  });
-
-  // Populate sidebar Table of Contents
-  const navEl = document.getElementById("sidebar-nav");
-  navEl.innerHTML = meta.nav
-    .map((item, idx) => `<li><a href="${item.href}"${idx === 0 ? ' class="active"' : ""}>${item.label}</a></li>`)
-    .join("");
-
-  navEl.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      navEl.querySelectorAll("a").forEach((a) => a.classList.remove("active"));
-      link.classList.add("active");
-    });
-  });
-
-  // Populate quick-switch buttons for the other chapters in sidebar
-  const otherContainer = document.getElementById("sidebar-other-chapters");
-  const otherKeys = ["ch4", "ch5", "ch6", "ch7"].filter((k) => k !== ch);
-  otherContainer.innerHTML = otherKeys
-    .map((k) => `<button class="btn btn-outline-blue btn-sm sidebar-ch-btn" data-target-chapter="${k}" type="button">ไป${CHAPTER_META[k].shortBtnLabel}</button>`)
-    .join("");
-
-  otherContainer.querySelectorAll(".sidebar-ch-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      setActiveChapter(btn.dataset.targetChapter, { scrollToTop: true });
-    });
-  });
-
-  // Update URL query safely (works on http:// and file://)
-  if (!options.skipUrlUpdate) {
-    try {
-      const url = new URL(window.location.href);
-      url.searchParams.set("chapter", ch);
-      if (options.targetId) {
-        url.hash = options.targetId;
-      } else {
-        url.hash = "";
+  function getChapterDatasets() {
+    return {
+      ch4: {
+        set1: typeof EXERCISES_CH4 !== "undefined" ? EXERCISES_CH4 : [],
+        set2: typeof EXERCISES_CH4_SET2 !== "undefined" ? EXERCISES_CH4_SET2 : [],
+        set3: typeof EXERCISES_CH4_SET3 !== "undefined" ? EXERCISES_CH4_SET3 : []
+      },
+      ch5: {
+        set1: typeof EXERCISES_CH5 !== "undefined" ? EXERCISES_CH5 : [],
+        set2: typeof EXERCISES_CH5_SET2 !== "undefined" ? EXERCISES_CH5_SET2 : [],
+        set3: typeof EXERCISES_CH5_SET3 !== "undefined" ? EXERCISES_CH5_SET3 : []
+      },
+      ch6: {
+        set1: typeof EXERCISES_CH6 !== "undefined" ? EXERCISES_CH6 : [],
+        set2: typeof EXERCISES_CH6_SET2 !== "undefined" ? EXERCISES_CH6_SET2 : [],
+        set3: typeof EXERCISES_CH6_SET3 !== "undefined" ? EXERCISES_CH6_SET3 : []
+      },
+      ch7: {
+        set1: typeof EXERCISES_CH7 !== "undefined" ? EXERCISES_CH7 : [],
+        set2: typeof EXERCISES_CH7_SET2 !== "undefined" ? EXERCISES_CH7_SET2 : [],
+        set3: typeof EXERCISES_CH7_SET3 !== "undefined" ? EXERCISES_CH7_SET3 : []
       }
-      window.history.replaceState({}, "", url.toString());
+    };
+  }
+
+  function createChapterState(chId) {
+    const meta = CHAPTER_META[chId];
+    return {
+      activeSet: "set1",
+      selectedTopics: meta.topics.map((t) => t.id),
+      showNotes: true,
+      showSims: true,
+      showProblems: true,
+      showLines: true,
+      showSolutions: false,
+      pageBreakTopics: false,
+      showStudentBar: true,
+      activeFilter: "all",
+      docTitle: meta.defaults.docTitle,
+      docOrg: meta.defaults.docOrg,
+      docSub: meta.defaults.docSub
+    };
+  }
+
+  const chapterStates = {
+    ch4: createChapterState("ch4"),
+    ch5: createChapterState("ch5"),
+    ch6: createChapterState("ch6"),
+    ch7: createChapterState("ch7")
+  };
+
+  let activeChapter = "ch4";
+  let printMode = false;
+  let serverPdfAvailable = false;
+  let quickJumpOpen = false;
+  let quickJumpViewChapter = "ch4";
+  let activeScrollSectionId = "4.1";
+  let scrollSpyObserver = null;
+  let jumpHighlightTimer = null;
+
+  function getState(chId = activeChapter) {
+    return chapterStates[chId] || chapterStates.ch4;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function loadStateFromQuery() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const req = params.get("chapter");
+      if (req && CHAPTER_META[req]) {
+        activeChapter = req;
+      }
+      quickJumpViewChapter = activeChapter;
+      window.ACTIVE_CHAPTER = activeChapter;
+
+      if (params.get("printMode") === "1") {
+        printMode = true;
+        document.body.classList.add("print-mode");
+      }
+
+      const st = getState();
+      const meta = CHAPTER_META[activeChapter];
+
+      if (params.has("set") && SET_META[params.get("set")]) {
+        st.activeSet = params.get("set");
+      }
+      if (params.has("topics")) {
+        const validIds = new Set(meta.topics.map((t) => t.id));
+        const list = params
+          .get("topics")
+          .split(",")
+          .filter((id) => Boolean(id) && validIds.has(id));
+        if (list.length > 0) st.selectedTopics = list;
+      }
+      if (params.has("notes")) st.showNotes = params.get("notes") === "1";
+      if (params.has("sims")) st.showSims = params.get("sims") === "1";
+      if (params.has("problems")) st.showProblems = params.get("problems") === "1";
+      if (params.has("lines")) st.showLines = params.get("lines") === "1";
+      if (params.has("solutions")) st.showSolutions = params.get("solutions") === "1";
+      if (params.has("pageBreak")) st.pageBreakTopics = params.get("pageBreak") === "1";
+      if (params.has("studentBar")) st.showStudentBar = params.get("studentBar") === "1";
+      if (params.has("title")) st.docTitle = params.get("title");
+      if (params.has("org")) st.docOrg = params.get("org");
+      if (params.has("sub")) st.docSub = params.get("sub");
     } catch (err) {
-      // Ignore replaceState failure if restricted
+      // Ignore URLSearchParams issues under restricted file:// contexts
     }
   }
 
-  if (options.targetId) {
-    requestAnimationFrame(() => {
-      const el = document.getElementById(options.targetId);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
-        highlightTargetSection(options.targetId);
+  function renderDocHeader() {
+    const slot = document.getElementById("docHeaderSlot");
+    if (!slot) return;
+    const st = getState();
+    const modeLabel = st.showSolutions
+      ? "ฉบับเฉลยละเอียดสำหรับผู้สอน"
+      : st.showProblems
+        ? "ฉบับแบบฝึกหัดสำหรับนักเรียน (ไม่มีเฉลย)"
+        : "ฉบับสรุปเนื้อหาและสูตรสำคัญ";
+    const modeClass = st.showSolutions ? "teacher" : "student";
+
+    const studentBarHtml = st.showStudentBar
+      ? `
+        <div class="student-info-bar">
+          <div class="student-field grow"><span>ชื่อ–สกุล</span><span class="dotted-fill"></span></div>
+          <div class="student-field"><span>ชั้น</span><span class="dotted-fill short"></span></div>
+          <div class="student-field"><span>เลขที่</span><span class="dotted-fill short"></span></div>
+        </div>
+      `
+      : "";
+
+    slot.innerHTML = `
+      <header class="doc-header-box">
+        <div class="doc-header-left">
+          <div class="doc-emblem" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1e293b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="doc-title-main">${escapeHtml(st.docTitle)}</h1>
+            <p class="doc-title-org">${escapeHtml(st.docOrg)}</p>
+          </div>
+        </div>
+        <div class="doc-header-right">
+          <div>${escapeHtml(st.docSub)}</div>
+          <span class="doc-mode-ribbon ${modeClass}">${modeLabel}</span>
+        </div>
+      </header>
+      ${studentBarHtml}
+    `;
+  }
+
+  function renderExercisesForChapter(chId) {
+    const meta = CHAPTER_META[chId];
+    const st = getState(chId);
+    const chSets = getChapterDatasets()[chId] || {};
+    const dataset = chSets[st.activeSet] || chSets.set1 || [];
+    const listEl = document.getElementById(meta.listId);
+    if (!listEl) return;
+
+    const exSection = document.getElementById(`sec${meta.number}-exercises`);
+    const exSubtitle = exSection ? exSection.querySelector(".topic-banner .topic-subtitle") : null;
+    if (exSubtitle && SET_META[st.activeSet]) {
+      exSubtitle.textContent = `${SET_META[st.activeSet].badge} (${dataset.length} ข้อ)`;
+    }
+
+    const filtered = dataset.filter((ex) => st.activeFilter === "all" || ex.category === st.activeFilter);
+    listEl.innerHTML = "";
+
+    filtered.forEach((ex) => {
+      const card = document.createElement("article");
+      card.className = "problem-card";
+
+      const isTall = Boolean(ex.tall || meta.multiStepIds.has(ex.id));
+      const linesHtml = st.showLines && !st.showSolutions
+        ? `<div class="work-space-box${isTall ? " tall" : ""}"><div class="work-space-label">วิธีทำ</div><div class="ws-answer-line">ตอบ ......................................................... (${escapeHtml(ex.unit)})</div></div>`
+        : "";
+
+      const blankFigHtml = !st.showSolutions && ex.blankSvg ? ex.blankSvg : "";
+      const stepsHtml = ex.steps.map((step, idx) => `<div class="sol-step">${idx + 1}. ${step}</div>`).join("");
+
+      card.innerHTML = `
+        <div class="problem-prompt">
+          <span class="problem-num">${ex.id}.</span>
+          <div><span class="problem-badge">${ex.topicLabel}</span>${ex.question}</div>
+        </div>
+        ${blankFigHtml}
+        <div class="ex-practice no-print">
+          <input type="number" step="any" placeholder="ลองใส่คำตอบ (${escapeHtml(ex.unit)})" aria-label="คำตอบ ${chId} ข้อ ${ex.id}" />
+          <button class="btn btn-sm check-btn" type="button">ตรวจคำตอบ</button>
+          <button class="btn btn-sm toggle-sol-btn" type="button">${st.showSolutions ? "ซ่อนเฉลย" : "ดูเฉลยละเอียด"}</button>
+          <span class="check-feedback"></span>
+        </div>
+        <div class="workspace-slot">${linesHtml}</div>
+        <div class="solution-box ${st.showSolutions ? "" : "hidden"}">
+          <span class="sol-tag">เฉลยละเอียด ข้อที่ ${ex.id}</span>
+          <div class="sol-step"><strong>สิ่งที่โจทย์กำหนด:</strong> ${ex.given}</div>
+          <div class="sol-step"><strong>สูตรที่ใช้:</strong> <span class="math">${ex.formula}</span></div>
+          <div class="sol-step"><strong>วิธีทำ:</strong></div>
+          ${stepsHtml}
+          ${ex.extraSvg || ""}
+          <div class="sol-answer">คำตอบ: ${ex.finalAnswer}</div>
+        </div>
+      `;
+
+      const input = card.querySelector("input");
+      const checkBtn = card.querySelector(".check-btn");
+      const feedback = card.querySelector(".check-feedback");
+      const toggleBtn = card.querySelector(".toggle-sol-btn");
+      const solBox = card.querySelector(".solution-box");
+      const workspaceSlot = card.querySelector(".workspace-slot");
+
+      function checkAnswer() {
+        const raw = input.value.trim();
+        if (raw === "") {
+          feedback.textContent = "กรุณากรอกตัวเลขก่อนตรวจ";
+          feedback.className = "check-feedback err";
+          return;
+        }
+        const val = Number(raw);
+        if (Math.abs(val - ex.answer) < 1e-4) {
+          feedback.textContent = `ถูกต้อง! (${ex.finalAnswer})`;
+          feedback.className = "check-feedback ok";
+        } else {
+          feedback.textContent = "ยังไม่ถูกต้อง ลองดูเฉลยด้านล่างได้เลย";
+          feedback.className = "check-feedback err";
+        }
+      }
+
+      checkBtn.addEventListener("click", checkAnswer);
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") checkAnswer();
+      });
+
+      toggleBtn.addEventListener("click", () => {
+        const isHidden = solBox.classList.toggle("hidden");
+        toggleBtn.textContent = isHidden ? "ดูเฉลยละเอียด" : "ซ่อนเฉลย";
+        if (workspaceSlot) {
+          workspaceSlot.style.display = isHidden ? "" : "none";
+        }
+      });
+
+      listEl.appendChild(card);
+    });
+  }
+
+  function applyWorkspaceState() {
+    const meta = CHAPTER_META[activeChapter];
+    const st = getState();
+
+    window.ACTIVE_CHAPTER = activeChapter;
+    document.body.dataset.chapter = activeChapter;
+    document.title = meta.pageTitle;
+
+    const brandSub = document.getElementById("brandSub");
+    if (brandSub) brandSub.textContent = meta.brandSub;
+
+    document.querySelectorAll(".chapter-view").forEach((view) => {
+      view.classList.toggle("hidden", view.dataset.chapterView !== activeChapter);
+    });
+
+    document.querySelectorAll("[data-chapter-group]").forEach((grp) => {
+      grp.classList.toggle("active", grp.dataset.chapterGroup === activeChapter);
+    });
+
+    renderDocHeader();
+
+    const sheet = document.getElementById("worksheetRoot");
+    if (sheet) {
+      sheet.classList.toggle("hide-notes", !st.showNotes);
+      sheet.classList.toggle("hide-sims", !st.showSims);
+      sheet.classList.toggle("hide-problems", !st.showProblems);
+    }
+
+    const activeView = document.getElementById(`chapter-${activeChapter}`);
+    if (activeView) {
+      activeView.querySelectorAll(".topic-section").forEach((sec) => {
+        const tid = sec.dataset.topicId;
+        const isSelected = st.selectedTopics.includes(tid);
+        sec.classList.toggle("topic-hidden", !isSelected);
+        sec.classList.toggle("force-page-break", Boolean(st.pageBreakTopics && isSelected));
+      });
+    }
+
+    renderExercisesForChapter(activeChapter);
+
+    const setBadge = document.getElementById("activeSetBadge");
+    if (setBadge && SET_META[st.activeSet]) {
+      setBadge.textContent = SET_META[st.activeSet].badge;
+    }
+
+    const modeBadge = document.getElementById("activeModeBadge");
+    if (modeBadge) {
+      modeBadge.textContent = st.showSolutions
+        ? "ชุดเฉลยครู"
+        : st.showProblems
+          ? "ชุดนักเรียน"
+          : "สรุปสูตร";
+    }
+
+    const statsEl = document.getElementById("docStats");
+    if (statsEl) {
+      const selectedCount = st.selectedTopics.length;
+      const exCount = st.showProblems && st.selectedTopics.includes(`${meta.number}.ex`) ? 20 : 0;
+      statsEl.textContent = `${selectedCount} หัวข้อ • ${exCount} ข้อคำถาม`;
+    }
+
+    const quickSolText = document.getElementById("quickSolText");
+    if (quickSolText) {
+      quickSolText.textContent = st.showSolutions ? "ซ่อนเฉลย" : "เปิดดูเฉลย";
+    }
+
+    setupScrollSpy();
+    if (quickJumpOpen) {
+      renderQuickJumpList();
+    }
+  }
+
+  function buildTopicChecklist() {
+    const container = document.getElementById("topicChecklist");
+    if (!container) return;
+    const meta = CHAPTER_META[activeChapter];
+    const st = getState();
+
+    container.innerHTML = meta.topics
+      .map((t) => {
+        const checked = st.selectedTopics.includes(t.id) ? "checked" : "";
+        return `
+          <div class="topic-item">
+            <input type="checkbox" data-topic-id="${t.id}" ${checked} aria-label="เลือกหัวข้อ ${escapeHtml(t.shortTitle)}" />
+            <button type="button" class="topic-jump" data-jump-id="${t.id}">${escapeHtml(t.code)} ${escapeHtml(t.shortTitle)}</button>
+          </div>
+        `;
+      })
+      .join("");
+
+    container.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const tid = cb.dataset.topicId;
+        const cur = getState();
+        if (cb.checked && !cur.selectedTopics.includes(tid)) {
+          cur.selectedTopics.push(tid);
+        } else if (!cb.checked) {
+          cur.selectedTopics = cur.selectedTopics.filter((id) => id !== tid);
+        }
+        applyWorkspaceState();
+      });
+    });
+
+    container.querySelectorAll(".topic-jump").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        jumpToTopic(activeChapter, btn.dataset.jumpId, { closePopup: false });
+      });
+    });
+  }
+
+  function syncSidebarControls() {
+    const st = getState();
+    const setCheck = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.checked = Boolean(val);
+    };
+    setCheck("optShowNotes", st.showNotes);
+    setCheck("optShowSims", st.showSims);
+    setCheck("optShowProblems", st.showProblems);
+    setCheck("optShowLines", st.showLines);
+    setCheck("optShowSolutions", st.showSolutions);
+    setCheck("optPageBreak", st.pageBreakTopics);
+    setCheck("optStudentBar", st.showStudentBar);
+
+    const setVal = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.value = val;
+    };
+    setVal("inputDocTitle", st.docTitle);
+    setVal("inputDocOrg", st.docOrg);
+    setVal("inputDocSub", st.docSub);
+
+    let activePreset = "";
+    if (st.showNotes && st.showProblems && st.showLines && !st.showSolutions && st.showStudentBar) {
+      activePreset = "student";
+    } else if (st.showNotes && st.showProblems && !st.showLines && st.showSolutions && !st.showStudentBar) {
+      activePreset = "teacher";
+    } else if (st.showNotes && !st.showProblems && !st.showLines && !st.showSolutions) {
+      activePreset = "notes";
+    }
+    document.querySelectorAll(".sidebar .preset-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.preset === activePreset);
+    });
+
+    document.querySelectorAll("#setSwitcher .seg-btn").forEach((btn) => {
+      const isActive = btn.dataset.set === st.activeSet;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-selected", isActive ? "true" : "false");
+    });
+
+    const hintEl = document.getElementById("setHintText");
+    if (hintEl && SET_META[st.activeSet]) {
+      hintEl.textContent = SET_META[st.activeSet].hint;
+    }
+  }
+
+  function switchChapter(chapterId, { pushHistory = true, scrollToTop = true } = {}) {
+    if (!CHAPTER_META[chapterId]) return;
+    activeChapter = chapterId;
+    window.ACTIVE_CHAPTER = chapterId;
+    quickJumpViewChapter = chapterId;
+
+    if (pushHistory) {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("chapter", chapterId);
+        url.searchParams.set("set", getState(chapterId).activeSet);
+        url.hash = "";
+        window.history.pushState({ chapter: chapterId }, "", url.toString());
+      } catch (err) {
+        // Ignore history restriction on file://
+      }
+    }
+
+    const meta = CHAPTER_META[chapterId];
+    activeScrollSectionId = meta.topics[0] ? meta.topics[0].id : "";
+    const codeEl = document.getElementById("quickJumpCurrentCode");
+    if (codeEl && meta.topics[0]) codeEl.textContent = meta.topics[0].code;
+
+    syncSidebarControls();
+    buildTopicChecklist();
+    applyWorkspaceState();
+
+    if (scrollToTop) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  function setActiveScrollSection(topicId) {
+    activeScrollSectionId = topicId;
+    const meta = CHAPTER_META[activeChapter];
+    const topic = meta.topics.find((t) => t.id === topicId);
+    const codeEl = document.getElementById("quickJumpCurrentCode");
+    if (codeEl && topic) {
+      codeEl.textContent = topic.code;
+    }
+    if (quickJumpOpen && quickJumpViewChapter === activeChapter) {
+      document.querySelectorAll("#quickJumpList .qj-item").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.topicId === topicId);
+      });
+    }
+  }
+
+  function setupScrollSpy() {
+    if (scrollSpyObserver) {
+      scrollSpyObserver.disconnect();
+      scrollSpyObserver = null;
+    }
+    if (typeof IntersectionObserver === "undefined") return;
+
+    const activeView = document.getElementById(`chapter-${activeChapter}`);
+    if (!activeView) return;
+
+    const visibleSections = Array.from(activeView.querySelectorAll(".topic-section:not(.topic-hidden)"));
+    if (visibleSections.length === 0) return;
+
+    setActiveScrollSection(visibleSections[0].dataset.topicId);
+
+    scrollSpyObserver = new IntersectionObserver(
+      (entries) => {
+        const intersecting = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (intersecting.length > 0) {
+          setActiveScrollSection(intersecting[0].target.dataset.topicId);
+        }
+      },
+      { rootMargin: "-85px 0px -65% 0px", threshold: 0.01 }
+    );
+
+    visibleSections.forEach((sec) => scrollSpyObserver.observe(sec));
+  }
+
+  function renderQuickJumpList() {
+    const listEl = document.getElementById("quickJumpList");
+    const searchEl = document.getElementById("quickJumpSearch");
+    const popoutLink = document.getElementById("quickJumpPopoutLink");
+    if (!listEl) return;
+
+    const meta = CHAPTER_META[quickJumpViewChapter];
+    const st = getState(quickJumpViewChapter);
+    const query = (searchEl ? searchEl.value : "").trim().toLowerCase();
+
+    document.querySelectorAll(".qj-ch-tab").forEach((tab) => {
+      tab.classList.toggle("active", tab.dataset.qjChapter === quickJumpViewChapter);
+    });
+    if (popoutLink) {
+      popoutLink.href = `?chapter=${quickJumpViewChapter}`;
+    }
+
+    const filtered = meta.topics.filter((t) => {
+      if (!query) return true;
+      return `${t.id} ${t.code} ${t.shortTitle} ${t.subtitle}`.toLowerCase().includes(query);
+    });
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = "";
+      const empty = document.createElement("div");
+      empty.className = "qj-empty";
+      empty.textContent = `ไม่พบหัวข้อที่ตรงกับ "${searchEl.value.trim()}"`;
+      listEl.appendChild(empty);
+      return;
+    }
+
+    listEl.innerHTML = filtered
+      .map((t) => {
+        const isCurrent = quickJumpViewChapter === activeChapter && t.id === activeScrollSectionId;
+        const isSelected = st.selectedTopics.includes(t.id);
+        const badgeText = !isSelected ? "ซ่อนอยู่" : t.isExercise ? "20 ข้อ" : "เนื้อหา";
+        const cls = `qj-item${isCurrent ? " active" : ""}${isSelected ? "" : " is-hidden-topic"}`;
+
+        return `
+          <button type="button" class="${cls}" data-chapter="${quickJumpViewChapter}" data-topic-id="${t.id}" role="listitem">
+            <span class="qj-item-code">${escapeHtml(t.code)}</span>
+            <span class="qj-item-body">
+              <div class="qj-item-title">${escapeHtml(t.shortTitle)}</div>
+              <div class="qj-item-sub">${escapeHtml(t.subtitle)}</div>
+            </span>
+            <span class="qj-item-meta">${escapeHtml(badgeText)}</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    listEl.querySelectorAll(".qj-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        jumpToTopic(btn.dataset.chapter, btn.dataset.topicId, { closePopup: true });
+      });
+    });
+  }
+
+  function openQuickJump() {
+    const popup = document.getElementById("quickJumpPopup");
+    const fab = document.getElementById("btnQuickJumpFab");
+    const topBtn = document.getElementById("btnTopQuickJump");
+    const searchEl = document.getElementById("quickJumpSearch");
+    if (!popup || !fab) return;
+
+    quickJumpOpen = true;
+    quickJumpViewChapter = activeChapter;
+    if (searchEl) searchEl.value = "";
+    renderQuickJumpList();
+
+    popup.classList.add("open");
+    popup.setAttribute("aria-hidden", "false");
+    fab.classList.add("open");
+    fab.setAttribute("aria-expanded", "true");
+    if (topBtn) {
+      topBtn.classList.add("active");
+      topBtn.setAttribute("aria-expanded", "true");
+    }
+
+    const activeItem = popup.querySelector(".qj-item.active");
+    if (activeItem && typeof activeItem.scrollIntoView === "function") {
+      activeItem.scrollIntoView({ block: "nearest" });
+    }
+    if (searchEl) {
+      setTimeout(() => searchEl.focus(), 40);
+    }
+  }
+
+  function closeQuickJump() {
+    const popup = document.getElementById("quickJumpPopup");
+    const fab = document.getElementById("btnQuickJumpFab");
+    const topBtn = document.getElementById("btnTopQuickJump");
+    if (!popup || !fab) return;
+
+    quickJumpOpen = false;
+    popup.classList.remove("open");
+    popup.setAttribute("aria-hidden", "true");
+    fab.classList.remove("open");
+    fab.setAttribute("aria-expanded", "false");
+    if (topBtn) {
+      topBtn.classList.remove("active");
+      topBtn.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function toggleQuickJump() {
+    if (quickJumpOpen) {
+      closeQuickJump();
+    } else {
+      openQuickJump();
+    }
+  }
+
+  function jumpToTopic(chapterId, topicId, { closePopup = true } = {}) {
+    if (chapterId !== activeChapter) {
+      switchChapter(chapterId, { pushHistory: true, scrollToTop: false });
+    }
+
+    const meta = CHAPTER_META[chapterId];
+    const topic = meta.topics.find((t) => t.id === topicId);
+    if (!topic) return;
+
+    const st = getState(chapterId);
+    if (!st.selectedTopics.includes(topicId)) {
+      st.selectedTopics.push(topicId);
+      buildTopicChecklist();
+      applyWorkspaceState();
+      showToast(`เปิดแสดงหัวข้อ ${topic.code} แล้ว`);
+    }
+
+    if (topic.isExercise && !st.showProblems) {
+      st.showProblems = true;
+      syncSidebarControls();
+      applyWorkspaceState();
+    } else if (!topic.isExercise && !st.showNotes && !st.showSims) {
+      st.showNotes = true;
+      syncSidebarControls();
+      applyWorkspaceState();
+    }
+
+    const target = document.getElementById(topic.domId);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      setActiveScrollSection(topicId);
+
+      document.querySelectorAll(".topic-section.jump-highlight").forEach((el) => {
+        el.classList.remove("jump-highlight");
+      });
+      void target.offsetWidth;
+      target.classList.add("jump-highlight");
+      clearTimeout(jumpHighlightTimer);
+      jumpHighlightTimer = setTimeout(() => {
+        target.classList.remove("jump-highlight");
+      }, 1600);
+    }
+
+    if (closePopup && quickJumpOpen) {
+      closeQuickJump();
+    }
+  }
+
+  function showToast(message, type = "") {
+    const toast = document.getElementById("toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.className = `toast no-print show ${type}`;
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => {
+      toast.classList.remove("show");
+    }, 3600);
+  }
+
+  async function checkServerHealth() {
+    const statusEl = document.getElementById("serverStatus");
+    try {
+      const res = await fetch("/api/health");
+      if (!res.ok) throw new Error("not ok");
+      const data = await res.json();
+      serverPdfAvailable = Boolean(data.pdfEngine);
+      if (statusEl) {
+        if (serverPdfAvailable) {
+          statusEl.textContent = `● Local PDF Engine พร้อมใช้งาน (${data.browserName})`;
+          statusEl.classList.add("ok");
+        } else {
+          statusEl.textContent = "● พร้อม Export ผ่านเบราว์เซอร์ (Print to PDF)";
+        }
+      }
+    } catch {
+      serverPdfAvailable = false;
+      if (statusEl) {
+        statusEl.textContent = "● โหมดไฟล์โลคอล — ใช้ปุ่มพิมพ์ / Save as PDF";
+      }
+    }
+  }
+
+  async function exportPdf() {
+    const st = getState();
+    const meta = CHAPTER_META[activeChapter];
+
+    if (st.selectedTopics.length === 0) {
+      showToast("กรุณาเลือกอย่างน้อย 1 หัวข้อก่อน Export PDF", "error");
+      return;
+    }
+
+    if (!serverPdfAvailable) {
+      window.print();
+      return;
+    }
+
+    const btn = document.getElementById("btnExportPdf");
+    const label = document.getElementById("btnExportLabel");
+    if (btn) btn.disabled = true;
+    if (label) label.textContent = "กำลังสร้างไฟล์ PDF...";
+    showToast("กำลังสร้างไฟล์ A4 PDF กรุณารอสักครู่...");
+
+    try {
+      const payload = {
+        chapter: activeChapter,
+        set: st.activeSet,
+        topics: st.selectedTopics,
+        notes: st.showNotes,
+        sims: st.showSims,
+        problems: st.showProblems,
+        lines: st.showLines,
+        solutions: st.showSolutions,
+        pageBreak: st.pageBreakTopics,
+        studentBar: st.showStudentBar,
+        title: st.docTitle,
+        org: st.docOrg,
+        sub: st.docSub
+      };
+
+      const res = await fetch("/api/export-pdf", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(errText || "Export failed");
+      }
+
+      const blob = await res.blob();
+      const suffix = st.showSolutions ? "เฉลยครู" : st.showProblems ? "แบบฝึกหัด" : "สรุปสูตร";
+      const setTag = SET_META[st.activeSet] ? SET_META[st.activeSet].fileTag : st.activeSet;
+      const filename = `${meta.pdfFilenamePrefix}_${setTag}_${suffix}.pdf`;
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+      showToast("Export PDF สำเร็จ! ดาวน์โหลดไฟล์เรียบร้อยแล้ว", "success");
+    } catch (err) {
+      console.error("PDF export error:", err);
+      showToast("ไม่สามารถสร้าง PDF จากเซิร์ฟเวอร์ได้ กำลังเปิดหน้าต่าง Save as PDF...", "error");
+      setTimeout(() => window.print(), 500);
+    } finally {
+      if (btn) btn.disabled = false;
+      if (label) label.textContent = "Export เป็น PDF (.pdf)";
+    }
+  }
+
+  function bindEvents() {
+    document.querySelectorAll(".chapter-tab, .sidebar-chapter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        switchChapter(btn.dataset.chapter);
+      });
+    });
+
+    const jumpCh5Btn = document.getElementById("btn-jump-ch5-energy");
+    if (jumpCh5Btn) {
+      jumpCh5Btn.addEventListener("click", () => {
+        jumpToTopic("ch5", "5.4", { closePopup: false });
+      });
+    }
+    const jumpCh5FromCh7Btn = document.getElementById("btn-jump-ch5-from-ch7");
+    if (jumpCh5FromCh7Btn) {
+      jumpCh5FromCh7Btn.addEventListener("click", () => {
+        jumpToTopic("ch5", "5.4", { closePopup: false });
+      });
+    }
+
+    window.addEventListener("popstate", () => {
+      const params = new URLSearchParams(window.location.search);
+      const ch = params.get("chapter") || "ch4";
+      if (CHAPTER_META[ch]) {
+        switchChapter(ch, { pushHistory: false, scrollToTop: false });
       }
     });
-  } else if (options.scrollToTop) {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    document.querySelectorAll("#setSwitcher .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextSet = btn.dataset.set;
+        if (!SET_META[nextSet]) return;
+        const st = getState();
+        if (st.activeSet === nextSet) return;
+        st.activeSet = nextSet;
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set("chapter", activeChapter);
+          url.searchParams.set("set", nextSet);
+          window.history.replaceState({}, "", url.toString());
+        } catch (err) {
+          // Ignore URL update failure on restricted contexts
+        }
+        syncSidebarControls();
+        applyWorkspaceState();
+        showToast(`เปลี่ยนเป็น${SET_META[nextSet].badge}แล้ว`);
+      });
+    });
+
+    document.querySelectorAll(".sidebar .preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const st = getState();
+        const preset = btn.dataset.preset;
+        if (preset === "student") {
+          st.showNotes = true;
+          st.showSims = true;
+          st.showProblems = true;
+          st.showLines = true;
+          st.showSolutions = false;
+          st.showStudentBar = true;
+        } else if (preset === "teacher") {
+          st.showNotes = true;
+          st.showSims = true;
+          st.showProblems = true;
+          st.showLines = false;
+          st.showSolutions = true;
+          st.showStudentBar = false;
+        } else if (preset === "notes") {
+          st.showNotes = true;
+          st.showSims = true;
+          st.showProblems = false;
+          st.showLines = false;
+          st.showSolutions = false;
+          st.showStudentBar = false;
+        }
+        syncSidebarControls();
+        applyWorkspaceState();
+      });
+    });
+
+    const bindToggle = (id, key) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("change", () => {
+        getState()[key] = el.checked;
+        syncSidebarControls();
+        applyWorkspaceState();
+      });
+    };
+
+    bindToggle("optShowNotes", "showNotes");
+    bindToggle("optShowSims", "showSims");
+    bindToggle("optShowProblems", "showProblems");
+    bindToggle("optShowLines", "showLines");
+    bindToggle("optShowSolutions", "showSolutions");
+    bindToggle("optPageBreak", "pageBreakTopics");
+    bindToggle("optStudentBar", "showStudentBar");
+
+    document.getElementById("btnSelectAll")?.addEventListener("click", () => {
+      getState().selectedTopics = CHAPTER_META[activeChapter].topics.map((t) => t.id);
+      buildTopicChecklist();
+      applyWorkspaceState();
+    });
+
+    document.getElementById("btnSelectNone")?.addEventListener("click", () => {
+      getState().selectedTopics = [];
+      buildTopicChecklist();
+      applyWorkspaceState();
+    });
+
+    const bindInput = (id, key) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("input", () => {
+        getState()[key] = el.value;
+        renderDocHeader();
+      });
+    };
+
+    bindInput("inputDocTitle", "docTitle");
+    bindInput("inputDocOrg", "docOrg");
+    bindInput("inputDocSub", "docSub");
+
+    ["ch4", "ch5", "ch6", "ch7"].forEach((chId) => {
+      const filterTabs = document.querySelectorAll(`${CHAPTER_META[chId].filterSelector} .filter-tab`);
+      filterTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          filterTabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          getState(chId).activeFilter = tab.dataset.filter;
+          renderExercisesForChapter(chId);
+        });
+      });
+    });
+
+    document.getElementById("btnQuickToggleSol")?.addEventListener("click", () => {
+      const st = getState();
+      st.showSolutions = !st.showSolutions;
+      if (st.showSolutions) {
+        st.showProblems = true;
+        st.showLines = false;
+      } else {
+        st.showLines = true;
+      }
+      syncSidebarControls();
+      applyWorkspaceState();
+    });
+
+    document.getElementById("btnExportPdf")?.addEventListener("click", exportPdf);
+    document.getElementById("btnTopExport")?.addEventListener("click", exportPdf);
+    document.getElementById("btnBrowserPrint")?.addEventListener("click", () => window.print());
+
+    document.getElementById("btnQuickJumpFab")?.addEventListener("click", toggleQuickJump);
+    document.getElementById("btnTopQuickJump")?.addEventListener("click", toggleQuickJump);
+    document.getElementById("btnCloseQuickJump")?.addEventListener("click", closeQuickJump);
+
+    document.querySelectorAll(".qj-ch-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        quickJumpViewChapter = tab.dataset.qjChapter;
+        renderQuickJumpList();
+      });
+    });
+
+    document.getElementById("quickJumpSearch")?.addEventListener("input", renderQuickJumpList);
+
+    document.getElementById("btnScrollTop")?.addEventListener("click", () => {
+      closeQuickJump();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!quickJumpOpen) return;
+      const widget = document.getElementById("quickJumpWidget");
+      const topBtn = document.getElementById("btnTopQuickJump");
+      if (widget && widget.contains(e.target)) return;
+      if (topBtn && topBtn.contains(e.target)) return;
+      closeQuickJump();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        toggleQuickJump();
+      } else if (e.key === "Escape" && quickJumpOpen) {
+        closeQuickJump();
+      }
+    });
   }
 
-  if (typeof window.refreshQuickJump === "function") {
-    window.refreshQuickJump();
-  }
-}
+  function init() {
+    loadStateFromQuery();
+    syncSidebarControls();
+    buildTopicChecklist();
+    applyWorkspaceState();
 
-function highlightTargetSection(targetId) {
-  const el = document.getElementById(targetId);
-  if (!el) return;
-  el.classList.remove("card-highlight");
-  void el.offsetWidth;
-  el.classList.add("card-highlight");
-  setTimeout(() => {
-    el.classList.remove("card-highlight");
-  }, 1300);
-}
-
-(function initChapterManager() {
-  const initial = resolveInitialChapter();
-  setActiveChapter(initial, { skipUrlUpdate: true });
-
-  document.querySelectorAll(".chapter-tab").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      setActiveChapter(btn.dataset.chapter, { scrollToTop: true });
-    });
-  });
-
-  const jumpCh5Btn = document.getElementById("btn-jump-ch5-energy");
-  if (jumpCh5Btn) {
-    jumpCh5Btn.addEventListener("click", () => {
-      setActiveChapter("ch5", { targetId: "sec5-conservation" });
-    });
+    if (!printMode) {
+      bindEvents();
+      checkServerHealth();
+    }
   }
 
-  const jumpCh5FromCh7Btn = document.getElementById("btn-jump-ch5-from-ch7");
-  if (jumpCh5FromCh7Btn) {
-    jumpCh5FromCh7Btn.addEventListener("click", () => {
-      setActiveChapter("ch5", { targetId: "sec5-conservation" });
-    });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
   }
 })();
+
 
 // =========================================================
 // 1B. Chapter 4 Simulator 1: Symmetric String Equilibrium
@@ -1228,135 +2118,6 @@ function highlightTargetSection(targetId) {
   requestAnimationFrame(frame);
 })();
 
-// =========================================================
-// 7. Unified Exercises Renderer (Chapter 6 & Chapter 5)
-// =========================================================
-(function initAllExercises() {
-  const showAllBtn = document.getElementById("btn-show-all");
-  const hideAllBtn = document.getElementById("btn-hide-all");
-  const printBtn = document.getElementById("btn-print");
-
-  const controllers = {};
-
-  function createChapterExerciseController(chapterKey, dataset, listId, filterContainerSelector) {
-    const listEl = document.getElementById(listId);
-    const filterTabs = document.querySelectorAll(`${filterContainerSelector} .filter-tab`);
-    let currentFilter = "all";
-    let defaultExpanded = true;
-
-    function render() {
-      const filtered = dataset.filter((ex) => currentFilter === "all" || ex.category === currentFilter);
-      listEl.innerHTML = "";
-
-      filtered.forEach((ex) => {
-        const card = document.createElement("article");
-        card.className = "exercise-card";
-
-        const stepsHtml = ex.steps.map((st, idx) => `<div class="sol-step">${idx + 1}. ${st}</div>`).join("");
-
-        card.innerHTML = `
-          <div class="exercise-top">
-            <span class="ex-num">ข้อที่ ${ex.id}</span>
-            <span class="ex-topic">${ex.topicLabel}</span>
-          </div>
-          <p class="ex-question">${ex.question}</p>
-          <div class="ex-practice">
-            <input type="number" step="any" placeholder="ลองใส่คำตอบ (${ex.unit})" aria-label="คำตอบบท ${chapterKey} ข้อ ${ex.id}" />
-            <button class="btn btn-sm check-btn" type="button">ตรวจคำตอบ</button>
-            <button class="btn btn-sm toggle-sol-btn" type="button">${defaultExpanded ? "ซ่อนเฉลย" : "ดูเฉลยละเอียด"}</button>
-            <span class="check-feedback"></span>
-          </div>
-          <div class="solution-box ${defaultExpanded ? "" : "hidden"}">
-            <div class="sol-header">
-              <span>เฉลยละเอียด ข้อที่ ${ex.id}</span>
-            </div>
-            <div class="sol-step"><strong>สิ่งที่โจทย์กำหนด:</strong> ${ex.given}</div>
-            <div class="sol-step"><strong>สูตรที่ใช้:</strong> <span class="math">${ex.formula}</span></div>
-            <div class="sol-step"><strong>วิธีทำ:</strong></div>
-            ${stepsHtml}
-            ${ex.extraSvg || ""}
-            <div class="sol-answer">คำตอบ: ${ex.finalAnswer}</div>
-          </div>
-        `;
-
-        const input = card.querySelector("input");
-        const checkBtn = card.querySelector(".check-btn");
-        const feedback = card.querySelector(".check-feedback");
-        const toggleBtn = card.querySelector(".toggle-sol-btn");
-        const solBox = card.querySelector(".solution-box");
-
-        function checkAnswer() {
-          const raw = input.value.trim();
-          if (raw === "") {
-            feedback.textContent = "กรุณากรอกตัวเลขก่อนตรวจ";
-            feedback.className = "check-feedback err";
-            return;
-          }
-          const val = Number(raw);
-          if (Math.abs(val - ex.answer) < 1e-4) {
-            feedback.textContent = `ถูกต้อง! (${ex.finalAnswer})`;
-            feedback.className = "check-feedback ok";
-          } else {
-            feedback.textContent = "ยังไม่ถูกต้อง ลองดูเฉลยด้านล่างได้เลย";
-            feedback.className = "check-feedback err";
-          }
-        }
-
-        checkBtn.addEventListener("click", checkAnswer);
-        input.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") checkAnswer();
-        });
-
-        toggleBtn.addEventListener("click", () => {
-          const isHidden = solBox.classList.toggle("hidden");
-          toggleBtn.textContent = isHidden ? "ดูเฉลยละเอียด" : "ซ่อนเฉลย";
-        });
-
-        listEl.appendChild(card);
-      });
-    }
-
-    filterTabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        filterTabs.forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-        currentFilter = tab.dataset.filter;
-        render();
-      });
-    });
-
-    render();
-
-    return {
-      setExpanded(expand) {
-        defaultExpanded = expand;
-        listEl.querySelectorAll(".solution-box").forEach((b) => b.classList.toggle("hidden", !expand));
-        listEl.querySelectorAll(".toggle-sol-btn").forEach((btn) => {
-          btn.textContent = expand ? "ซ่อนเฉลย" : "ดูเฉลยละเอียด";
-        });
-      }
-    };
-  }
-
-  controllers.ch4 = createChapterExerciseController("ch4", EXERCISES_CH4, "exercise-list-ch4", '[data-chapter-filter="ch4"]');
-  controllers.ch5 = createChapterExerciseController("ch5", EXERCISES_CH5, "exercise-list-ch5", '[data-chapter-filter="ch5"]');
-  controllers.ch6 = createChapterExerciseController("ch6", EXERCISES_CH6, "exercise-list-ch6", '[data-chapter-filter="ch6"]');
-  controllers.ch7 = createChapterExerciseController("ch7", EXERCISES_CH7, "exercise-list-ch7", '[data-chapter-filter="ch7"]');
-
-  showAllBtn.addEventListener("click", () => {
-    const activeCtrl = controllers[window.ACTIVE_CHAPTER];
-    if (activeCtrl) activeCtrl.setExpanded(true);
-  });
-
-  hideAllBtn.addEventListener("click", () => {
-    const activeCtrl = controllers[window.ACTIVE_CHAPTER];
-    if (activeCtrl) activeCtrl.setExpanded(false);
-  });
-
-  printBtn.addEventListener("click", () => {
-    window.print();
-  });
-})();
 
 // =========================================================
 // 8. Chapter 7 Simulator 1: Projectile Motion Animation
@@ -1795,167 +2556,3 @@ function highlightTargetSection(targetId) {
   update();
 })();
 
-// =========================================================
-// 11. Floating Quick-Jump Pop-up Bar
-// =========================================================
-(function initQuickJumpPopup() {
-  const widget = document.getElementById("quick-jump-widget");
-  const popup = document.getElementById("quick-jump-popup");
-  const toggleBtn = document.getElementById("btn-quick-jump-toggle");
-  const closeBtn = document.getElementById("btn-quick-jump-close");
-  const searchInput = document.getElementById("quick-jump-search");
-  const listEl = document.getElementById("quick-jump-list");
-  const topBtn = document.getElementById("btn-quick-jump-top");
-  const scopeTabs = document.querySelectorAll(".qj-tab");
-
-  if (!widget || !popup || !toggleBtn || !listEl) return;
-
-  const CH_SHORT = { ch4: "บท 4", ch5: "บท 5", ch6: "บท 6", ch7: "บท 7" };
-  let activeScope = "current";
-
-  function getAllTopics() {
-    const all = [];
-    ["ch4", "ch5", "ch6", "ch7"].forEach((chKey) => {
-      const meta = CHAPTER_META[chKey];
-      if (!meta) return;
-      meta.nav.forEach((item) => {
-        all.push({
-          chapter: chKey,
-          chapterTitle: meta.shortBtnLabel,
-          targetId: item.href.replace(/^#/, ""),
-          label: item.label
-        });
-      });
-    });
-    return all;
-  }
-
-  function renderList() {
-    const query = searchInput.value.trim().toLowerCase();
-    const allTopics = getAllTopics();
-
-    const filtered = allTopics.filter((item) => {
-      if (query) {
-        return (
-          item.label.toLowerCase().includes(query) ||
-          item.chapterTitle.toLowerCase().includes(query)
-        );
-      }
-      const targetCh = activeScope === "current" ? window.ACTIVE_CHAPTER : activeScope;
-      return item.chapter === targetCh;
-    });
-
-    if (filtered.length === 0) {
-      listEl.innerHTML = "";
-      const emptyEl = document.createElement("div");
-      emptyEl.className = "qj-empty";
-      emptyEl.textContent = `ไม่พบหัวข้อที่ตรงกับ "${searchInput.value.trim()}"`;
-      listEl.appendChild(emptyEl);
-      return;
-    }
-
-    const showBadge = Boolean(query) || (activeScope !== "current" && activeScope !== window.ACTIVE_CHAPTER);
-    listEl.innerHTML = filtered
-      .map(
-        (item) => `
-          <button class="qj-item" type="button" data-qj-ch="${item.chapter}" data-qj-target="${item.targetId}">
-            <span class="qj-item-main">
-              ${showBadge ? `<span class="qj-ch-badge">${CH_SHORT[item.chapter]}</span>` : ""}
-              <span class="qj-item-label">${item.label}</span>
-            </span>
-            <span class="qj-item-arrow">&rarr;</span>
-          </button>
-        `
-      )
-      .join("");
-
-    listEl.querySelectorAll(".qj-item").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const ch = btn.dataset.qjCh;
-        const targetId = btn.dataset.qjTarget;
-        closePopup();
-
-        if (ch === window.ACTIVE_CHAPTER) {
-          const targetEl = document.getElementById(targetId);
-          if (targetEl) {
-            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
-            highlightTargetSection(targetId);
-          }
-          const navEl = document.getElementById("sidebar-nav");
-          if (navEl) {
-            navEl.querySelectorAll("a").forEach((a) => {
-              a.classList.toggle("active", a.getAttribute("href") === `#${targetId}`);
-            });
-          }
-          try {
-            const url = new URL(window.location.href);
-            url.searchParams.set("chapter", ch);
-            url.hash = targetId;
-            window.history.replaceState({}, "", url.toString());
-          } catch (err) {
-            // Ignore replaceState restriction
-          }
-        } else {
-          setActiveChapter(ch, { targetId });
-        }
-      });
-    });
-  }
-
-  function openPopup() {
-    popup.classList.remove("hidden");
-    toggleBtn.setAttribute("aria-expanded", "true");
-    renderList();
-    requestAnimationFrame(() => searchInput.focus());
-  }
-
-  function closePopup() {
-    popup.classList.add("hidden");
-    toggleBtn.setAttribute("aria-expanded", "false");
-  }
-
-  window.refreshQuickJump = function () {
-    if (!popup.classList.contains("hidden")) {
-      renderList();
-    }
-  };
-
-  toggleBtn.addEventListener("click", () => {
-    if (popup.classList.contains("hidden")) {
-      openPopup();
-    } else {
-      closePopup();
-    }
-  });
-
-  closeBtn.addEventListener("click", closePopup);
-
-  searchInput.addEventListener("input", renderList);
-
-  scopeTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      scopeTabs.forEach((t) => t.classList.remove("active"));
-      tab.classList.add("active");
-      activeScope = tab.dataset.qjScope;
-      searchInput.value = "";
-      renderList();
-    });
-  });
-
-  topBtn.addEventListener("click", () => {
-    closePopup();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-
-  document.addEventListener("click", (e) => {
-    if (!popup.classList.contains("hidden") && !widget.contains(e.target)) {
-      closePopup();
-    }
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !popup.classList.contains("hidden")) {
-      closePopup();
-    }
-  });
-})();
